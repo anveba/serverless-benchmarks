@@ -32,7 +32,17 @@ from typing import List, Optional, Pattern
 # Global constants
 PROJECT_DIR = Path(__file__).parent
 # if we cloned from git, then path above "sebs" will contain .git folder
-IS_PACKAGE_INSTALL = not ((PROJECT_DIR.parent / ".git").exists())
+def is_source_layout(project_dir: Path) -> bool:
+    """Recognize Git clones and exported source archives used by cloud drivers."""
+    root = Path(project_dir).parent
+    return (root / '.git').exists() or (
+        (root / 'pyproject.toml').is_file() and
+        (root / 'configs' / 'systems.json').is_file() and
+        (root / 'benchmarks').is_dir()
+    )
+
+
+IS_PACKAGE_INSTALL = not is_source_layout(PROJECT_DIR)
 
 
 def get_project_root() -> Path:

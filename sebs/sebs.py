@@ -309,6 +309,7 @@ class SeBS(LoggingBase):
             Experiment,
             PerfCost,
             SqlWorkload,
+            SqlParallel,
             NetworkPingPong,
             InvocationOverhead,
             EvictionModel,
@@ -318,6 +319,7 @@ class SeBS(LoggingBase):
         implementations: Dict[str, Type[Experiment]] = {
             "perf-cost": PerfCost,
             "sql-workload": SqlWorkload,
+            "sql-parallel": SqlParallel,
             "network-ping-pong": NetworkPingPong,
             "invocation-overhead": InvocationOverhead,
             "eviction-model": EvictionModel,

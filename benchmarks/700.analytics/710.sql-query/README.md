@@ -60,8 +60,12 @@ sebs local start 710.sql-query small deployment.json --config configs/example.js
 python scripts/sql_parallel.py deployment.json --query q12 --baseline
 ```
 
-The coordinator currently runs on the client and invokes local deployments.
-Intermediate objects are not removed after the query.
+The local coordinator runs on the client. The native `sql-parallel` experiment
+also executes these fixed Q1/Q6/Q12 plans through AWS Lambda library triggers;
+see [the AWS parallel-query guide](../../../docs/sql-parallel-aws.md). It records
+whole-query and per-task results, with explicit DuckDB threads/memory and a
+single-invocation baseline. Cloud validation of this new coordinator is pending.
+Intermediate objects are retained after the query for inspection.
 
 ## Request validation
 
@@ -86,7 +90,9 @@ Each invocation runs all five queries; independent query-arrival workloads are n
 Use `configs/sql-aws.example.json` as a template and follow [the AWS setup guide](../../../docs/sql-aws-setup.md).
 The storage cache now tracks uploaded input sizes, so changing size no longer needs `--update-storage`.
 This fix was tested with a stand-in for the provider, and has not run against S3 yet.
-Parallel AWS execution and the EC2/Athena baselines are not implemented.
+The native AWS parallel-query experiment is documented above. Its distributed
+EC2 comparison is follow-up work; existing whole-query EC2/Athena evaluation
+helpers remain separate.
 
 ## One query per invocation
 

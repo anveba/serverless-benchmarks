@@ -1,4 +1,5 @@
 # Copyright 2020-2025 ETH Zurich and the SeBS authors. All rights reserved.
+from contextlib import nullcontext
 import datetime
 import decimal
 import json
@@ -8,6 +9,7 @@ import re
 import resource
 import shutil
 import tempfile
+import time
 
 import duckdb
 
@@ -27,6 +29,20 @@ KEY_PATTERN = re.compile(r'[A-Za-z0-9._=/-]+')
 def validate_event(event):
     if event.get('access_mode', 'httpfs') not in ('httpfs', 'azure', 'download'):
         raise ValueError('Unsupported access mode')
+    for key in ('threads', 'memory_limit_mb'):
+        if key in event and (type(event[key]) is not int or event[key] < 1):
+            raise ValueError(key + ' must be a positive integer')
+    if 'profile' in event and type(event['profile']) is not bool:
+        raise ValueError('profile must be a boolean')
+    if 's3_accounting' in event and type(event['s3_accounting']) is not bool:
+        raise ValueError('s3_accounting must be a boolean')
+    if event.get('s3_accounting') and (event.get('access_mode', 'httpfs') != 'httpfs'
+            or event.get('profile', True) is not True):
+        raise ValueError('S3 accounting requires httpfs and profiling')
+    if 'memory_limit_mb' in event:
+        memory = memory_limit_mb()
+        if memory is not None and event['memory_limit_mb'] > int(memory * MEMORY_LIMIT_FRACTION):
+            raise ValueError('Requested DuckDB memory exceeds function budget')
     bucket = event['bucket']
     if not BUCKET_PATTERN.fullmatch(bucket['bucket']):
         raise ValueError('Invalid bucket name')
@@ -50,7 +66,7 @@ def validate_event(event):
 
 
 def elapsed_us(begin):
-    return (datetime.datetime.now() - begin) / datetime.timedelta(microseconds=1)
+    return (time.perf_counter() - begin) * 1e6
 
 
 def memory_limit_mb():
@@ -106,7 +122,8 @@ def azure_secret():
     return "CONNECTION_STRING '{}'".format(connection_string.replace("'", "''"))
 
 
-def connect(workdir, access_mode):
+def connect(workdir, access_mode, options=None):
+    options = options or {}
     secret = azure_secret() if access_mode == 'azure' else None
     # new connection per query, otherwise warm runs read from DuckDB's cache instead of S3
     con = duckdb.connect(config={
@@ -116,11 +133,14 @@ def connect(workdir, access_mode):
         'home_directory': workdir,
         'temp_directory': os.path.join(workdir, 'spill'),
         'enable_external_file_cache': False,
-        'threads': thread_count(),
+        'threads': options.get('threads', thread_count()),
     })
     memory = memory_limit_mb()
     if memory is not None:
-        con.execute("SET memory_limit='{}MB'".format(int(memory * MEMORY_LIMIT_FRACTION)))
+        con.execute("SET memory_limit='{}MB'".format(options.get(
+            'memory_limit_mb', int(memory * MEMORY_LIMIT_FRACTION))))
+    elif 'memory_limit_mb' in options:
+        con.execute("SET memory_limit='{}MB'".format(options['memory_limit_mb']))
     if access_mode == 'httpfs':
         con.execute('LOAD httpfs')
         con.execute('CREATE SECRET storage ({})'.format(storage_access()[1]))
@@ -165,13 +185,20 @@ def fetch_rows(con, sql):
     return [[json_value(value) for value in row] for row in con.execute(sql).fetchall()]
 
 
-def run_statement(con, workdir, run):
+def run_statement(con, workdir, run, profile_enabled=True, http_logging_enabled=False):
+    if not profile_enabled:
+        begin = time.perf_counter()
+        result = run()
+        return result, {'query_time': (time.perf_counter() - begin) * 1e6,
+                        'bytes_read': None, 'get_requests': None, 'head_requests': None}
+
     profile = os.path.join(workdir, 'profile.json')
-    con.execute("CALL enable_logging('HTTP')")
+    if not http_logging_enabled:
+        con.execute("CALL enable_logging('HTTP')")
     con.execute("SET enable_profiling='json'")
     con.execute("SET profiling_output='{}'".format(profile))
 
-    begin = datetime.datetime.now()
+    begin = time.perf_counter()
     result = run()
     query_time = elapsed_us(begin)
 
@@ -191,22 +218,52 @@ def run_statement(con, workdir, run):
     }
 
 
-def run_sql(bucket, tables, access_mode, execute):
+def run_sql(bucket, tables, access_mode, execute, options=None):
+    options = options or {}
+    con = None
     workdir = tempfile.mkdtemp()
     try:
-        begin = datetime.datetime.now()
-        con = connect(workdir, access_mode)
-        connect_time = elapsed_us(begin)
-
-        begin = datetime.datetime.now()
-        create_views(con, bucket, tables, access_mode, workdir)
-        setup_time = elapsed_us(begin)
-
-        result, measurement = run_statement(con, workdir, lambda: execute(con, workdir))
-        con.close()
-        measurement.update({'connect_time': connect_time, 'setup_time': setup_time})
+        accounting = options.get('s3_accounting', False)
+        if accounting and (access_mode != 'httpfs' or not options.get('profile', True)):
+            raise ValueError('S3 accounting requires httpfs and profiling')
+        context = client.request_accounting() if accounting else nullcontext(None)
+        with context as sdk:
+            begin = time.perf_counter()
+            con = connect(workdir, access_mode, options)
+            connect_time = elapsed_us(begin)
+            if accounting:
+                # View binding can read Parquet metadata before query execution.
+                con.execute("CALL enable_logging('HTTP')")
+            begin = time.perf_counter()
+            create_views(con, bucket, tables, access_mode, workdir)
+            setup_time = elapsed_us(begin)
+            result, measurement = run_statement(con, workdir, lambda: execute(con, workdir),
+                options.get('profile', True), http_logging_enabled=accounting)
+            if accounting:
+                requests = con.execute(
+                    "SELECT request.type, response.status, count(*) "
+                    "FROM duckdb_logs_parsed('HTTP') GROUP BY 1, 2 ORDER BY 1, 2"
+                ).fetchall()
+                measurement['s3_requests'] = {
+                    'scope': 'DuckDB HTTP setup+query and S3 SDK API/HTTP attempts; no headers or keys',
+                    'duckdb_http': [{'method': method,
+                                     'status': status.rsplit('_', 1)[-1] if isinstance(status, str) else None,
+                                     'status_label': status, 'count': count}
+                                    for method, status, count in requests],
+                    'sdk': sdk,
+                    'note': 'Observed diagnostic request evidence, not exact historical baseline usage or an invoice',
+                }
+                measurement['get_requests'] = sum(n for method, _, n in requests if method == 'GET')
+                measurement['head_requests'] = sum(n for method, _, n in requests if method == 'HEAD')
+        measurement.update({'connect_time': connect_time, 'setup_time': setup_time,
+                            'threads': options.get('threads', thread_count()),
+                            'memory_limit_mb': options.get('memory_limit_mb'),
+                            'profile': options.get('profile', True),
+                            'duckdb_version': duckdb.__version__})
         return result, measurement
     finally:
+        if con is not None:
+            con.close()
         shutil.rmtree(workdir, ignore_errors=True)
 
 
@@ -221,7 +278,7 @@ def run_queries(event):
         query_tables = {table: tables[table] for table in queries.TABLES[name]}
         results[name], measurements[name] = run_sql(
             bucket, query_tables, access_mode,
-            lambda con, workdir: fetch_rows(con, queries.QUERIES[name])
+            lambda con, workdir: fetch_rows(con, queries.QUERIES[name]), event
         )
 
     return {
@@ -230,7 +287,7 @@ def run_queries(event):
         },
         'measurement': {
             'access_mode': access_mode,
-            'threads': thread_count(),
+            'threads': event.get('threads', thread_count()),
             'memory_limit_mb': memory_limit_mb(),
             'peak_rss_mb': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024,
             'queries': measurements
@@ -279,7 +336,17 @@ def run_stage(event):
             con, sql, workdir, bucket, prefix, output['key'], output['count']
         )}
 
-    result, measurement = run_sql(bucket, event['inputs'], event.get('access_mode', 'httpfs'), execute)
+    action = execute
+    def execute(con, workdir):
+        result = action(con, workdir)
+        result['bytes_written'] = (os.path.getsize(os.path.join(workdir, 'output.parquet'))
+            if output['type'] == 'object' else sum(
+                os.path.getsize(os.path.join(directory, name))
+                for directory, _, names in os.walk(os.path.join(workdir, 'partitions'))
+                for name in names) if output['type'] == 'partitions' else 0)
+        return result
+
+    result, measurement = run_sql(bucket, event['inputs'], event.get('access_mode', 'httpfs'), execute, event)
     return {
         'result': result,
         'measurement': measurement

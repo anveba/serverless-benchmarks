@@ -1,0 +1,54 @@
+{
+  "experiments": {
+    "deployment": "aws",
+    "update_code": true,
+    "update_storage": false,
+    "download_results": false,
+    "architecture": "x64",
+    "system_variant": "package",
+    "runtime": {
+      "language": "python",
+      "version": "3.12"
+    },
+    "type": "sql-parallel",
+    "benchmark-inputs": {
+      "710.sql-query": {
+        "queries": [
+          "q6",
+          "q1",
+          "q12"
+        ]
+      }
+    },
+    "sql-parallel": {
+      "queries": [
+        "q6",
+        "q1",
+        "q12"
+      ],
+      "input-size": "large",
+      "workers": [
+        4,
+        8,
+        32
+      ],
+      "repetitions": 1,
+      "memory": 3008,
+      "threads": 2,
+      "duckdb-memory-mb": 1536,
+      "profile": true,
+      "access-mode": "httpfs",
+      "s3-accounting": true
+    }
+  },
+  "deployment": {
+    "name": "aws",
+    "aws": {
+      "region": "us-east-1",
+      "resources": {
+        "lambda-role": "",
+        "use-function-url": false
+      }
+    }
+  }
+}

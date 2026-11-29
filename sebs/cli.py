@@ -903,8 +903,22 @@ def experiment():
 @click.argument("experiment", type=str)  # , help="Benchmark to be launched.")
 @common_params
 @storage_params
-def experiment_invoke(experiment, **kwargs):
+@click.option('--attachment', type=click.Path(exists=True,dir_okay=False), default=None,
+              help='Frozen existing SQL deployment; no code/storage updates or data generation.')
+@click.option('--attachment-check-only', is_flag=True,
+              help='Validate attached deployment metadata without submitting queries.')
+def experiment_invoke(experiment, attachment=None, attachment_check_only=False, **kwargs):
     """Invoke an experiment workflow."""
+    if attachment is not None:
+        if experiment != 'sql-parallel':
+            raise click.UsageError('Attachment mode supports sql-parallel only')
+        if kwargs.get('update_code') or kwargs.get('update_storage') or kwargs.get('storage_configuration'):
+            raise click.UsageError('Attachment mode cannot update code/storage or attach storage services')
+        from sebs.experiments.sql_attachment import run_attached
+        run_attached(kwargs['config'],attachment,kwargs['output_dir'],attachment_check_only)
+        return
+    if attachment_check_only:
+        raise click.UsageError('--attachment-check-only requires --attachment')
     (
         config,
         output_dir,

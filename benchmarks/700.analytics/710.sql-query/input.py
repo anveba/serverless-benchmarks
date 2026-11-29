@@ -173,13 +173,14 @@ def _matches(value, expected):
     return abs(number - reference) <= max(ABSOLUTE_TOLERANCE, TOLERANCE * abs(reference))
 
 
-def validate_output(data_dir, input_config, output, language, storage=None):
+def validate_output(data_dir, input_config, output, language, storage=None, reference_rows=None):
     results = output.get("result", {}).get("queries", {})
     for query in input_config["queries"]:
         if query not in results:
             return f"Missing the result of query {query}"
         rows = results[query]
-        expected = _expected_rows(input_config["scale_factor"], query)
+        expected = (reference_rows[query] if reference_rows is not None
+                    else _expected_rows(input_config["scale_factor"], query))
         if len(rows) != len(expected):
             return f"Query {query} returned {len(rows)} rows, expected {len(expected)}"
         for idx, (row, expected_row) in enumerate(zip(rows, expected)):

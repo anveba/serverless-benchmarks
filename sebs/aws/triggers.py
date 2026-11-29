@@ -16,7 +16,7 @@ import datetime
 import json
 import time
 from enum import Enum
-from typing import Dict, Optional  # noqa
+from typing import Any, Dict, Optional, Protocol  # noqa
 
 from botocore.config import Config
 
@@ -32,6 +32,16 @@ class HTTPTriggerImplementation(Enum):
     FUNCTION_URL = "function_url"
 
 
+class LambdaInvocationContext(Protocol):
+    """SDK context shared by full deployments and read-only attached experiments."""
+    session: Any
+
+    @property
+    def config(self) -> Any: ...
+
+    def get_lambda_client(self) -> Any: ...
+
+
 class LibraryTrigger(Trigger):
     """AWS Lambda library trigger for direct SDK invocation.
 
@@ -44,7 +54,7 @@ class LibraryTrigger(Trigger):
         _deployment_client: AWS deployment client for Lambda operations
     """
 
-    def __init__(self, fname: str, deployment_client: Optional[AWS] = None) -> None:
+    def __init__(self, fname: str, deployment_client: Optional[LambdaInvocationContext] = None) -> None:
         """Initialize the library trigger.
 
         Args:
@@ -65,7 +75,7 @@ class LibraryTrigger(Trigger):
         return "AWS.LibraryTrigger"
 
     @property
-    def deployment_client(self) -> AWS:
+    def deployment_client(self) -> LambdaInvocationContext:
         """Get the AWS deployment client.
 
         Returns:
@@ -78,7 +88,7 @@ class LibraryTrigger(Trigger):
         return self._deployment_client
 
     @deployment_client.setter
-    def deployment_client(self, deployment_client: AWS) -> None:
+    def deployment_client(self, deployment_client: LambdaInvocationContext) -> None:
         """Set the AWS deployment client.
 
         Args:
