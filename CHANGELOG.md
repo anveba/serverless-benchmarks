@@ -2,7 +2,7 @@
 
 ### Features
 
-* Object storage for Java and .NET on AWS: `Storage.java` (AWS SDK v2) and `Storage.cs` (AWSSDK.S3) implement the interface of the Python wrapper's `storage` class. Both are added only to benchmarks declaring the `storage` module, through the new `module_files` and `module_packages` entries in `configs/systems.json`, so benchmarks without storage keep their package size and cold start.
+* Object storage for Java on AWS and GCP, and for .NET on AWS: `Storage.java` (AWS SDK v2 and the Google Cloud Storage client) and `Storage.cs` (AWSSDK.S3) implement the interface of the Python wrapper's `storage` class. They are added only to benchmarks declaring the `storage` module, through the new `module_files` and `module_packages` entries in `configs/systems.json`, so benchmarks without storage keep their package size and cold start.
 
 * Cold start enforcement for the local deployment: SeBS replaces the function container, and the local function servers report the first invocation of a container as cold. Requires the updated local run images.
 

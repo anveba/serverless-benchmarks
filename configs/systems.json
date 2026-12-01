@@ -417,7 +417,25 @@
             "com.google.cloud.functions:functions-framework-api": "1.1.0",
             "com.fasterxml.jackson.core:jackson-databind": "2.17.1"
           },
-          "module_packages": {}
+          "module_packages": {
+            "storage": {
+              "com.google.cloud:google-cloud-storage": {
+                "version": "2.69.0",
+                "exclusions": [
+                  "io.grpc:grpc-netty-shaded",
+                  "io.grpc:grpc-xds",
+                  "io.grpc:grpc-alts",
+                  "io.grpc:grpc-services",
+                  "com.google.cloud:google-cloud-monitoring"
+                ]
+              }
+            }
+          },
+          "module_files": {
+            "storage": [
+              "modules/storage/src"
+            ]
+          }
         }
       }
     },

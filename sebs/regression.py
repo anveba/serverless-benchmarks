@@ -64,6 +64,9 @@ benchmarks_nodejs = [
 
 benchmarks_java = ["010.sleep", "110.dynamic-html"]
 
+# Only AWS and GCP have a Java storage wrapper.
+benchmarks_java_storage = benchmarks_java + ["311.compression"]
+
 benchmarks_cpp = [
     "010.sleep",
     "210.thumbnailer",
@@ -529,7 +532,7 @@ class AWSTestSequenceCpp(
 class AWSTestSequenceJava(
     unittest.TestCase,
     metaclass=TestSequenceMeta,
-    benchmarks=benchmarks_java,
+    benchmarks=benchmarks_java_storage,
     architectures=architectures_aws,
     deployments=deployments_aws,
     deployment_name="aws",
@@ -1021,7 +1024,7 @@ class GCPTestSequenceNodejs(
 class GCPTestSequenceJava(
     unittest.TestCase,
     metaclass=TestSequenceMeta,
-    benchmarks=benchmarks_java,
+    benchmarks=benchmarks_java_storage,
     architectures=architectures_gcp,
     deployments=deployments_gcp,
     deployment_name="gcp",
