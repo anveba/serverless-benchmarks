@@ -217,3 +217,7 @@ cache
 # Local PostgreSQL storage settings
 /configs/storage-postgresql-aws.json
 /configs/storage-postgresql-gcp.json
+
+# Local Azure PostgreSQL experiment configuration
+/configs/sql-postgresql-azure.json
+/configs/storage-postgresql-azure.json

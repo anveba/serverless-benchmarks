@@ -1,5 +1,5 @@
 # Copyright 2020-2026 ETH Zurich and the SeBS authors. All rights reserved.
-"""PostgreSQL storage with Docker and AWS lifecycle/transport implementations."""
+"""PostgreSQL storage with Docker, AWS and Azure lifecycle/transport providers."""
 import hashlib
 import json
 import os
@@ -104,6 +104,11 @@ class PostgreSQL(SQLStorage):
                 "network",
                 "subnetwork",
                 "machine_type",
+                "azure_subscription_id",
+                "azure_vm_size",
+                "azure_vm_image",
+                "azure_disk_sku",
+                "azure_vnet_cidr",
             ):
                 if getattr(saved, key) != getattr(config, key):
                     raise ValueError(
@@ -124,6 +129,10 @@ class PostgreSQL(SQLStorage):
             from sebs.storage.gcp_postgresql import GCPPostgreSQL
 
             self.backend = GCPPostgreSQL(self.config)
+        elif self.config.provider == "azure":
+            from sebs.storage.azure_postgresql import AzurePostgreSQL
+
+            self.backend = AzurePostgreSQL(self.config)
 
     @classmethod
     def deserialize(
