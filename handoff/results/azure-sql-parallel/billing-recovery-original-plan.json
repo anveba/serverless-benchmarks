@@ -1,0 +1,55 @@
+{
+  "state": "prepared_not_launched",
+  "cells": [
+    {
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 32
+    },
+    {
+      "query": "q12",
+      "mode": "single",
+      "workers": 1
+    },
+    {
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 1
+    },
+    {
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 2
+    },
+    {
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 4
+    },
+    {
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 8
+    },
+    {
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 16
+    },
+    {
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 32
+    }
+  ],
+  "queries": "Only separate native-meter billing observations, three per cell; no primary performance rerun",
+  "native_tasks": 597,
+  "maximum_function_charge_usd_at_300s_each": 18.626638800000002,
+  "driver_90_minute_allocation_usd": 0.17754833333333334,
+  "contingency_usd": 3,
+  "upper_reservation_usd": 21.804187133333336,
+  "requires": "Updated remaining credit balance and a new owned Function/driver deployment with bounded lifetime; old group is deleted",
+  "physical_query_vms_needed": 0,
+  "larger_vms_needed": 0,
+  "input": "Reuse locally frozen SF10 objects, archive and answers"
+}

@@ -1,0 +1,15 @@
+{
+  "cause": "Azure Monitor per-metric throttling",
+  "evidence": "results/sql-parallel-azure/jobs/functions-costs-32-01/collected/meter-polls/cell-13-07.json",
+  "sha256": "d5c6f7da1773a76c13a14f008418802cefa57b31feaefa531a77df61a7cb0d20",
+  "metric": "AlwaysReadyFunctionExecutionCount",
+  "error_code": "Throttled",
+  "closed_cost_cells": 13,
+  "q1_32_answers_valid": 3,
+  "q1_32_native_tasks": 99,
+  "q1_32_meter_state": "unclosed; two consistent demand-meter polls but monitoring throttle, not the required three full snapshots",
+  "q12_billing_cells_submitted": 0,
+  "sql_query_retries": false,
+  "cleanup_verification": "results/sql-parallel-azure/cleanup-verification.json",
+  "recovery": "A new Function-only billing phase is needed for Q1/32 and all seven Q12 variants; existing performance and request diagnostics must not be repeated."
+}

@@ -1,0 +1,14 @@
+{
+  "priced_function_configurations": 21,
+  "billing_observations": 63,
+  "priced_native_executions": 918,
+  "original_cells": 13,
+  "recovery_cells": 8,
+  "recovery_native_executions": 597,
+  "primary_configurations": 69,
+  "primary_observations": 207,
+  "blob_diagnostic_configurations": 69,
+  "native_alignment_verified": true,
+  "all_checked_experiment_resources_removed": true,
+  "scope": "Two disjoint preserved billing cohorts; three complete stable raw native-meter snapshots verified per priced cell. Earlier unclosed billing observations and setup failures remain preserved separately and are not treated as uncharged."
+}

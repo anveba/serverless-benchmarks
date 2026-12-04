@@ -1,0 +1,9 @@
+benchmarks/wrappers/azure/python/blob_accounting.py
+benchmarks/wrappers/azure/python/handler.py
+configs/sql-parallel-azure.example.json
+sebs/experiments/sql_attachment.py
+sebs/experiments/sql_azure_attachment.py
+sebs/experiments/sql_parallel.py
+tests/test_sql_parallel_azure_attachment.py
+tests/test_sql_parallel_blob_accounting.py
+docs/sql-parallel-azure.md

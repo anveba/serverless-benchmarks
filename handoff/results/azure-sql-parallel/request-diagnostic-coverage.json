@@ -1,0 +1,937 @@
+{
+  "state": "complete",
+  "valid_configurations": 69,
+  "rows": [
+    {
+      "platform": "functions",
+      "query": "q6",
+      "mode": "single",
+      "workers": 1,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 1018
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "functions",
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 1,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 109,
+        "GetBlob": 1021,
+        "PutBlob": 1
+      },
+      "completed_uploads": 1,
+      "observations": 1
+    },
+    {
+      "platform": "functions",
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 2,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 117,
+        "GetBlob": 1024,
+        "PutBlob": 2
+      },
+      "completed_uploads": 2,
+      "observations": 1
+    },
+    {
+      "platform": "functions",
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 4,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 131,
+        "GetBlob": 1030,
+        "PutBlob": 4
+      },
+      "completed_uploads": 4,
+      "observations": 1
+    },
+    {
+      "platform": "functions",
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 8,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 159,
+        "GetBlob": 1042,
+        "PutBlob": 8
+      },
+      "completed_uploads": 8,
+      "observations": 1
+    },
+    {
+      "platform": "functions",
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 16,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 215,
+        "GetBlob": 1066,
+        "PutBlob": 16
+      },
+      "completed_uploads": 16,
+      "observations": 1
+    },
+    {
+      "platform": "functions",
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 32,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 296,
+        "GetBlob": 1114,
+        "PutBlob": 32
+      },
+      "completed_uploads": 32,
+      "observations": 1
+    },
+    {
+      "platform": "functions",
+      "query": "q1",
+      "mode": "single",
+      "workers": 1,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 526
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "functions",
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 1,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 109,
+        "GetBlob": 529,
+        "PutBlob": 1
+      },
+      "completed_uploads": 1,
+      "observations": 1
+    },
+    {
+      "platform": "functions",
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 2,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 117,
+        "GetBlob": 532,
+        "PutBlob": 2
+      },
+      "completed_uploads": 2,
+      "observations": 1
+    },
+    {
+      "platform": "functions",
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 4,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 131,
+        "GetBlob": 538,
+        "PutBlob": 4
+      },
+      "completed_uploads": 4,
+      "observations": 1
+    },
+    {
+      "platform": "functions",
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 8,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 159,
+        "GetBlob": 550,
+        "PutBlob": 8
+      },
+      "completed_uploads": 8,
+      "observations": 1
+    },
+    {
+      "platform": "functions",
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 16,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 215,
+        "GetBlob": 574,
+        "PutBlob": 16
+      },
+      "completed_uploads": 16,
+      "observations": 1
+    },
+    {
+      "platform": "functions",
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 32,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 296,
+        "GetBlob": 622,
+        "PutBlob": 32
+      },
+      "completed_uploads": 32,
+      "observations": 1
+    },
+    {
+      "platform": "functions",
+      "query": "q12",
+      "mode": "single",
+      "workers": 1,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 134,
+        "GetBlob": 2260
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "functions",
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 1,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 152,
+        "GetBlob": 2396,
+        "PutBlob": 3
+      },
+      "completed_uploads": 3,
+      "observations": 1
+    },
+    {
+      "platform": "functions",
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 2,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 192,
+        "GetBlob": 2411,
+        "PutBlob": 10
+      },
+      "completed_uploads": 10,
+      "observations": 1
+    },
+    {
+      "platform": "functions",
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 4,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 302,
+        "GetBlob": 2467,
+        "PutBlob": 36
+      },
+      "completed_uploads": 36,
+      "observations": 1
+    },
+    {
+      "platform": "functions",
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 8,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 659,
+        "GetBlob": 2637,
+        "PutBlob": 136
+      },
+      "completed_uploads": 136,
+      "observations": 1
+    },
+    {
+      "platform": "functions",
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 16,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 1597,
+        "GetBlob": 3148,
+        "PutBlob": 416
+      },
+      "completed_uploads": 416,
+      "observations": 1
+    },
+    {
+      "platform": "functions",
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 32,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 4542,
+        "GetBlob": 5052,
+        "PutBlob": 1344
+      },
+      "completed_uploads": 1344,
+      "observations": 1
+    },
+    {
+      "platform": "vm",
+      "query": "q6",
+      "mode": "single",
+      "workers": 1,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 1018
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vm",
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 1,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 109,
+        "GetBlob": 1021,
+        "PutBlob": 1
+      },
+      "completed_uploads": 1,
+      "observations": 1
+    },
+    {
+      "platform": "vm",
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 2,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 117,
+        "GetBlob": 1024,
+        "PutBlob": 2
+      },
+      "completed_uploads": 2,
+      "observations": 1
+    },
+    {
+      "platform": "vm",
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 4,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 131,
+        "GetBlob": 1030,
+        "PutBlob": 4
+      },
+      "completed_uploads": 4,
+      "observations": 1
+    },
+    {
+      "platform": "vm",
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 8,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 159,
+        "GetBlob": 1042,
+        "PutBlob": 8
+      },
+      "completed_uploads": 8,
+      "observations": 1
+    },
+    {
+      "platform": "vm",
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 16,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 215,
+        "GetBlob": 1066,
+        "PutBlob": 16
+      },
+      "completed_uploads": 16,
+      "observations": 1
+    },
+    {
+      "platform": "vm",
+      "query": "q1",
+      "mode": "single",
+      "workers": 1,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 526
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vm",
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 1,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 109,
+        "GetBlob": 529,
+        "PutBlob": 1
+      },
+      "completed_uploads": 1,
+      "observations": 1
+    },
+    {
+      "platform": "vm",
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 2,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 117,
+        "GetBlob": 532,
+        "PutBlob": 2
+      },
+      "completed_uploads": 2,
+      "observations": 1
+    },
+    {
+      "platform": "vm",
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 4,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 131,
+        "GetBlob": 538,
+        "PutBlob": 4
+      },
+      "completed_uploads": 4,
+      "observations": 1
+    },
+    {
+      "platform": "vm",
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 8,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 159,
+        "GetBlob": 550,
+        "PutBlob": 8
+      },
+      "completed_uploads": 8,
+      "observations": 1
+    },
+    {
+      "platform": "vm",
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 16,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 215,
+        "GetBlob": 574,
+        "PutBlob": 16
+      },
+      "completed_uploads": 16,
+      "observations": 1
+    },
+    {
+      "platform": "vm",
+      "query": "q12",
+      "mode": "single",
+      "workers": 1,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 134,
+        "GetBlob": 2260
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vm",
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 1,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 152,
+        "GetBlob": 2394,
+        "PutBlob": 3
+      },
+      "completed_uploads": 3,
+      "observations": 1
+    },
+    {
+      "platform": "vm",
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 2,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 192,
+        "GetBlob": 2413,
+        "PutBlob": 10
+      },
+      "completed_uploads": 10,
+      "observations": 1
+    },
+    {
+      "platform": "vm",
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 4,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 302,
+        "GetBlob": 2467,
+        "PutBlob": 36
+      },
+      "completed_uploads": 36,
+      "observations": 1
+    },
+    {
+      "platform": "vm",
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 8,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 659,
+        "GetBlob": 2637,
+        "PutBlob": 136
+      },
+      "completed_uploads": 136,
+      "observations": 1
+    },
+    {
+      "platform": "vm",
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 16,
+      "profile": "native-2-thread",
+      "operations": {
+        "GetBlobProperties": 1597,
+        "GetBlob": 3148,
+        "PutBlob": 416
+      },
+      "completed_uploads": 416,
+      "observations": 1
+    },
+    {
+      "platform": "vertical16",
+      "query": "q6",
+      "mode": "single",
+      "workers": 1,
+      "profile": "small-memory-t2",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 1018
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical16",
+      "query": "q1",
+      "mode": "single",
+      "workers": 1,
+      "profile": "small-memory-t2",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 526
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical16",
+      "query": "q12",
+      "mode": "single",
+      "workers": 1,
+      "profile": "small-memory-t2",
+      "operations": {
+        "GetBlobProperties": 134,
+        "GetBlob": 2260
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical16",
+      "query": "q6",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t2",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 1018
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical16",
+      "query": "q6",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t4",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 1018
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical16",
+      "query": "q6",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t8",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 1018
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical16",
+      "query": "q6",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t16",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 1018
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical16",
+      "query": "q1",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t2",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 526
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical16",
+      "query": "q1",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t4",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 526
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical16",
+      "query": "q1",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t8",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 526
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical16",
+      "query": "q1",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t16",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 526
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical16",
+      "query": "q12",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t2",
+      "operations": {
+        "GetBlobProperties": 134,
+        "GetBlob": 2260
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical16",
+      "query": "q12",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t4",
+      "operations": {
+        "GetBlobProperties": 134,
+        "GetBlob": 2260
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical16",
+      "query": "q12",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t8",
+      "operations": {
+        "GetBlobProperties": 134,
+        "GetBlob": 2260
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical16",
+      "query": "q12",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t16",
+      "operations": {
+        "GetBlobProperties": 134,
+        "GetBlob": 2260
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical32",
+      "query": "q6",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t2",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 1018
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical32",
+      "query": "q6",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t4",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 1018
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical32",
+      "query": "q6",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t8",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 1018
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical32",
+      "query": "q6",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t16",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 1018
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical32",
+      "query": "q6",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t32",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 1018
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical32",
+      "query": "q1",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t2",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 526
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical32",
+      "query": "q1",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t4",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 526
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical32",
+      "query": "q1",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t8",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 526
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical32",
+      "query": "q1",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t16",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 526
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical32",
+      "query": "q1",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t32",
+      "operations": {
+        "GetBlobProperties": 103,
+        "GetBlob": 526
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical32",
+      "query": "q12",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t2",
+      "operations": {
+        "GetBlobProperties": 134,
+        "GetBlob": 2260
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical32",
+      "query": "q12",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t4",
+      "operations": {
+        "GetBlobProperties": 134,
+        "GetBlob": 2260
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical32",
+      "query": "q12",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t8",
+      "operations": {
+        "GetBlobProperties": 134,
+        "GetBlob": 2260
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical32",
+      "query": "q12",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t16",
+      "operations": {
+        "GetBlobProperties": 134,
+        "GetBlob": 2260
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    },
+    {
+      "platform": "vertical32",
+      "query": "q12",
+      "mode": "single",
+      "workers": 1,
+      "profile": "aggregate-eight-t32",
+      "operations": {
+        "GetBlobProperties": 134,
+        "GetBlob": 2260
+      },
+      "completed_uploads": 0,
+      "observations": 1
+    }
+  ],
+  "scope": "One validated request diagnostic per configuration; completed rows from preserved partial campaigns are identified in the handoff; failed probes excluded"
+}

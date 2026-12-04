@@ -1,0 +1,8 @@
+{
+  "directory": "/home/tedi/eth/dphpc/serverless-benchmarks/results/sql-parallel-azure-billing-recovery",
+  "resource_group": "sebs-parallel-5520d0a18669",
+  "state": "complete_and_removed",
+  "native_cost_cells": 8,
+  "native_executions": 597,
+  "cleanup_verified": true
+}

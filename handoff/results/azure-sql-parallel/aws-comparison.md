@@ -1,0 +1,75 @@
+# Azure versus AWS: matched SF10 configurations
+
+Descriptive cross-campaign comparison, three primary observations per cell. Azure Functions use 4096 MB versus AWS 3008 MiB; regenerated Parquet bytes, hardware, storage and transport differ. Azure physical VMs stop at 16. Costs are modeled query subtotals from separate evidence, not invoices.
+
+| System | Query | Mode | Workers / profile | Azure s | AWS s | AWS/Azure latency | Azure USD | AWS USD |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| functions | q6 | single | 1 / native-2-thread | 4.564 | 5.060 | 1.11 | 0.0007643 | 0.0004741 |
+| functions | q6 | parallel | 1 / native-2-thread | 4.044 | 6.365 | 1.57 | 0.0008946 | 0.0005425 |
+| functions | q6 | parallel | 2 / native-2-thread | 1.623 | 3.522 | 2.17 | 0.0009425 | 0.0005127 |
+| functions | q6 | parallel | 4 / native-2-thread | 2.904 | 1.701 | 0.59 | 0.0011000 | 0.0004901 |
+| functions | q6 | parallel | 8 / native-2-thread | 1.964 | 1.372 | 0.70 | 0.0013699 | 0.0006104 |
+| functions | q6 | parallel | 16 / native-2-thread | 1.581 | 2.612 | 1.65 | 0.0019824 | 0.0009911 |
+| functions | q6 | parallel | 32 / native-2-thread | 1.107 | 3.023 | 2.73 | 0.0032783 | 0.0018280 |
+| functions | q1 | single | 1 / native-2-thread | 2.822 | 5.288 | 1.87 | 0.0006333 | 0.0004812 |
+| functions | q1 | parallel | 1 / native-2-thread | 2.893 | 7.226 | 2.50 | 0.0007671 | 0.0005811 |
+| functions | q1 | parallel | 2 / native-2-thread | 1.479 | 3.763 | 2.54 | 0.0008116 | 0.0005251 |
+| functions | q1 | parallel | 4 / native-2-thread | 1.117 | 1.890 | 1.69 | 0.0009275 | 0.0005118 |
+| functions | q1 | parallel | 8 / native-2-thread | 0.939 | 1.436 | 1.53 | 0.0013291 | 0.0006066 |
+| functions | q1 | parallel | 16 / native-2-thread | 0.874 | 1.509 | 1.73 | 0.0019520 | 0.0008308 |
+| functions | q1 | parallel | 32 / native-2-thread | 1.209 | 2.933 | 2.43 | 0.0032479 | 0.0015128 |
+| functions | q12 | single | 1 / native-2-thread | 4.373 | 19.920 | 4.55 | 0.0014711 | 0.0016515 |
+| functions | q12 | parallel | 1 / native-2-thread | 5.247 | 24.605 | 4.69 | 0.0019198 | 0.0019929 |
+| functions | q12 | parallel | 2 / native-2-thread | 3.264 | 12.029 | 3.68 | 0.0020751 | 0.0019613 |
+| functions | q12 | parallel | 4 / native-2-thread | 2.322 | 6.868 | 2.96 | 0.0028667 | 0.0020334 |
+| functions | q12 | parallel | 8 / native-2-thread | 2.243 | 5.034 | 2.24 | 0.0045633 | 0.0030047 |
+| functions | q12 | parallel | 16 / native-2-thread | 2.296 | 5.114 | 2.23 | 0.0079641 | 0.0056811 |
+| functions | q12 | parallel | 32 / native-2-thread | 3.992 | 9.240 | 2.31 | 0.0171981 | 0.0143604 |
+| vm | q6 | single | 1 / native-2-thread | 2.668 | 3.854 | 1.44 | 0.0005361 | 0.0003390 |
+| vm | q6 | parallel | 1 / native-2-thread | 2.355 | 2.701 | 1.15 | 0.0005344 | 0.0003131 |
+| vm | q6 | parallel | 2 / native-2-thread | 1.794 | 1.771 | 0.99 | 0.0005844 | 0.0003488 |
+| vm | q6 | parallel | 4 / native-2-thread | 1.432 | 1.253 | 0.88 | 0.0006727 | 0.0004145 |
+| vm | q6 | parallel | 8 / native-2-thread | 1.287 | 1.051 | 0.82 | 0.0008589 | 0.0005554 |
+| vm | q6 | parallel | 16 / native-2-thread | 0.663 | 0.908 | 1.37 | 0.0009411 | 0.0008177 |
+| vm | q1 | single | 1 / native-2-thread | 2.947 | 2.845 | 0.97 | 0.0003485 | 0.0003063 |
+| vm | q1 | parallel | 1 / native-2-thread | 2.954 | 2.985 | 1.01 | 0.0003573 | 0.0003173 |
+| vm | q1 | parallel | 2 / native-2-thread | 1.626 | 1.830 | 1.13 | 0.0003765 | 0.0003438 |
+| vm | q1 | parallel | 4 / native-2-thread | 1.036 | 1.276 | 1.23 | 0.0004238 | 0.0003996 |
+| vm | q1 | parallel | 8 / native-2-thread | 0.716 | 1.081 | 1.51 | 0.0005119 | 0.0005301 |
+| vm | q1 | parallel | 16 / native-2-thread | 0.642 | 1.095 | 1.70 | 0.0007335 | 0.0008425 |
+| vm | q12 | single | 1 / native-2-thread | 2.602 | 8.661 | 3.33 | 0.0010432 | 0.0009284 |
+| vm | q12 | parallel | 1 / native-2-thread | 5.433 | 11.211 | 2.06 | 0.0012120 | 0.0011202 |
+| vm | q12 | parallel | 2 / native-2-thread | 3.212 | 7.004 | 2.18 | 0.0013032 | 0.0012763 |
+| vm | q12 | parallel | 4 / native-2-thread | 2.361 | 5.008 | 2.12 | 0.0015981 | 0.0015564 |
+| vm | q12 | parallel | 8 / native-2-thread | 1.799 | 4.034 | 2.24 | 0.0024717 | 0.0025420 |
+| vm | q12 | parallel | 16 / native-2-thread | 4.921 | 3.875 | 0.79 | 0.0065669 | 0.0051386 |
+| vertical16 | q6 | single | 1 / small-memory-t2 | 1.545 | 3.636 | 2.35 | 0.0008057 | 0.0010098 |
+| vertical16 | q1 | single | 1 / small-memory-t2 | 2.120 | 2.544 | 1.20 | 0.0007419 | 0.0007712 |
+| vertical16 | q12 | single | 1 / small-memory-t2 | 2.081 | 8.584 | 4.13 | 0.0014386 | 0.0025241 |
+| vertical16 | q6 | single | 1 / aggregate-eight-t2 | 1.599 | 2.344 | 1.47 | 0.0008180 | 0.0007322 |
+| vertical16 | q6 | single | 1 / aggregate-eight-t4 | 0.817 | 1.331 | 1.63 | 0.0006372 | 0.0005639 |
+| vertical16 | q6 | single | 1 / aggregate-eight-t8 | 0.624 | 0.887 | 1.42 | 0.0005927 | 0.0005657 |
+| vertical16 | q6 | single | 1 / aggregate-eight-t16 | 0.537 | 0.683 | 1.27 | 0.0005725 | 0.0005678 |
+| vertical16 | q1 | single | 1 / aggregate-eight-t2 | 2.055 | 2.426 | 1.18 | 0.0007266 | 0.0007459 |
+| vertical16 | q1 | single | 1 / aggregate-eight-t4 | 1.134 | 1.348 | 1.19 | 0.0005137 | 0.0005140 |
+| vertical16 | q1 | single | 1 / aggregate-eight-t8 | 0.670 | 0.820 | 1.22 | 0.0004066 | 0.0004004 |
+| vertical16 | q1 | single | 1 / aggregate-eight-t16 | 0.551 | 0.841 | 1.52 | 0.0003791 | 0.0004049 |
+| vertical16 | q12 | single | 1 / aggregate-eight-t2 | 2.158 | 8.100 | 3.75 | 0.0014566 | 0.0024204 |
+| vertical16 | q12 | single | 1 / aggregate-eight-t4 | 1.119 | 4.093 | 3.66 | 0.0012163 | 0.0015876 |
+| vertical16 | q12 | single | 1 / aggregate-eight-t8 | 0.813 | 2.297 | 2.83 | 0.0011456 | 0.0013234 |
+| vertical16 | q12 | single | 1 / aggregate-eight-t16 | 0.660 | 1.721 | 2.61 | 0.0011101 | 0.0012915 |
+| vertical32 | q6 | single | 1 / aggregate-eight-t2 | 1.485 | 3.516 | 2.37 | 0.0011285 | 0.0017325 |
+| vertical32 | q6 | single | 1 / aggregate-eight-t4 | 0.719 | 1.244 | 1.73 | 0.0007777 | 0.0007886 |
+| vertical32 | q6 | single | 1 / aggregate-eight-t8 | 0.554 | 0.770 | 1.39 | 0.0007020 | 0.0007388 |
+| vertical32 | q6 | single | 1 / aggregate-eight-t16 | 0.481 | 0.837 | 1.74 | 0.0006688 | 0.0007789 |
+| vertical32 | q6 | single | 1 / aggregate-eight-t32 | 0.422 | 0.733 | 1.74 | 0.0006414 | 0.0007343 |
+| vertical32 | q1 | single | 1 / aggregate-eight-t2 | 1.735 | 2.332 | 1.34 | 0.0010460 | 0.0012221 |
+| vertical32 | q1 | single | 1 / aggregate-eight-t4 | 1.064 | 1.332 | 1.25 | 0.0007388 | 0.0007938 |
+| vertical32 | q1 | single | 1 / aggregate-eight-t8 | 0.641 | 0.803 | 1.25 | 0.0005450 | 0.0005676 |
+| vertical32 | q1 | single | 1 / aggregate-eight-t16 | 0.525 | 0.772 | 1.47 | 0.0004922 | 0.0005542 |
+| vertical32 | q1 | single | 1 / aggregate-eight-t32 | 0.454 | 0.714 | 1.57 | 0.0004595 | 0.0005296 |
+| vertical32 | q12 | single | 1 / aggregate-eight-t2 | 1.913 | 8.465 | 4.42 | 0.0018336 | 0.0043001 |
+| vertical32 | q12 | single | 1 / aggregate-eight-t4 | 1.168 | 4.167 | 3.57 | 0.0014925 | 0.0024852 |
+| vertical32 | q12 | single | 1 / aggregate-eight-t8 | 0.727 | 2.301 | 3.16 | 0.0012906 | 0.0018152 |
+| vertical32 | q12 | single | 1 / aggregate-eight-t16 | 0.611 | 1.486 | 2.43 | 0.0012372 | 0.0015353 |
+| vertical32 | q12 | single | 1 / aggregate-eight-t32 | 0.569 | 1.214 | 2.13 | 0.0012184 | 0.0014407 |

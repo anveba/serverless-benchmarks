@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-12-04T14:27:14.362080+00:00",
+  "subscription": "46385788-ee7a-4580-bcf1-29b67b42c316",
+  "resource_group": "sebs-parallel-561266a9453d",
+  "group_exists": false,
+  "remaining_owned_tag_resources": [],
+  "all_checked_experiment_resources_removed": true,
+  "scope": "Owned resource group and subscription resources carrying the unique study owner tag; read-only verification"
+}
