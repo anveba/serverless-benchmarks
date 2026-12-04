@@ -1,0 +1,4 @@
+study,vm_usd_per_hour,function_compute_usd_per_query,break_even_queries_per_hour,vm_capacity_two_slots_queries_per_hour,break_even_within_capacity
+aws-us-east-1,0.09576,5.384e-05,1779,5382,yes
+azure-swedencentral,0.102,8.68e-06,11756,8969,no
+gcp-europe-west1,0.107,7.82e-05,1368,4368,yes

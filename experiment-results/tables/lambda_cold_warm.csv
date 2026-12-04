@@ -1,0 +1,5 @@
+scale_factor,start,samples,five_query_execution_mean_s,client_mean_s
+1,cold,5,10.376,11.052
+1,warm,5,7.145,7.677
+10,cold,5,105.114,105.869
+10,warm,5,102.374,102.642

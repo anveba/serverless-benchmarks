@@ -1,0 +1,13 @@
+engine,query,requests,warm_query_mean_s,end_to_end_mean_s,queue_mean_s
+postgresql,q6,40,2.473,60.631,58.017
+postgresql,q1,40,16.791,75.436,58.449
+postgresql,q12,40,5.162,62.736,57.455
+postgresql,q3,40,3.134,64.073,60.74
+postgresql,q21,40,4.086,66.287,62.078
+postgresql,all,200,6.314,65.833,59.348
+duckdb,q6,40,1.35,2.07,0.003
+duckdb,q1,40,1.866,2.544,0.045
+duckdb,q12,40,1.906,2.441,0.095
+duckdb,q3,40,2.253,2.824,0.041
+duckdb,q21,40,4.372,4.968,0.016
+duckdb,all,200,2.372,2.969,0.04

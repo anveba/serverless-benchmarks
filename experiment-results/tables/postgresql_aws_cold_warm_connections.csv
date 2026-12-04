@@ -1,0 +1,6 @@
+query,cold_execution_s,warm_execution_s,fresh_connection_execution_s,reused_connection_execution_s,cold_credentials_ms,cold_connect_ms
+q6,2.764,0.58,0.557,0.506,1078.693,149.882
+q1,6.651,4.514,4.332,4.26,1077.007,150.027
+q12,3.464,1.165,1.132,1.078,1150.461,144.04
+q3,2.905,0.724,0.7,0.619,1087.29,145.435
+q21,3.17,0.967,0.935,0.867,1079.139,150.374

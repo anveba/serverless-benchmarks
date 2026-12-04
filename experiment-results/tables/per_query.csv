@@ -1,0 +1,151 @@
+study,cloud,system,kind,workload,query,requests,service_mean_s,service_p95_s
+aws-us-east-1,AWS,EC2 VM (DuckDB),always-on,moderate,q6,60,0.707,0.807
+aws-us-east-1,AWS,EC2 VM (DuckDB),always-on,moderate,q1,60,0.593,0.659
+aws-us-east-1,AWS,EC2 VM (DuckDB),always-on,moderate,q12,60,1.383,1.585
+aws-us-east-1,AWS,EC2 VM (DuckDB),always-on,moderate,q3,60,1.3,1.466
+aws-us-east-1,AWS,EC2 VM (DuckDB),always-on,moderate,q21,60,2.558,2.934
+aws-us-east-1,AWS,Lambda (DuckDB),function,moderate,q6,60,1.027,1.478
+aws-us-east-1,AWS,Lambda (DuckDB),function,moderate,q1,60,1.011,1.128
+aws-us-east-1,AWS,Lambda (DuckDB),function,moderate,q12,60,1.639,1.901
+aws-us-east-1,AWS,Lambda (DuckDB),function,moderate,q3,60,1.535,1.684
+aws-us-east-1,AWS,Lambda (DuckDB),function,moderate,q21,60,2.917,3.498
+aws-us-east-1,AWS,EC2 VM (DuckDB),always-on,burst,q6,60,0.678,0.771
+aws-us-east-1,AWS,EC2 VM (DuckDB),always-on,burst,q1,60,0.668,0.775
+aws-us-east-1,AWS,EC2 VM (DuckDB),always-on,burst,q12,60,1.405,1.513
+aws-us-east-1,AWS,EC2 VM (DuckDB),always-on,burst,q3,60,1.327,1.549
+aws-us-east-1,AWS,EC2 VM (DuckDB),always-on,burst,q21,60,2.611,2.839
+aws-us-east-1,AWS,Lambda (DuckDB),function,burst,q6,60,0.877,0.965
+aws-us-east-1,AWS,Lambda (DuckDB),function,burst,q1,60,1.053,1.069
+aws-us-east-1,AWS,Lambda (DuckDB),function,burst,q12,60,1.609,1.944
+aws-us-east-1,AWS,Lambda (DuckDB),function,burst,q3,60,1.484,1.649
+aws-us-east-1,AWS,Lambda (DuckDB),function,burst,q21,60,2.954,3.627
+aws-us-east-1,AWS,EC2 VM (DuckDB),always-on,sparse,q6,40,0.682,0.874
+aws-us-east-1,AWS,EC2 VM (DuckDB),always-on,sparse,q1,40,0.614,0.76
+aws-us-east-1,AWS,EC2 VM (DuckDB),always-on,sparse,q12,40,1.38,1.61
+aws-us-east-1,AWS,EC2 VM (DuckDB),always-on,sparse,q3,40,1.401,1.971
+aws-us-east-1,AWS,EC2 VM (DuckDB),always-on,sparse,q21,40,2.683,3.471
+aws-us-east-1,AWS,Lambda (DuckDB),function,sparse,q6,40,0.998,1.154
+aws-us-east-1,AWS,Lambda (DuckDB),function,sparse,q1,40,1.05,1.097
+aws-us-east-1,AWS,Lambda (DuckDB),function,sparse,q12,40,1.699,2.068
+aws-us-east-1,AWS,Lambda (DuckDB),function,sparse,q3,40,1.646,2.121
+aws-us-east-1,AWS,Lambda (DuckDB),function,sparse,q21,40,3.002,3.377
+aws-eu-north-1,AWS,Lambda (DuckDB),function,moderate,q6,60,0.88,0.907
+aws-eu-north-1,AWS,Lambda (DuckDB),function,moderate,q1,60,1.018,1.151
+aws-eu-north-1,AWS,Lambda (DuckDB),function,moderate,q12,60,1.472,1.539
+aws-eu-north-1,AWS,Lambda (DuckDB),function,moderate,q3,60,1.387,1.461
+aws-eu-north-1,AWS,Lambda (DuckDB),function,moderate,q21,60,2.64,2.82
+aws-eu-north-1,AWS,Athena,managed SQL,moderate,q6,60,1.731,2.433
+aws-eu-north-1,AWS,Athena,managed SQL,moderate,q1,60,2.004,4.415
+aws-eu-north-1,AWS,Athena,managed SQL,moderate,q12,60,2.293,3.263
+aws-eu-north-1,AWS,Athena,managed SQL,moderate,q3,60,1.906,2.894
+aws-eu-north-1,AWS,Athena,managed SQL,moderate,q21,60,2.617,3.382
+aws-eu-north-1,AWS,Lambda (DuckDB),function,burst,q6,60,0.838,0.896
+aws-eu-north-1,AWS,Lambda (DuckDB),function,burst,q1,60,1.049,1.154
+aws-eu-north-1,AWS,Lambda (DuckDB),function,burst,q12,60,1.467,1.547
+aws-eu-north-1,AWS,Lambda (DuckDB),function,burst,q3,60,1.382,1.444
+aws-eu-north-1,AWS,Lambda (DuckDB),function,burst,q21,60,2.61,2.764
+aws-eu-north-1,AWS,Athena,managed SQL,burst,q6,60,1.78,2.316
+aws-eu-north-1,AWS,Athena,managed SQL,burst,q1,60,1.666,2.531
+aws-eu-north-1,AWS,Athena,managed SQL,burst,q12,60,2.285,3.34
+aws-eu-north-1,AWS,Athena,managed SQL,burst,q3,60,1.871,2.646
+aws-eu-north-1,AWS,Athena,managed SQL,burst,q21,60,2.577,3.402
+aws-eu-north-1,AWS,Lambda (DuckDB),function,sparse,q6,40,0.841,0.91
+aws-eu-north-1,AWS,Lambda (DuckDB),function,sparse,q1,40,0.945,1.158
+aws-eu-north-1,AWS,Lambda (DuckDB),function,sparse,q12,40,1.439,1.571
+aws-eu-north-1,AWS,Lambda (DuckDB),function,sparse,q3,40,1.349,1.465
+aws-eu-north-1,AWS,Lambda (DuckDB),function,sparse,q21,40,2.596,2.764
+aws-eu-north-1,AWS,Athena,managed SQL,sparse,q6,40,1.787,3.084
+aws-eu-north-1,AWS,Athena,managed SQL,sparse,q1,40,1.797,2.502
+aws-eu-north-1,AWS,Athena,managed SQL,sparse,q12,40,2.437,3.441
+aws-eu-north-1,AWS,Athena,managed SQL,sparse,q3,40,1.909,2.621
+aws-eu-north-1,AWS,Athena,managed SQL,sparse,q21,40,2.703,3.763
+azure-swedencentral,Azure,Azure VM (DuckDB),always-on,moderate,q6,60,0.429,0.545
+azure-swedencentral,Azure,Azure VM (DuckDB),always-on,moderate,q1,60,0.487,0.546
+azure-swedencentral,Azure,Azure VM (DuckDB),always-on,moderate,q12,60,0.466,0.514
+azure-swedencentral,Azure,Azure VM (DuckDB),always-on,moderate,q3,60,0.594,0.641
+azure-swedencentral,Azure,Azure VM (DuckDB),always-on,moderate,q21,60,0.95,0.988
+azure-swedencentral,Azure,Azure Functions (DuckDB),function,moderate,q6,60,0.579,0.588
+azure-swedencentral,Azure,Azure Functions (DuckDB),function,moderate,q1,60,0.708,0.768
+azure-swedencentral,Azure,Azure Functions (DuckDB),function,moderate,q12,60,0.658,0.722
+azure-swedencentral,Azure,Azure Functions (DuckDB),function,moderate,q3,60,0.809,0.869
+azure-swedencentral,Azure,Azure Functions (DuckDB),function,moderate,q21,60,1.46,1.556
+azure-swedencentral,Azure,Synapse serverless SQL,managed SQL,moderate,q6,60,0.559,0.596
+azure-swedencentral,Azure,Synapse serverless SQL,managed SQL,moderate,q1,60,1.157,1.135
+azure-swedencentral,Azure,Synapse serverless SQL,managed SQL,moderate,q12,60,1.237,1.377
+azure-swedencentral,Azure,Synapse serverless SQL,managed SQL,moderate,q3,60,1.744,1.797
+azure-swedencentral,Azure,Synapse serverless SQL,managed SQL,moderate,q21,60,2.438,2.5
+azure-swedencentral,Azure,Azure VM (DuckDB),always-on,burst,q6,60,0.479,0.576
+azure-swedencentral,Azure,Azure VM (DuckDB),always-on,burst,q1,60,0.734,0.82
+azure-swedencentral,Azure,Azure VM (DuckDB),always-on,burst,q12,60,0.65,0.739
+azure-swedencentral,Azure,Azure VM (DuckDB),always-on,burst,q3,60,0.709,0.805
+azure-swedencentral,Azure,Azure VM (DuckDB),always-on,burst,q21,60,1.442,1.567
+azure-swedencentral,Azure,Azure Functions (DuckDB),function,burst,q6,60,0.527,0.592
+azure-swedencentral,Azure,Azure Functions (DuckDB),function,burst,q1,60,0.721,0.87
+azure-swedencentral,Azure,Azure Functions (DuckDB),function,burst,q12,60,0.681,0.763
+azure-swedencentral,Azure,Azure Functions (DuckDB),function,burst,q3,60,0.774,0.882
+azure-swedencentral,Azure,Azure Functions (DuckDB),function,burst,q21,60,1.478,1.596
+azure-swedencentral,Azure,Synapse serverless SQL,managed SQL,burst,q6,60,0.425,0.783
+azure-swedencentral,Azure,Synapse serverless SQL,managed SQL,burst,q1,60,1.118,1.361
+azure-swedencentral,Azure,Synapse serverless SQL,managed SQL,burst,q12,60,1.218,1.541
+azure-swedencentral,Azure,Synapse serverless SQL,managed SQL,burst,q3,60,1.666,1.858
+azure-swedencentral,Azure,Synapse serverless SQL,managed SQL,burst,q21,60,2.644,3.086
+azure-swedencentral,Azure,Azure VM (DuckDB),always-on,sparse,q6,40,0.464,0.567
+azure-swedencentral,Azure,Azure VM (DuckDB),always-on,sparse,q1,40,0.516,0.603
+azure-swedencentral,Azure,Azure VM (DuckDB),always-on,sparse,q12,40,0.516,0.596
+azure-swedencentral,Azure,Azure VM (DuckDB),always-on,sparse,q3,40,0.647,0.789
+azure-swedencentral,Azure,Azure VM (DuckDB),always-on,sparse,q21,40,1.034,1.154
+azure-swedencentral,Azure,Azure Functions (DuckDB),function,sparse,q6,40,0.693,0.809
+azure-swedencentral,Azure,Azure Functions (DuckDB),function,sparse,q1,40,0.75,0.798
+azure-swedencentral,Azure,Azure Functions (DuckDB),function,sparse,q12,40,0.733,0.802
+azure-swedencentral,Azure,Azure Functions (DuckDB),function,sparse,q3,40,0.86,1.032
+azure-swedencentral,Azure,Azure Functions (DuckDB),function,sparse,q21,40,1.542,1.668
+azure-swedencentral,Azure,Synapse serverless SQL,managed SQL,sparse,q6,40,0.854,1.77
+azure-swedencentral,Azure,Synapse serverless SQL,managed SQL,sparse,q1,40,1.293,2.101
+azure-swedencentral,Azure,Synapse serverless SQL,managed SQL,sparse,q12,40,1.383,1.453
+azure-swedencentral,Azure,Synapse serverless SQL,managed SQL,sparse,q3,40,1.804,2.037
+azure-swedencentral,Azure,Synapse serverless SQL,managed SQL,sparse,q21,40,2.593,2.751
+gcp-europe-west1,Google Cloud,GCE VM (DuckDB),always-on,moderate,q6,60,0.855,0.948
+gcp-europe-west1,Google Cloud,GCE VM (DuckDB),always-on,moderate,q1,60,0.781,0.831
+gcp-europe-west1,Google Cloud,GCE VM (DuckDB),always-on,moderate,q12,60,1.447,1.598
+gcp-europe-west1,Google Cloud,GCE VM (DuckDB),always-on,moderate,q3,60,1.653,1.67
+gcp-europe-west1,Google Cloud,GCE VM (DuckDB),always-on,moderate,q21,60,2.864,3.081
+gcp-europe-west1,Google Cloud,Cloud Run function (DuckDB),function,moderate,q6,60,1.802,1.963
+gcp-europe-west1,Google Cloud,Cloud Run function (DuckDB),function,moderate,q1,60,2.085,2.467
+gcp-europe-west1,Google Cloud,Cloud Run function (DuckDB),function,moderate,q12,60,2.216,2.518
+gcp-europe-west1,Google Cloud,Cloud Run function (DuckDB),function,moderate,q3,60,2.543,2.827
+gcp-europe-west1,Google Cloud,Cloud Run function (DuckDB),function,moderate,q21,60,4.603,5.208
+gcp-europe-west1,Google Cloud,BigQuery on-demand,managed SQL,moderate,q6,60,0.509,0.621
+gcp-europe-west1,Google Cloud,BigQuery on-demand,managed SQL,moderate,q1,60,0.582,0.714
+gcp-europe-west1,Google Cloud,BigQuery on-demand,managed SQL,moderate,q12,60,0.699,0.915
+gcp-europe-west1,Google Cloud,BigQuery on-demand,managed SQL,moderate,q3,60,0.894,1.046
+gcp-europe-west1,Google Cloud,BigQuery on-demand,managed SQL,moderate,q21,60,0.965,1.083
+gcp-europe-west1,Google Cloud,GCE VM (DuckDB),always-on,burst,q6,60,0.888,0.965
+gcp-europe-west1,Google Cloud,GCE VM (DuckDB),always-on,burst,q1,60,1.013,1.166
+gcp-europe-west1,Google Cloud,GCE VM (DuckDB),always-on,burst,q12,60,1.576,1.697
+gcp-europe-west1,Google Cloud,GCE VM (DuckDB),always-on,burst,q3,60,1.594,1.698
+gcp-europe-west1,Google Cloud,GCE VM (DuckDB),always-on,burst,q21,60,3.172,3.346
+gcp-europe-west1,Google Cloud,Cloud Run function (DuckDB),function,burst,q6,60,1.654,1.858
+gcp-europe-west1,Google Cloud,Cloud Run function (DuckDB),function,burst,q1,60,2.032,2.375
+gcp-europe-west1,Google Cloud,Cloud Run function (DuckDB),function,burst,q12,60,2.217,2.591
+gcp-europe-west1,Google Cloud,Cloud Run function (DuckDB),function,burst,q3,60,2.539,2.777
+gcp-europe-west1,Google Cloud,Cloud Run function (DuckDB),function,burst,q21,60,4.665,5.084
+gcp-europe-west1,Google Cloud,BigQuery on-demand,managed SQL,burst,q6,60,0.476,0.593
+gcp-europe-west1,Google Cloud,BigQuery on-demand,managed SQL,burst,q1,60,0.537,0.713
+gcp-europe-west1,Google Cloud,BigQuery on-demand,managed SQL,burst,q12,60,0.643,0.869
+gcp-europe-west1,Google Cloud,BigQuery on-demand,managed SQL,burst,q3,60,0.863,1.007
+gcp-europe-west1,Google Cloud,BigQuery on-demand,managed SQL,burst,q21,60,0.924,1.021
+gcp-europe-west1,Google Cloud,GCE VM (DuckDB),always-on,sparse,q6,40,0.895,0.978
+gcp-europe-west1,Google Cloud,GCE VM (DuckDB),always-on,sparse,q1,40,0.875,0.914
+gcp-europe-west1,Google Cloud,GCE VM (DuckDB),always-on,sparse,q12,40,1.726,1.818
+gcp-europe-west1,Google Cloud,GCE VM (DuckDB),always-on,sparse,q3,40,1.726,1.786
+gcp-europe-west1,Google Cloud,GCE VM (DuckDB),always-on,sparse,q21,40,3.242,3.525
+gcp-europe-west1,Google Cloud,Cloud Run function (DuckDB),function,sparse,q6,40,1.858,2.015
+gcp-europe-west1,Google Cloud,Cloud Run function (DuckDB),function,sparse,q1,40,2.034,2.25
+gcp-europe-west1,Google Cloud,Cloud Run function (DuckDB),function,sparse,q12,40,2.318,2.588
+gcp-europe-west1,Google Cloud,Cloud Run function (DuckDB),function,sparse,q3,40,2.681,3.093
+gcp-europe-west1,Google Cloud,Cloud Run function (DuckDB),function,sparse,q21,40,4.755,5.106
+gcp-europe-west1,Google Cloud,BigQuery on-demand,managed SQL,sparse,q6,40,0.692,0.88
+gcp-europe-west1,Google Cloud,BigQuery on-demand,managed SQL,sparse,q1,40,0.735,0.83
+gcp-europe-west1,Google Cloud,BigQuery on-demand,managed SQL,sparse,q12,40,0.859,1.08
+gcp-europe-west1,Google Cloud,BigQuery on-demand,managed SQL,sparse,q3,40,1.063,1.271
+gcp-europe-west1,Google Cloud,BigQuery on-demand,managed SQL,sparse,q21,40,1.134,1.271

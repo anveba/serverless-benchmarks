@@ -1,0 +1,4 @@
+memory_mb,samples,five_query_execution_mean_s,billed_gb_seconds_mean
+1024,5,10.836,10.837
+2048,5,7.021,14.043
+3008,5,6.516,19.141
