@@ -15,6 +15,7 @@ import tempfile
 import threading
 import time
 import uuid
+import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -25,6 +26,15 @@ QUERY_FILE = ROOT / "benchmarks/700.analytics/710.sql-query/python/queries.py"
 spec = importlib.util.spec_from_file_location("sebs_baseline_queries", QUERY_FILE)
 queries = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(queries)
+
+
+GCS_TOKEN = "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token"
+
+
+def gcs_token():
+    request = urllib.request.Request(GCS_TOKEN, headers={"Metadata-Flavor": "Google"})
+    with urllib.request.urlopen(request, timeout=10) as response:
+        return json.load(response)["access_token"]
 
 
 def literal(value):
@@ -52,11 +62,15 @@ class QueryService:
     Memory limit is per connection, not a total process/container memory cap.
     Local file mode exists for offline smoke tests; AWS comparisons use S3 mode.
     """
-    def __init__(self, manifest, workers=2, threads=2, memory_limit="768MB", region="us-east-1"):
+    def __init__(self, manifest, workers=2, threads=2, memory_limit="768MB", region="us-east-1",
+                 storage="s3"):
         if type(workers) is not int or workers < 1 or type(threads) is not int or threads < 1:
             raise ValueError("workers and threads must be positive integers")
         if not re.fullmatch(r"[1-9][0-9]*(?:MB|GB)", memory_limit):
             raise ValueError("memory-limit must be a positive integer followed by MB or GB")
+        if storage not in ("s3", "gcs"):
+            raise ValueError("storage must be s3 or gcs")
+        self.storage = storage
         self.input = manifest.get("input", manifest)
         if self.input.get("access_mode", "httpfs") not in ("httpfs", "azure", "local"):
             raise ValueError("Supported modes are httpfs (S3), azure and local (offline tests)")
@@ -80,6 +94,7 @@ class QueryService:
                 "memory_limit_per_query": self.memory_limit,
                 "connection_policy": "fresh_per_request", "external_file_cache": False,
                 "access_mode": self.input.get("access_mode", "httpfs"),
+                "storage": self.storage,
                 "scale_factor": self.input.get("scale_factor"),
                 "started_at": self.started}
 
@@ -99,6 +114,10 @@ class QueryService:
                 raise RuntimeError("Azure storage setting missing from service process")
             con.execute("SET azure_transport_option_type='curl'")
             con.execute("CREATE SECRET storage (TYPE azure, CONNECTION_STRING " + literal(value) + ")")
+            return
+        if self.storage == "gcs":
+            # the VM's service account, so no HMAC key is copied to it
+            con.execute("CREATE SECRET storage (TYPE gcs, BEARER_TOKEN " + literal(gcs_token()) + ")")
             return
         import boto3
         # A separate session per request supports EC2 instance-role credentials
@@ -137,7 +156,8 @@ class QueryService:
                         paths = self.input["tables"][table]
                         if self.input.get("access_mode", "httpfs") != "local":
                             bucket = self.input["bucket"]["bucket"]
-                            scheme = "az" if self.input.get("access_mode") == "azure" else "s3"
+                            scheme = "az" if self.input.get("access_mode") == "azure" else \
+                                {"s3": "s3", "gcs": "gs"}[self.storage]
                             paths = [f"{scheme}://{bucket}/{key}" for key in paths]
                         expression = "[" + ", ".join(literal(path) for path in paths) + "]"
                         con.execute(f"CREATE VIEW {table} AS SELECT * FROM read_parquet({expression})")
@@ -225,6 +245,7 @@ def main():
     parser.add_argument("--threads", default=2, type=int)
     parser.add_argument("--memory-limit", default="768MB")
     parser.add_argument("--region", default="us-east-1")
+    parser.add_argument("--storage", choices=["s3", "gcs"], default="s3")
     parser.add_argument("--install-extensions", action="store_true",
                         help="Install httpfs before serving; do not include this setup in timings")
     args = parser.parse_args()
@@ -234,7 +255,7 @@ def main():
     if duckdb.__version__ != "2.0.0":
         parser.error("This baseline requires duckdb==2.0.0")
     service = QueryService(json.loads(args.manifest.read_text()), args.workers,
-                           args.threads, args.memory_limit, args.region)
+                           args.threads, args.memory_limit, args.region, args.storage)
     service.check_extensions(args.install_extensions)
     server = Server((args.host, args.port), service, token)
     print(json.dumps({"listening": f"{args.host}:{args.port}", **service.health()}), flush=True)
