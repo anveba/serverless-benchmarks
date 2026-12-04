@@ -138,11 +138,12 @@ lower than Lambda's; Azure VM window cost was about 5.1% higher than EC2's becau
 fixed sparse windows dominate and its hourly rate was higher. Storage fees are
 excluded, so this is not a full-system cost ranking.
 
-Athena was tested separately in eu-north-1 from a laptop, two moderate repetitions
-per backend. Mean/p95: Athena 2.154/3.408 s, paired Lambda 1.576/2.837 s. Estimated
-Athena scan cost was ~$0.0302/100; paired Lambda compute/request cost ~$0.0049/100
-plus ~$0.0094/100 S3 GET/HEAD. Driver/region/repetition/pricing differences prevent
-a controlled Athena-versus-Synapse ranking. See the AWS handoff's Athena section.
+Athena was rerun in eu-north-1 on 22 November from an in-region driver, with the
+same three workloads and repetitions. Moderate mean/p95: Athena 2.116/3.172 s, paired
+Lambda 1.479/2.701 s. Estimated Athena scan cost was ~$0.0302/100; paired Lambda
+compute/request cost ~$0.0049/100 plus ~$0.0094/100 S3 GET/HEAD. Region, date and
+pricing-scope differences prevent a controlled Athena-versus-Synapse ranking. See the
+AWS handoff's Athena section.
 
 ## Files and responsibilities
 

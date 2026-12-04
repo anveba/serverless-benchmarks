@@ -138,7 +138,7 @@ per-request results and cleanup commands are consolidated in the
 [SQL comparison runbook](../evaluation/sql/README.md). EC2 had lower latency at
 two concurrent requests; sparse Lambda measured-window compute was about 14.3x
 cheaper. Cost estimates exclude full setup/inter-run uptime and storage/network
-charges. Higher concurrency and Athena are next; neither has been measured.
+charges. Higher concurrency has not been measured. Athena was measured separately, see below.
 Cleanup commands are prepared; AWS termination/deletion is not yet verified.
 
 ## Athena comparison (eu-north-1)
@@ -146,6 +146,56 @@ Cleanup commands are prepared; AWS termination/deletion is not yet verified.
 Athena runs the same five queries on the same Parquet files, through Glue external tables.
 The SQL is unchanged and all answers validate. Setup and replay use `evaluation/sql/athena_setup.py`
 and `evaluation/sql/athena_client.py`; see the [comparison runbook](../evaluation/sql/README.md#athena).
+
+SF1, 22 November, driver on an EC2 `m7i-flex.large` in eu-north-1. 100 requests per run, at most 2 in
+flight: moderate (every 2 s) and burst (all at once) three times, sparse (every 30 s) twice. Backend
+order rotates. Lambda at 2048 MB. Results:
+[aws-eu-north-1-athena-lambda-sf1-inregion.json](results/aws-eu-north-1-athena-lambda-sf1-inregion.json).
+
+| Workload | Lambda mean / p95 (s) | Athena mean / p95 (s) |
+|---|---:|---:|
+| Moderate | 1.479 / 2.701 | 2.116 / 3.172 |
+| Burst | 36.884 / 70.060 | 51.503 / 96.428 |
+| Sparse | 1.434 / 2.694 | 2.127 / 3.178 |
+
+Burst latency includes waiting for one of the two client slots; mean service time was 1.47 s for
+Lambda and 2.04 s for Athena. Two slots say nothing about how either service scales.
+
+| Query, moderate | Lambda mean / p95 (s) | Athena mean / p95 (s) |
+|---|---:|---:|
+| Q6 | 0.88 / 0.91 | 1.74 / 2.45 |
+| Q1 | 1.02 / 1.15 | 2.01 / 4.46 |
+| Q12 | 1.47 / 1.54 | 2.29 / 3.27 |
+| Q3 | 1.39 / 1.46 | 1.92 / 2.90 |
+| Q21 | 2.64 / 2.82 | 2.62 / 3.39 |
+
+1,600/1,600 valid, no failures, 2 Lambda cold starts, no reused Athena results. Athena leaves out
+`planning_ms` for 13 of its 800 queries. Its client polls every 0.1 s, which is part of its latency.
+
+Estimated cost per 100 queries: Lambda $0.0047-0.0049 compute plus $0.0094 for S3 requests, together
+about $0.014; Athena $0.030 for scanned data, about 2.1x as much. Prices were checked against the AWS
+list for eu-north-1 on 22 November. Athena's own S3 requests and the driver VM are not included.
+
+Limits: one size, one memory setting, two requests in flight. These runs are not comparable with the
+us-east-1 EC2 runs; compare each with its own Lambda.
+
+To repeat, create the Lambda function and Athena tables, then:
+
+```bash
+python -m evaluation.sql.athena_driver launch --run-id RUN --plan PLAN --trace TRACE \
+  --athena-state STATE --ami UBUNTU_AMI
+python -m evaluation.sql.athena_driver status --run-id RUN
+python -m evaluation.sql.athena_driver collect --run-id RUN
+```
+
+It needs an instance profile `sebs-driver-role` with access to the function, Athena, Glue and the
+benchmark bucket. The VM terminates itself; collect before deleting the bucket.
+
+### Laptop driver, 6 November (superseded)
+
+With the driver in the region, median client overhead at moderate load fell from 0.095 to 0.020 s for
+Lambda and from 0.346 to 0.210 s for Athena. The laptop therefore cost Athena about 0.06 s more, small
+next to the difference between the two (0.58 s then, 0.64 s now).
 
 SF1, moderate workload (100 requests every 2 s, at most 2 in flight), two runs per backend in the
 order Lambda, Athena, Athena, Lambda. Lambda at 2048 MB. Driver: a laptop, not an EC2 instance in

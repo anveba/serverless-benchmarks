@@ -29,7 +29,7 @@ def main():
         raise SystemExit(0 if run(trace, client, args.output_dir) else 1)
     plan = json.loads(args.plan.read_text())
     if args.backend == "ec2":
-        token = boto3.client("ssm", region_name=plan["region"]).get_parameter(
+        token = plan.get("service_token") or boto3.client("ssm", region_name=plan["region"]).get_parameter(
             Name=plan["token_parameter"], WithDecryption=True)["Parameter"]["Value"]
         client = ServiceClient(plan["server_endpoint"], token)
     else:

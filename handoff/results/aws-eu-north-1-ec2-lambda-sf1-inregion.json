@@ -1,0 +1,84 @@
+{
+  "study": "EC2 always-on DuckDB service vs Lambda, SF1, both in eu-north-1, driver VM in region (rerun of the us-east-1 EC2 study)",
+  "date": "2026-11-29",
+  "setup": {
+    "server": "m7i-flex.large, Ubuntu 24.04, DuckDB 2.0.0, 2 workers x 2 threads, 1536 MB per query, fresh connection per request",
+    "lambda": "2048 MB, x86_64, Python 3.12, 2 DuckDB threads",
+    "driver": "m7i-flex.large, same default VPC/security group",
+    "protocol": "Q6,Q1,Q12,Q3,Q21 rotating; 100 requests per run; moderate 2 s x3, burst 0 s x3, sparse 30 s x2; max 2 in flight; alternating backend order; no retries; validation after timing"
+  },
+  "results": {
+    "moderate/ec2": {
+      "runs": 3,
+      "requests": 300,
+      "valid": 300,
+      "mean_s": 1.146,
+      "median_s": 1.139,
+      "p95_s": 2.287,
+      "mean_service_s": 1.146,
+      "mean_window_s": 200.2,
+      "cost_per_100_usd": 0.00532
+    },
+    "moderate/lambda": {
+      "runs": 3,
+      "requests": 300,
+      "valid": 300,
+      "mean_s": 1.478,
+      "median_s": 1.379,
+      "p95_s": 2.665,
+      "mean_service_s": 1.478,
+      "mean_window_s": 200.7,
+      "cost_per_100_usd": 0.00487,
+      "cold_starts": 2
+    },
+    "burst/ec2": {
+      "runs": 3,
+      "requests": 300,
+      "valid": 300,
+      "mean_s": 31.046,
+      "median_s": 31.285,
+      "p95_s": 58.257,
+      "mean_service_s": 1.229,
+      "mean_window_s": 62.2,
+      "cost_per_100_usd": 0.00165
+    },
+    "burst/lambda": {
+      "runs": 3,
+      "requests": 300,
+      "valid": 300,
+      "mean_s": 35.777,
+      "median_s": 35.962,
+      "p95_s": 67.754,
+      "mean_service_s": 1.423,
+      "mean_window_s": 72.4,
+      "cost_per_100_usd": 0.0047,
+      "cold_starts": 0
+    },
+    "sparse/ec2": {
+      "runs": 2,
+      "requests": 200,
+      "valid": 200,
+      "mean_s": 1.151,
+      "median_s": 1.155,
+      "p95_s": 2.258,
+      "mean_service_s": 1.151,
+      "mean_window_s": 2972.3,
+      "cost_per_100_usd": 0.07906
+    },
+    "sparse/lambda": {
+      "runs": 2,
+      "requests": 200,
+      "valid": 200,
+      "mean_s": 1.457,
+      "median_s": 1.377,
+      "p95_s": 2.639,
+      "mean_service_s": 1.457,
+      "mean_window_s": 2972.6,
+      "cost_per_100_usd": 0.0048,
+      "cold_starts": 1
+    }
+  },
+  "cost_scope": "workload window only; EC2 at $0.09576/h (same rate as the us-east-1 study, not an eu-north-1 quote); Lambda billed GB-s x $0.0000166667 + $0.20/M requests; S3 requests, EBS, IPv4, driver excluded",
+  "raw": "results/athena-driver/ec2-full-1/ (local only)",
+  "automatic_retries": false
+}
