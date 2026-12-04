@@ -1,0 +1,46 @@
+{
+  "study": "GCP DuckDB function, controlled cold vs warm starts, SF1",
+  "date": "2026-11-28",
+  "function": "710.sql-query, Cloud Functions gen2, Python 3.12, 2048 MiB, 1 vCPU, one request per instance, europe-west1",
+  "driver": "n2-standard-2 VM in europe-west1-b",
+  "method": "per query 10 rounds: change an environment variable (new revision, as SeBS enforce_cold_start), call once (cold), then twice more (warm); all 50 cold and 100 warm calls had the expected cold flag and each round stayed on one instance",
+  "caveat": "Cloud Run starts an instance while deploying a revision, so the cold call mostly measures the first request on a fresh instance; container boot is largely not included. DuckDB query time was not recorded (field path bug, fixed afterwards).",
+  "cold": {
+    "samples": 50,
+    "valid": 50,
+    "client_mean_s": 5.928,
+    "client_median_s": 5.652,
+    "client_p95_s": 8.222,
+    "handler_mean_s": 5.883
+  },
+  "warm": {
+    "samples": 100,
+    "valid": 100,
+    "client_mean_s": 2.33,
+    "client_median_s": 1.936,
+    "client_p95_s": 5.1,
+    "handler_mean_s": 2.31
+  },
+  "per_query": {
+    "q6": {
+      "cold_client_mean_s": 4.945,
+      "warm_client_mean_s": 1.263
+    },
+    "q1": {
+      "cold_client_mean_s": 4.891,
+      "warm_client_mean_s": 1.338
+    },
+    "q12": {
+      "cold_client_mean_s": 5.951,
+      "warm_client_mean_s": 2.044
+    },
+    "q3": {
+      "cold_client_mean_s": 6.026,
+      "warm_client_mean_s": 2.302
+    },
+    "q21": {
+      "cold_client_mean_s": 7.828,
+      "warm_client_mean_s": 4.704
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "study": "GCP Cloud Function (DuckDB, 710.sql-query) cold vs warm, SF1, europe-west1, driver VM in europe-west1-b",
+  "date": "2026-11-28/29",
+  "function": "gen2, same config as the main study (1 vCPU)",
+  "design": {
+    "forced": "10 rounds x 5 queries; env var changed before each cold call (SeBS enforce_cold_start), then 2 warm calls",
+    "idle": "5 separate function copies (one per query), called every 1200 s for 6 cycles: 1 call after idle + 2 warm"
+  },
+  "results": {
+    "forced_cold": {
+      "n": 50,
+      "valid": 50,
+      "is_cold": 50,
+      "client_s_mean": 5.747,
+      "handler_s_mean": 5.704,
+      "connect_s_mean": 0.968,
+      "setup_s_mean": 0.171,
+      "query_s_mean": 1.757,
+      "client_s_median": 5.597,
+      "client_s_p95": 7.24,
+      "outside_handler_s_mean": 0.044,
+      "import_and_other_s_mean": 2.808
+    },
+    "warm_after_forced": {
+      "n": 100,
+      "valid": 100,
+      "is_cold": 0,
+      "client_s_mean": 2.214,
+      "handler_s_mean": 2.194,
+      "connect_s_mean": 0.136,
+      "setup_s_mean": 0.117,
+      "query_s_mean": 1.883,
+      "client_s_median": 1.807,
+      "client_s_p95": 4.934,
+      "outside_handler_s_mean": 0.02,
+      "import_and_other_s_mean": 0.059
+    },
+    "idle_cold": {
+      "n": 30,
+      "valid": 30,
+      "is_cold": 30,
+      "client_s_mean": 5.329,
+      "handler_s_mean": 4.425,
+      "connect_s_mean": 0.533,
+      "setup_s_mean": 0.152,
+      "query_s_mean": 1.669,
+      "client_s_median": 5.357,
+      "client_s_p95": 7.209,
+      "outside_handler_s_mean": 0.904,
+      "import_and_other_s_mean": 2.071
+    },
+    "warm_after_idle": {
+      "n": 60,
+      "valid": 60,
+      "is_cold": 0,
+      "client_s_mean": 1.921,
+      "handler_s_mean": 1.902,
+      "connect_s_mean": 0.132,
+      "setup_s_mean": 0.113,
+      "query_s_mean": 1.603,
+      "client_s_median": 1.642,
+      "client_s_p95": 4.328,
+      "outside_handler_s_mean": 0.019,
+      "import_and_other_s_mean": 0.053
+    }
+  },
+  "breakdown_notes": [
+    "handler_s includes the first 'from function import function' (imports duckdb) on a fresh instance",
+    "connect_s includes LOAD httpfs; about 0.8 s more on a cold instance",
+    "query_s is the same cold and warm: the data is not cached between requests either way",
+    "idle cold also shows ~0.9 s outside the handler (instance start), which the forced method hides because Cloud Run pre-starts an instance on deploy"
+  ],
+  "all_valid": true,
+  "automatic_retries": false,
+  "raw": "results/gcp-coldwarm-2/driver/runs/full-1/coldwarm/run-1/gcp-function/"
+}
