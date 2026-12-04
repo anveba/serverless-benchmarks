@@ -52,6 +52,9 @@ class FrozenSqlBenchmark:
 def bind(experiment, attachment, output_dir, session=None, check_only=False):
     from sebs.experiments.sql_parallel import validate_settings
     data = json.loads(Path(attachment).read_text()) if not isinstance(attachment,dict) else copy.deepcopy(attachment)
+    if data.get('provider') == 'azure':
+        from sebs.experiments.sql_azure_attachment import bind as bind_azure
+        return bind_azure(experiment,data,output_dir,session,check_only)
     settings = validate_settings(experiment.config.experiment_settings('sql-parallel'))
     experiment._out=Path(output_dir)/'sql-parallel'
     if not check_only and experiment._out.exists() and any(experiment._out.iterdir()):
@@ -124,7 +127,7 @@ def bind(experiment, attachment, output_dir, session=None, check_only=False):
 def run_attached(config_path, attachment_path, output_dir, check_only=False):
     from sebs.experiments.sql_parallel import SqlParallel
     config=json.loads(Path(config_path).read_text())
-    if config['deployment']['name'] != 'aws':raise ValueError('Attachment mode currently supports AWS only')
+    if config['deployment']['name'] not in ('aws','azure'):raise ValueError('Attachment mode supports AWS and Azure only')
     output=Path(output_dir);output.mkdir(parents=True,exist_ok=True)
     experiment=SqlParallel(Config.deserialize(config['experiments']))
     report=experiment.prepare_existing(attachment_path,output,check_only=check_only)

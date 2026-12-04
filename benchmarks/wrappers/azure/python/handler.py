@@ -100,7 +100,18 @@ def main(req: func.HttpRequest, context: func.Context) -> func.HttpResponse:
     # We are deployed in the same directory
     from . import function
     try:
-        ret = function.handler(req_json)
+        accounting = req_json.pop('sebs_blob_accounting', False)
+        if accounting:
+            if (os.environ.get('SEBS_PARALLEL') != '1' or req_json.get('access_mode') != 'azure'
+                    or req_json.get('profile') is not True):
+                raise ValueError('Blob accounting requires the owned parallel diagnostic and profiling')
+            from .blob_accounting import Accounting
+            from .storage import storage as Storage
+            with Accounting(Storage.get_instance()) as counters:
+                ret = function.handler(req_json)
+            ret['blob_accounting'] = counters.report()
+        else:
+            ret = function.handler(req_json)
     except Exception as error:
         _sql_job_finish(receipt, error=error)
         raise

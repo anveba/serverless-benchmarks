@@ -17,7 +17,7 @@ from sebs.utils import serialize
 def validate_settings(settings):
     settings = copy.deepcopy(settings)
     allowed = {'queries', 'workers', 'repetitions', 'memory', 'threads',
-               'duckdb-memory-mb', 'input-size', 'profile', 'access-mode', 's3-accounting'}
+               'duckdb-memory-mb', 'input-size', 'profile', 'access-mode', 's3-accounting', 'blob-accounting', 'variants'}
     if set(settings) - allowed:
         raise ValueError('Unknown sql-parallel settings: ' + str(sorted(set(settings) - allowed)))
     queries = settings.get('queries', ['q6'])
@@ -53,6 +53,26 @@ def validate_settings(settings):
         raise ValueError('s3-accounting must be a boolean')
     if settings['s3-accounting'] and (settings['access-mode'] != 'httpfs' or not settings['profile']):
         raise ValueError('S3 accounting requires httpfs and profiling')
+    settings.setdefault('blob-accounting', False)
+    if type(settings['blob-accounting']) is not bool:
+        raise ValueError('blob-accounting must be a boolean')
+    if settings['blob-accounting'] and (settings['access-mode'] != 'azure' or not settings['profile']):
+        raise ValueError('Blob accounting requires native Azure access and profiling')
+    variants = settings.get('variants')
+    if variants is not None:
+        if not isinstance(variants, list) or not variants:
+            raise ValueError('variants must be a nonempty explicit subset')
+        parsed = []
+        for variant in variants:
+            if not isinstance(variant, dict) or set(variant) != {'mode', 'workers'}:
+                raise ValueError('variant must contain mode and workers')
+            mode, count = variant['mode'], variant['workers']
+            if (mode not in ('single', 'parallel') or type(count) is not int
+                    or (mode == 'single' and count != 1) or (mode == 'parallel' and count not in workers)):
+                raise ValueError('variant is outside configured worker counts')
+            parsed.append((mode, count))
+        if len(set(parsed)) != len(parsed):
+            raise ValueError('Duplicate variant')
     settings.update(queries=queries, workers=workers)
     return settings
 
@@ -107,7 +127,8 @@ def parallel_query(query, tables, workers, prefix, stage):
 def schedule(settings):
     """Include the whole-query baseline and distributed one-worker control."""
     plan = []
-    variants = [('single', 1)] + [('parallel', w) for w in settings['workers']]
+    variants = ([(v['mode'], v['workers']) for v in settings['variants']]
+                if settings.get('variants') is not None else [('single', 1)] + [('parallel', w) for w in settings['workers']])
     for repetition in range(settings['repetitions']):
         # Rotate ordering rather than always giving a particular variant first access.
         shift = repetition % len(variants)
@@ -251,11 +272,13 @@ class SqlParallel(SqlWorkload):
                          'memory_limit_mb': self._settings['duckdb-memory-mb'],
                          'profile': self._settings['profile'],
                          's3_accounting': self._settings['s3-accounting'],
+                         **({'sebs_blob_accounting': True} if self._settings['blob-accounting'] else {}),
                          'access_mode': self._settings['access-mode']}
         plan = schedule(self._settings)
         trace = {'settings': self._settings, 'input': self._input, 'plan': plan,
                  'automatic_retries': False, 'warmup': False,
-                 'measurement_use': ('S3 request accounting diagnostic; do not pool latency with profile-off runs'
+                 'measurement_use': ('Blob request accounting diagnostic; do not pool latency with profile-off runs'
+                                     if self._settings['blob-accounting'] else 'S3 request accounting diagnostic; do not pool latency with profile-off runs'
                                      if self._settings['s3-accounting'] else 'profile-off performance'
                                      if not self._settings['profile'] else 'profile-on diagnostic'),
                  'validation_in_timing': False, 'coordinator': 'machine running SeBS',
