@@ -10,6 +10,7 @@ This exercises database connections, network/protocol overhead and remote SQL
 execution. `710.sql-query` instead runs DuckDB inside the function over Parquet.
 
 [Setup, normal SeBS commands, measurements and cleanup](../../../docs/sql-postgresql-aws.md).
+Google Cloud uses the same storage interface: [GCP setup](../../../docs/sql-postgresql-gcp.md).
 
 ## SeBS integration
 

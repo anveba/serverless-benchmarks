@@ -1663,6 +1663,8 @@ class CloudFunctionGen2Strategy(DeploymentStrategy):
         self.logging = logging_handlers
         self.function_client = build("cloudfunctions", "v2", cache_discovery=False)
         self.run_client = build("run", "v2", cache_discovery=False)
+        # set by GCP before each create/update of a function using GCP SQL storage
+        self.sql_options: Dict = {}
 
     @staticmethod
     def get_full_function_name(project_name: str, location: str, func_name: str) -> str:
@@ -1738,7 +1740,7 @@ class CloudFunctionGen2Strategy(DeploymentStrategy):
             Service configuration payload for Cloud Functions Gen2.
         """
         dep_config = self.config.deployment_config.function_gen2_config
-        return {
+        service_config = {
             "availableMemory": f"{benchmark_config.memory}Mi",
             "timeoutSeconds": benchmark_config.timeout,
             "environmentVariables": envs,
@@ -1749,6 +1751,19 @@ class CloudFunctionGen2Strategy(DeploymentStrategy):
             "ingressSettings": "ALLOW_ALL",
             "allTrafficOnLatestRevision": True,
         }
+        if self.sql_options:
+            # Private database access: Direct VPC egress, with the tag the firewall admits.
+            # Redeployments must repeat these settings, so every update sets them.
+            service_config["serviceAccountEmail"] = self.sql_options["service_account"]
+            service_config["directVpcNetworkInterface"] = [
+                {
+                    "network": self.sql_options["network"],
+                    "subnetwork": self.sql_options["subnetwork"],
+                    "tags": self.sql_options["tags"],
+                }
+            ]
+            service_config["directVpcEgress"] = "VPC_EGRESS_PRIVATE_RANGES_ONLY"
+        return service_config
 
     def _build_body(
         self,
@@ -2299,6 +2314,32 @@ class GCP(System):
             return "gen2"
         return None
 
+    def _attach_sql_options(
+        self, strategy, deployment_type: FunctionDeploymentType, code_package: Benchmark
+    ) -> None:
+        """Pass the private network settings of GCP SQL storage to the gen2 strategy.
+
+        Args:
+            strategy: Deployment strategy about to create or update the function.
+            deployment_type: Resolved deployment type of the function.
+            code_package: Benchmark being deployed.
+        """
+        options: Dict = {}
+        if code_package.uses_sql:
+            options = self.system_resources.get_sql_storage().function_options()
+            # Docker storage needs no network settings
+            if "network" not in options:
+                options = {}
+        if options and deployment_type != FunctionDeploymentType.FUNCTION_GEN2:
+            raise RuntimeError("GCP SQL storage requires function-gen2 deployments")
+        if options and options["region"] != self.config.region:
+            raise RuntimeError(
+                f"GCP SQL storage is in {options['region']}, functions in {self.config.region}; "
+                "Direct VPC egress needs both in the same region"
+            )
+        if deployment_type == FunctionDeploymentType.FUNCTION_GEN2:
+            strategy.sql_options = options
+
     def _strategy_for_deployment_type(self, deployment_type: FunctionDeploymentType):
         """Return the deployment strategy for a resolved GCP deployment type.
 
@@ -2589,6 +2630,7 @@ class GCP(System):
 
         deployment_type = self._resolve_deployment_type(system_variant)
         strategy = self._strategy_for_deployment_type(deployment_type)
+        self._attach_sql_options(strategy, deployment_type, code_package)
 
         # Check if function/service already exists
         function_exists = strategy.function_exists(project_name, location, func_name)
@@ -2749,6 +2791,7 @@ class GCP(System):
 
         # Select deployment strategy
         strategy = self._strategy_for_deployment_type(function.deployment_type)
+        self._attach_sql_options(strategy, function.deployment_type, code_package)
 
         # Generate environment variables
         envs = {
@@ -2821,6 +2864,7 @@ class GCP(System):
 
         # Select deployment strategy
         strategy = self._strategy_for_deployment_type(function.deployment_type)
+        self._attach_sql_options(strategy, function.deployment_type, code_package)
 
         # Get full resource name for env merging
         full_func_name = strategy.get_full_function_name(

@@ -28,15 +28,20 @@ class PostgreSQLConfig:
     subnet_id: str = ""
     ami_id: str = ""
     instance_type: str = "m7i-flex.large"
+    project: str = ""
+    zone: str = ""
+    network: str = "default"
+    subnetwork: str = "default"
+    machine_type: str = "e2-standard-2"
 
     @classmethod
     def deserialize(cls, data):
         if not isinstance(data, dict) or set(data) - set(cls.__dataclass_fields__):
             raise ValueError("Unknown PostgreSQL storage configuration fields")
         ret = cls(**data)
-        if ret.type != "postgresql" or ret.provider not in ("docker", "aws"):
+        if ret.type != "postgresql" or ret.provider not in ("docker", "aws", "gcp"):
             raise ValueError(
-                "SQL storage supports PostgreSQL with provider docker or aws"
+                "SQL storage supports PostgreSQL with provider docker, aws or gcp"
             )
         if (
             type(ret.cpus) is not int
@@ -66,6 +71,16 @@ class PostgreSQLConfig:
             raise ValueError(
                 "AWS SQL storage requires subnet_id and ami_id from preflight"
             )
+        if ret.provider == "gcp":
+            if not re.fullmatch(r"[a-z][a-z0-9-]{4,28}[a-z0-9]", ret.project):
+                raise ValueError("GCP SQL storage requires a project ID")
+            if not re.fullmatch(r"[a-z]+-[a-z]+[0-9]+-[a-z]", ret.zone):
+                raise ValueError("GCP SQL storage requires a zone, e.g. europe-west1-b")
+            if ret.region != ret.zone.rsplit("-", 1)[0]:
+                raise ValueError("GCP SQL storage region must contain its zone")
+            for name in (ret.network, ret.subnetwork, ret.machine_type):
+                if not re.fullmatch(r"[a-z][a-z0-9-]{0,62}", name):
+                    raise ValueError("Invalid GCP network, subnetwork or machine type name")
         return ret
 
     def serialize(self):

@@ -212,6 +212,8 @@ cache
 
 # Local PostgreSQL deployment configuration
 /configs/sql-postgresql-aws.json
+/configs/sql-postgresql-gcp.json
 
 # Local PostgreSQL storage settings
 /configs/storage-postgresql-aws.json
+/configs/storage-postgresql-gcp.json

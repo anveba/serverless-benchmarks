@@ -98,6 +98,8 @@ class SystemResources(ABC, LoggingBase):
                 raise RuntimeError("SQL storage is missing. Run 'sebs storage start sql' and pass --storage-configuration.")
             if config.provider == 'aws' and self._config._name != 'aws':
                 raise ValueError('AWS PostgreSQL storage requires the AWS deployment; use Docker storage for a reachable self-hosted service')
+            if config.provider == 'gcp' and self._config._name != 'gcp':
+                raise ValueError('GCP PostgreSQL storage requires the GCP deployment')
             self._sql_storage = PostgreSQL.deserialize(config, self._cache_client,
                 self._config.resources, self._docker_client, aws_session=getattr(self,'_session',None))
             self._sql_storage.logging_handlers = self._logging_handlers

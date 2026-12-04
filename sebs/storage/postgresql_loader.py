@@ -191,20 +191,37 @@ def main():
     parser.add_argument(
         "--admin", type=Path, default=Path("/opt/sebs-postgres/admin.json")
     )
-    parser.add_argument("--region", required=True)
+    parser.add_argument("--region", help="S3 region; required unless --gcs")
+    parser.add_argument("--gcs", action="store_true", help="Read files from Cloud Storage")
     parser.add_argument("--report", required=True, type=Path)
     parser.add_argument("--replace", action="store_true")
     args = parser.parse_args()
-    import boto3
 
     dataset = json.loads(args.dataset.read_text())
-    client = boto3.client("s3", region_name=args.region)
+    if args.gcs:
+        # the helper installed by the GCP VM bootstrap
+        import sys
+
+        sys.path.insert(0, "/opt/sebs-postgres")
+        import gcs
+
+        def fetch(item, target):
+            gcs.download(dataset["bucket"], item["key"], str(target))
+
+    else:
+        if not args.region:
+            parser.error("--region is required for S3")
+        import boto3
+
+        client = boto3.client("s3", region_name=args.region)
+
+        def fetch(item, target):
+            client.download_file(dataset["bucket"], item["key"], str(target))
+
     report = load_dataset(
         dataset,
         json.loads(args.admin.read_text()),
-        lambda item, target: client.download_file(
-            dataset["bucket"], item["key"], str(target)
-        ),
+        fetch,
         replace=args.replace,
     )
     args.report.write_text(json.dumps(report, indent=2) + "\n")

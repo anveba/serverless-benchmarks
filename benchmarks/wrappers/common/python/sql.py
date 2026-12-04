@@ -8,11 +8,28 @@ import os
 from pathlib import Path
 import re
 from threading import Lock
+import tempfile
 import time
 
 import psycopg
 
 NAMESPACE = re.compile(r"sebs_[a-z0-9_]{1,58}")
+
+
+def _publish_ca(path, pem):
+    """Publish complete CA files atomically for concurrent clients on one host."""
+    fd, temporary = tempfile.mkstemp(prefix=path.name + ".", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w") as output:
+            output.write(pem)
+        # The temporary file is mode 0600, complete and closed before publication.
+        # A reader sees either the previous certificate or the complete new one.
+        os.replace(temporary, path)
+    finally:
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            pass
 
 
 def json_value(value):
@@ -49,22 +66,11 @@ class sql:
         config = json.loads(raw)
         if config.get("type") != "postgresql":
             raise ValueError("Unsupported SQL runtime backend")
-        if config.get("secret_arn"):
-            # Lazy AWS imports keep the wrapper usable on local and other FaaS systems.
-            import boto3
-            from botocore.config import Config
-
-            client = boto3.client(
-                "secretsmanager",
-                region_name=config["region"],
-                config=Config(
-                    connect_timeout=5,
-                    read_timeout=10,
-                    retries={"total_max_attempts": 1},
-                ),
-            )
-            value = json.loads(
-                client.get_secret_value(SecretId=config["secret_arn"])["SecretString"]
+        if config.get("secret_arn") or config.get("gcp_secret"):
+            value = (
+                self._aws_secret(config)
+                if config.get("secret_arn")
+                else self._gcp_secret(config)
             )
             if not all(
                 key in value
@@ -74,9 +80,7 @@ class sql:
             cert = Path("/tmp") / (
                 "sebs-sql-" + hashlib.sha256(raw.encode()).hexdigest() + ".crt"
             )
-            fd = os.open(cert, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-            with os.fdopen(fd, "w") as output:
-                output.write(value["ca_pem"])
+            _publish_ca(cert, value["ca_pem"])
             settings = {
                 k: value[k] for k in ("host", "port", "dbname", "user", "password")
             }
@@ -93,6 +97,45 @@ class sql:
         settings.update(connect_timeout=10, application_name="sebs-sql")
         self._credential_cache = (raw, settings)
         return settings, False
+
+    @staticmethod
+    def _aws_secret(config):
+        # Lazy AWS imports keep the wrapper usable on local and other FaaS systems.
+        import boto3
+        from botocore.config import Config
+
+        client = boto3.client(
+            "secretsmanager",
+            region_name=config["region"],
+            config=Config(
+                connect_timeout=5,
+                read_timeout=10,
+                retries={"total_max_attempts": 1},
+            ),
+        )
+        return json.loads(
+            client.get_secret_value(SecretId=config["secret_arn"])["SecretString"]
+        )
+
+    @staticmethod
+    def _gcp_secret(config):
+        # The function's service account token, from the metadata server; no client library.
+        import base64
+        import urllib.request
+
+        request = urllib.request.Request(
+            "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token",
+            headers={"Metadata-Flavor": "Google"},
+        )
+        with urllib.request.urlopen(request, timeout=5) as response:
+            token = json.load(response)["access_token"]
+        request = urllib.request.Request(
+            "https://secretmanager.googleapis.com/v1/" + config["gcp_secret"] + ":access",
+            headers={"Authorization": "Bearer " + token},
+        )
+        with urllib.request.urlopen(request, timeout=10) as response:
+            payload = json.load(response)["payload"]["data"]
+        return json.loads(base64.b64decode(payload))
 
     def close(self):
         if self._connection is not None:

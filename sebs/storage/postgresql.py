@@ -99,6 +99,11 @@ class PostgreSQL(SQLStorage):
                 "subnet_id",
                 "ami_id",
                 "instance_type",
+                "project",
+                "zone",
+                "network",
+                "subnetwork",
+                "machine_type",
             ):
                 if getattr(saved, key) != getattr(config, key):
                     raise ValueError(
@@ -115,6 +120,10 @@ class PostgreSQL(SQLStorage):
             from sebs.storage.aws_postgresql import AWSPostgreSQL
 
             self.backend = AWSPostgreSQL(self.config, aws_session)
+        elif self.config.provider == "gcp":
+            from sebs.storage.gcp_postgresql import GCPPostgreSQL
+
+            self.backend = GCPPostgreSQL(self.config)
 
     @classmethod
     def deserialize(
