@@ -85,7 +85,7 @@ def validate_output(
     Args:
         input_config: The input configuration dict used to invoke the benchmark
         output: The output dict returned by the benchmark function handler
-        language: Programming language used (e.g., 'python', 'nodejs', 'cpp', 'java')
+        language: Programming language used (e.g., 'python', 'nodejs', 'cpp', 'java', 'dotnet')
         architecture: CPU architecture (e.g., 'x64', 'arm64')
         storage: Optional PersistentStorage client for downloading/verifying files
 
@@ -133,7 +133,7 @@ For each benchmark, the `input.py` file provides a generation of inputs and uplo
 
 ## New Languages
 
-At the moment, SeBS implements benchmarks in Python and Node.js. However, it is very easy to add new languages,
+At the moment, SeBS implements benchmarks in Python, Node.js, Java, C++, and .NET. However, it is very easy to add new languages,
 and it requires only minor modifications.
 
 ### Language Name
@@ -239,6 +239,27 @@ The two most common are `handler` which interface cloud-specific function API,
 and `storage` which hides the cloud API of persistent storage.
 
 For example, examine the existing implementations in [`benchmarks/wrappers/`](/benchmarks/wrappers/).
+
+Wrappers named in `deployment.files` are added to every benchmark. A wrapper whose SDK
+is large enough to affect the package size and the cold start belongs in `deployment.module_files`
+instead, keyed by the benchmark module that needs it; it is added only to benchmarks declaring
+that module in their `config.json`. Its dependencies belong in `deployment.module_packages`,
+keyed the same way. Languages naming dependencies as `"package": version` pairs, such as Java
+and .NET, may replace the version with an object to drop transitive dependencies:
+
+```json
+"module_packages": {
+  "storage": {
+    "software.amazon.awssdk:s3": {
+      "version": "2.46.7",
+      "exclusions": ["software.amazon.awssdk:netty-nio-client"]
+    }
+  }
+},
+"module_files": {
+  "storage": ["modules/storage/src"]
+}
+```
 
 ### Adapt Platform Mode
 
