@@ -34,3 +34,12 @@ python -m sebs.mcp.client --url <function-url> --protocol legacy --tool search_p
 python -m sebs.mcp.client --url <function-url> --protocol modern --tool search_products \
     --arguments '{"upstream": "http://<host>:8080"}' --profile api_wrapper --seed 42 --calls 50
 ```
+
+## Agent Trace Replay
+
+`sebs.mcp.replay` provides a decoupled four-layer trace-replay engine (Canonical Trace IR → pluggable trace adapters for `canonical`, `livemcpbench`, `mcpmark`, `openai_chat`, `mcp_universe`, `events_jsonl` → delay/arrival/distribution models → pluggable `MCPInvoker` / `HTTPInvoker`):
+
+```bash
+python -m sebs.mcp.replay <trace.jsonl> --config <replay-config.json> \
+    --protocol modern --arrival fixed --arrival-interval 10 --sessions 20 --output results.jsonl
+```

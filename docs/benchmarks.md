@@ -86,7 +86,7 @@ Creates a visualization data for DNA sequence. [Details →](../benchmarks/500.s
 
 ## MCP Tools
 
-Model Context Protocol (MCP) tool benchmarks opt into the `mcp` benchmark module (`"modules": ["mcp"]`) and run on the official Python MCP SDK (`mcp==2.3.0`). See [docs/mcp.md](mcp.md) for running the mock upstream and MCP client.
+Model Context Protocol (MCP) tool benchmarks opt into the `mcp` benchmark module (`"modules": ["mcp"]`) and run on the official Python MCP SDK (`mcp==2.3.0`). See [docs/mcp.md](mcp.md) for running the mock upstream, MCP client, and agent trace replay.
 
 ### 610.api-proxy - MCP API Wrapper
 
