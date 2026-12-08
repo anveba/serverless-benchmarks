@@ -6,6 +6,8 @@
 
 * `311.compression` for Java and .NET, using the standard zip libraries (`java.util.zip`, `System.IO.Compression`) and the new storage wrappers.
 
+* `120.uploader` for Java, downloading with the JDK's `java.net.http.HttpClient` straight into a file, so the memory it needs does not grow with the input.
+
 * `110.dynamic-html` for .NET, with Stubble for Mustache templates, and `501.graph-pagerank` for Java and .NET. The Java and .NET versions of `501.graph-pagerank` share one hand-written random number generator, graph generator and PageRank, which build the same graph and return the same result; the PageRank matches igraph's on the same graph.
 
 * Cold start enforcement for the local deployment: SeBS replaces the function container, and the local function servers report the first invocation of a container as cold. Requires the updated local run images.
