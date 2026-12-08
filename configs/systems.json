@@ -232,11 +232,17 @@
           "module_packages": {
             "storage": {
               "AWSSDK.S3": "4.1.1"
+            },
+            "nosql": {
+              "AWSSDK.DynamoDBv2": "4.1.0.4"
             }
           },
           "module_files": {
             "storage": [
               "Storage.cs"
+            ],
+            "nosql": [
+              "NoSQL.cs"
             ]
           }
         }

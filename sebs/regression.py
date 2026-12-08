@@ -75,7 +75,13 @@ benchmarks_cpp = [
     "503.graph-bfs",
 ]
 
-benchmarks_dotnet = ["010.sleep", "110.dynamic-html", "311.compression", "501.graph-pagerank"]
+benchmarks_dotnet = [
+    "010.sleep",
+    "110.dynamic-html",
+    "130.crud-api",
+    "311.compression",
+    "501.graph-pagerank",
+]
 
 # AWS-specific configurations
 architectures_aws = ["x64", "arm64"]
