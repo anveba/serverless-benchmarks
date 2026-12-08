@@ -64,8 +64,13 @@ benchmarks_nodejs = [
 
 benchmarks_java = ["010.sleep", "110.dynamic-html"]
 
-# Java storage exists only on AWS, and these benchmarks are not yet validated elsewhere.
-benchmarks_java_aws = benchmarks_java + ["311.compression", "501.graph-pagerank"]
+# Java storage and NoSQL exist only on AWS, and these benchmarks are not yet validated
+# elsewhere.
+benchmarks_java_aws = benchmarks_java + [
+    "130.crud-api",
+    "311.compression",
+    "501.graph-pagerank",
+]
 
 benchmarks_cpp = [
     "010.sleep",

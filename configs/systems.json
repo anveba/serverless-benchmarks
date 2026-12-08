@@ -181,11 +181,25 @@
                 ]
               },
               "software.amazon.awssdk:url-connection-client": "2.46.7"
+            },
+            "nosql": {
+              "software.amazon.awssdk:dynamodb": {
+                "version": "2.46.7",
+                "exclusions": [
+                  "software.amazon.awssdk:netty-nio-client",
+                  "software.amazon.awssdk:apache-client",
+                  "software.amazon.awssdk:apache5-client"
+                ]
+              },
+              "software.amazon.awssdk:url-connection-client": "2.46.7"
             }
           },
           "module_files": {
             "storage": [
               "modules/storage/src"
+            ],
+            "nosql": [
+              "modules/nosql/src"
             ]
           }
         }
