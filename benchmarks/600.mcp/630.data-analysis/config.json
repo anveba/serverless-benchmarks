@@ -1,0 +1,15 @@
+{
+  "timeout": 120,
+  "memory": 512,
+  "languages": [
+    {
+      "language": "python",
+      "variants": [
+        "default"
+      ]
+    }
+  ],
+  "modules": [
+    "mcp"
+  ]
+}
