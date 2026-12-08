@@ -1,0 +1,20 @@
+{
+  "state": "complete",
+  "command": [
+    "/opt/sebs/venv/bin/sebs",
+    "experiment",
+    "invoke",
+    "sql-parallel",
+    "--config",
+    "/opt/sebs/config.json",
+    "--attachment",
+    "/opt/sebs/attachment.json",
+    "--output-dir",
+    "/opt/sebs/out"
+  ],
+  "automatic_retries": false,
+  "native_cli": true,
+  "started_at": "2026-12-08T17:13:53.600448+00:00",
+  "returncode": 0,
+  "finished_at": "2026-12-08T17:23:36.151702+00:00"
+}

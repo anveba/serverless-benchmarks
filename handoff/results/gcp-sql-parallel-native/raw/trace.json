@@ -1,0 +1,486 @@
+{
+  "settings": {
+    "queries": [
+      "q6",
+      "q1",
+      "q12"
+    ],
+    "input-size": "large",
+    "workers": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "repetitions": 3,
+    "memory": 3008,
+    "threads": 2,
+    "duckdb-memory-mb": 1536,
+    "profile": false,
+    "access-mode": "httpfs",
+    "s3-accounting": false,
+    "blob-accounting": false
+  },
+  "input": {
+    "bucket": {
+      "bucket": "sebs-benchmarks-dd873b4c",
+      "input": "710.sql-query-0-input",
+      "output": "710.sql-query-0-output"
+    },
+    "scale_factor": 10,
+    "access_mode": "httpfs",
+    "tables": {
+      "customer": [
+        "710.sql-query-0-input/large/customer/data_0.parquet",
+        "710.sql-query-0-input/large/customer/data_1.parquet"
+      ],
+      "orders": [
+        "710.sql-query-0-input/large/orders/data_0.parquet",
+        "710.sql-query-0-input/large/orders/data_1.parquet",
+        "710.sql-query-0-input/large/orders/data_2.parquet",
+        "710.sql-query-0-input/large/orders/data_3.parquet",
+        "710.sql-query-0-input/large/orders/data_4.parquet",
+        "710.sql-query-0-input/large/orders/data_5.parquet",
+        "710.sql-query-0-input/large/orders/data_6.parquet",
+        "710.sql-query-0-input/large/orders/data_7.parquet",
+        "710.sql-query-0-input/large/orders/data_8.parquet"
+      ],
+      "lineitem": [
+        "710.sql-query-0-input/large/lineitem/data_0.parquet",
+        "710.sql-query-0-input/large/lineitem/data_1.parquet",
+        "710.sql-query-0-input/large/lineitem/data_10.parquet",
+        "710.sql-query-0-input/large/lineitem/data_11.parquet",
+        "710.sql-query-0-input/large/lineitem/data_12.parquet",
+        "710.sql-query-0-input/large/lineitem/data_13.parquet",
+        "710.sql-query-0-input/large/lineitem/data_14.parquet",
+        "710.sql-query-0-input/large/lineitem/data_15.parquet",
+        "710.sql-query-0-input/large/lineitem/data_16.parquet",
+        "710.sql-query-0-input/large/lineitem/data_17.parquet",
+        "710.sql-query-0-input/large/lineitem/data_18.parquet",
+        "710.sql-query-0-input/large/lineitem/data_19.parquet",
+        "710.sql-query-0-input/large/lineitem/data_2.parquet",
+        "710.sql-query-0-input/large/lineitem/data_20.parquet",
+        "710.sql-query-0-input/large/lineitem/data_21.parquet",
+        "710.sql-query-0-input/large/lineitem/data_22.parquet",
+        "710.sql-query-0-input/large/lineitem/data_23.parquet",
+        "710.sql-query-0-input/large/lineitem/data_24.parquet",
+        "710.sql-query-0-input/large/lineitem/data_25.parquet",
+        "710.sql-query-0-input/large/lineitem/data_26.parquet",
+        "710.sql-query-0-input/large/lineitem/data_27.parquet",
+        "710.sql-query-0-input/large/lineitem/data_28.parquet",
+        "710.sql-query-0-input/large/lineitem/data_29.parquet",
+        "710.sql-query-0-input/large/lineitem/data_3.parquet",
+        "710.sql-query-0-input/large/lineitem/data_30.parquet",
+        "710.sql-query-0-input/large/lineitem/data_31.parquet",
+        "710.sql-query-0-input/large/lineitem/data_32.parquet",
+        "710.sql-query-0-input/large/lineitem/data_4.parquet",
+        "710.sql-query-0-input/large/lineitem/data_5.parquet",
+        "710.sql-query-0-input/large/lineitem/data_6.parquet",
+        "710.sql-query-0-input/large/lineitem/data_7.parquet",
+        "710.sql-query-0-input/large/lineitem/data_8.parquet",
+        "710.sql-query-0-input/large/lineitem/data_9.parquet"
+      ],
+      "supplier": [
+        "710.sql-query-0-input/large/supplier/data_0.parquet"
+      ],
+      "nation": [
+        "710.sql-query-0-input/large/nation/data_0.parquet"
+      ]
+    },
+    "queries": [
+      "q6",
+      "q1",
+      "q12"
+    ]
+  },
+  "plan": [
+    {
+      "repetition": 1,
+      "query": "q6",
+      "mode": "single",
+      "workers": 1
+    },
+    {
+      "repetition": 1,
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 1
+    },
+    {
+      "repetition": 1,
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 2
+    },
+    {
+      "repetition": 1,
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 4
+    },
+    {
+      "repetition": 1,
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 8
+    },
+    {
+      "repetition": 1,
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 16
+    },
+    {
+      "repetition": 1,
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 32
+    },
+    {
+      "repetition": 1,
+      "query": "q1",
+      "mode": "single",
+      "workers": 1
+    },
+    {
+      "repetition": 1,
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 1
+    },
+    {
+      "repetition": 1,
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 2
+    },
+    {
+      "repetition": 1,
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 4
+    },
+    {
+      "repetition": 1,
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 8
+    },
+    {
+      "repetition": 1,
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 16
+    },
+    {
+      "repetition": 1,
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 32
+    },
+    {
+      "repetition": 1,
+      "query": "q12",
+      "mode": "single",
+      "workers": 1
+    },
+    {
+      "repetition": 1,
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 1
+    },
+    {
+      "repetition": 1,
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 2
+    },
+    {
+      "repetition": 1,
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 4
+    },
+    {
+      "repetition": 1,
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 8
+    },
+    {
+      "repetition": 1,
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 16
+    },
+    {
+      "repetition": 1,
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 32
+    },
+    {
+      "repetition": 2,
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 1
+    },
+    {
+      "repetition": 2,
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 2
+    },
+    {
+      "repetition": 2,
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 4
+    },
+    {
+      "repetition": 2,
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 8
+    },
+    {
+      "repetition": 2,
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 16
+    },
+    {
+      "repetition": 2,
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 32
+    },
+    {
+      "repetition": 2,
+      "query": "q6",
+      "mode": "single",
+      "workers": 1
+    },
+    {
+      "repetition": 2,
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 1
+    },
+    {
+      "repetition": 2,
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 2
+    },
+    {
+      "repetition": 2,
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 4
+    },
+    {
+      "repetition": 2,
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 8
+    },
+    {
+      "repetition": 2,
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 16
+    },
+    {
+      "repetition": 2,
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 32
+    },
+    {
+      "repetition": 2,
+      "query": "q1",
+      "mode": "single",
+      "workers": 1
+    },
+    {
+      "repetition": 2,
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 1
+    },
+    {
+      "repetition": 2,
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 2
+    },
+    {
+      "repetition": 2,
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 4
+    },
+    {
+      "repetition": 2,
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 8
+    },
+    {
+      "repetition": 2,
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 16
+    },
+    {
+      "repetition": 2,
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 32
+    },
+    {
+      "repetition": 2,
+      "query": "q12",
+      "mode": "single",
+      "workers": 1
+    },
+    {
+      "repetition": 3,
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 2
+    },
+    {
+      "repetition": 3,
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 4
+    },
+    {
+      "repetition": 3,
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 8
+    },
+    {
+      "repetition": 3,
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 16
+    },
+    {
+      "repetition": 3,
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 32
+    },
+    {
+      "repetition": 3,
+      "query": "q6",
+      "mode": "single",
+      "workers": 1
+    },
+    {
+      "repetition": 3,
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 1
+    },
+    {
+      "repetition": 3,
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 2
+    },
+    {
+      "repetition": 3,
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 4
+    },
+    {
+      "repetition": 3,
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 8
+    },
+    {
+      "repetition": 3,
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 16
+    },
+    {
+      "repetition": 3,
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 32
+    },
+    {
+      "repetition": 3,
+      "query": "q1",
+      "mode": "single",
+      "workers": 1
+    },
+    {
+      "repetition": 3,
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 1
+    },
+    {
+      "repetition": 3,
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 2
+    },
+    {
+      "repetition": 3,
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 4
+    },
+    {
+      "repetition": 3,
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 8
+    },
+    {
+      "repetition": 3,
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 16
+    },
+    {
+      "repetition": 3,
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 32
+    },
+    {
+      "repetition": 3,
+      "query": "q12",
+      "mode": "single",
+      "workers": 1
+    },
+    {
+      "repetition": 3,
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 1
+    }
+  ],
+  "automatic_retries": false,
+  "warmup": false,
+  "measurement_use": "profile-off performance",
+  "validation_in_timing": false,
+  "coordinator": "machine running SeBS",
+  "coordinator_timing": "v2: incremental journal included in stage/client; full snapshots between queries; overlapping lock waits are not additive",
+  "task_evidence": "task-journal.jsonl contains each response and native invocation; tasks.json/invocations.json are finalized snapshots",
+  "intermediates": "retained in benchmark output prefix; remove deployment after collection"
+}

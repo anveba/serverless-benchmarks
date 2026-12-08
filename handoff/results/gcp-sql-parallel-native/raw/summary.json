@@ -1,0 +1,971 @@
+{
+  "groups": [
+    {
+      "query": "q6",
+      "mode": "single",
+      "workers": 1,
+      "runs": 3,
+      "valid": 3,
+      "mean_s": 8.784361893333346,
+      "median_s": 7.211499599000035,
+      "invocation_attempts": 3,
+      "billing_complete": true,
+      "intermediate_bytes_written": 0,
+      "billed_GB_seconds": 77.25625,
+      "GB_seconds_per_query": 25.75208333333333,
+      "temperature": {
+        "warm": {
+          "runs": 2,
+          "valid": 2,
+          "mean_s": 7.196323305000021,
+          "GB_seconds_per_query": 21.15,
+          "speedup": 1.0,
+          "relative_compute_usage": 1.0,
+          "compute_efficiency": 1.0
+        },
+        "cold": {
+          "runs": 1,
+          "valid": 1,
+          "mean_s": 11.960439069999993,
+          "GB_seconds_per_query": 34.95625,
+          "speedup": 1.0,
+          "relative_compute_usage": 1.0,
+          "compute_efficiency": 1.0
+        },
+        "unknown": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        }
+      },
+      "speedup": 1.0,
+      "relative_compute_usage": 1.0,
+      "compute_efficiency": 1.0
+    },
+    {
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 1,
+      "runs": 3,
+      "valid": 3,
+      "mean_s": 7.748739653333327,
+      "median_s": 7.515635234999991,
+      "invocation_attempts": 6,
+      "billing_complete": true,
+      "intermediate_bytes_written": 861,
+      "billed_GB_seconds": 68.44375,
+      "GB_seconds_per_query": 22.81458333333333,
+      "temperature": {
+        "warm": {
+          "runs": 3,
+          "valid": 3,
+          "mean_s": 7.748739653333327,
+          "GB_seconds_per_query": 22.81458333333333,
+          "speedup": 0.9287088774371625,
+          "relative_compute_usage": 1.0787037037037037,
+          "compute_efficiency": 0.8609490022593437
+        },
+        "cold": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        },
+        "unknown": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        }
+      },
+      "speedup": 1.1336504110774348,
+      "relative_compute_usage": 0.8859315589353612,
+      "compute_efficiency": 1.2796139833191646
+    },
+    {
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 2,
+      "runs": 3,
+      "valid": 3,
+      "mean_s": 5.778716418000006,
+      "median_s": 4.892473873000029,
+      "invocation_attempts": 9,
+      "billing_complete": true,
+      "intermediate_bytes_written": 1722,
+      "billed_GB_seconds": 78.43125,
+      "GB_seconds_per_query": 26.14375,
+      "temperature": {
+        "warm": {
+          "runs": 2,
+          "valid": 2,
+          "mean_s": 4.615215856500015,
+          "GB_seconds_per_query": 25.115625,
+          "speedup": 1.5592603962098122,
+          "relative_compute_usage": 1.1875000000000002,
+          "compute_efficiency": 1.313061386281947
+        },
+        "cold": {
+          "runs": 1,
+          "valid": 1,
+          "mean_s": 8.10571754099999,
+          "GB_seconds_per_query": 28.2,
+          "speedup": 1.4755558665228854,
+          "relative_compute_usage": 0.8067226890756303,
+          "compute_efficiency": 1.8290744595439934
+        },
+        "unknown": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        }
+      },
+      "speedup": 1.520123373067956,
+      "relative_compute_usage": 1.0152091254752853,
+      "compute_efficiency": 1.4973499892017692
+    },
+    {
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 4,
+      "runs": 3,
+      "valid": 3,
+      "mean_s": 4.203508424666666,
+      "median_s": 4.084310027000015,
+      "invocation_attempts": 15,
+      "billing_complete": true,
+      "intermediate_bytes_written": 3444,
+      "billed_GB_seconds": 105.45625,
+      "GB_seconds_per_query": 35.15208333333333,
+      "temperature": {
+        "warm": {
+          "runs": 2,
+          "valid": 2,
+          "mean_s": 3.503436789999995,
+          "GB_seconds_per_query": 33.19375,
+          "speedup": 2.054075394064704,
+          "relative_compute_usage": 1.5694444444444446,
+          "compute_efficiency": 1.308791401527953
+        },
+        "cold": {
+          "runs": 1,
+          "valid": 1,
+          "mean_s": 5.603651694000007,
+          "GB_seconds_per_query": 39.06875,
+          "speedup": 2.134400873417308,
+          "relative_compute_usage": 1.1176470588235294,
+          "compute_efficiency": 1.9097270972681177
+        },
+        "unknown": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        }
+      },
+      "speedup": 2.0897690704711596,
+      "relative_compute_usage": 1.3650190114068441,
+      "compute_efficiency": 1.5309450293423814
+    },
+    {
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 8,
+      "runs": 3,
+      "valid": 3,
+      "mean_s": 3.0026465253333376,
+      "median_s": 2.155816291000008,
+      "invocation_attempts": 27,
+      "billing_complete": true,
+      "intermediate_bytes_written": 6888,
+      "billed_GB_seconds": 117.5,
+      "GB_seconds_per_query": 39.166666666666664,
+      "temperature": {
+        "warm": {
+          "runs": 2,
+          "valid": 2,
+          "mean_s": 2.1512335625000105,
+          "GB_seconds_per_query": 35.690625,
+          "speedup": 3.3452078056261665,
+          "relative_compute_usage": 1.6875,
+          "compute_efficiency": 1.9823453662969877
+        },
+        "cold": {
+          "runs": 1,
+          "valid": 1,
+          "mean_s": 4.7054724509999915,
+          "GB_seconds_per_query": 46.11875,
+          "speedup": 2.5418147050161135,
+          "relative_compute_usage": 1.319327731092437,
+          "compute_efficiency": 1.9265984069867357
+        },
+        "unknown": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        }
+      },
+      "speedup": 2.925539792719409,
+      "relative_compute_usage": 1.5209125475285172,
+      "compute_efficiency": 1.9235424137130113
+    },
+    {
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 16,
+      "runs": 3,
+      "valid": 3,
+      "mean_s": 3.9791501776666487,
+      "median_s": 2.6600167909999755,
+      "invocation_attempts": 51,
+      "billing_complete": true,
+      "intermediate_bytes_written": 13776,
+      "billed_GB_seconds": 235.88125,
+      "GB_seconds_per_query": 78.62708333333333,
+      "temperature": {
+        "warm": {
+          "runs": 2,
+          "valid": 2,
+          "mean_s": 2.3744110644999807,
+          "GB_seconds_per_query": 60.659375,
+          "speedup": 3.030782416992936,
+          "relative_compute_usage": 2.868055555555556,
+          "compute_efficiency": 1.056737695029014
+        },
+        "cold": {
+          "runs": 1,
+          "valid": 1,
+          "mean_s": 7.188628403999985,
+          "GB_seconds_per_query": 114.5625,
+          "speedup": 1.6637998791737263,
+          "relative_compute_usage": 3.2773109243697482,
+          "compute_efficiency": 0.5076722708248036
+        },
+        "unknown": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        }
+      },
+      "speedup": 2.2075974771287585,
+      "relative_compute_usage": 3.0532319391634983,
+      "compute_efficiency": 0.7230362845390579
+    },
+    {
+      "query": "q6",
+      "mode": "parallel",
+      "workers": 32,
+      "runs": 3,
+      "valid": 3,
+      "mean_s": 4.351884721333325,
+      "median_s": 2.5515095519999704,
+      "invocation_attempts": 99,
+      "billing_complete": true,
+      "intermediate_bytes_written": 27552,
+      "billed_GB_seconds": 297.8625,
+      "GB_seconds_per_query": 99.28750000000001,
+      "temperature": {
+        "warm": {
+          "runs": 2,
+          "valid": 2,
+          "mean_s": 2.4371238864999896,
+          "GB_seconds_per_query": 87.97812499999999,
+          "speedup": 2.9527933909567596,
+          "relative_compute_usage": 4.159722222222222,
+          "compute_efficiency": 0.7098535030012911
+        },
+        "cold": {
+          "runs": 1,
+          "valid": 1,
+          "mean_s": 8.181406390999996,
+          "GB_seconds_per_query": 121.90625,
+          "speedup": 1.4619050195522794,
+          "relative_compute_usage": 3.4873949579831938,
+          "compute_efficiency": 0.4191968610282439
+        },
+        "unknown": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        }
+      },
+      "speedup": 2.018518976449818,
+      "relative_compute_usage": 3.8555133079847916,
+      "compute_efficiency": 0.523540917954933
+    },
+    {
+      "query": "q1",
+      "mode": "single",
+      "workers": 1,
+      "runs": 3,
+      "valid": 3,
+      "mean_s": 8.966233449000006,
+      "median_s": 9.69655464699997,
+      "invocation_attempts": 3,
+      "billing_complete": true,
+      "intermediate_bytes_written": 0,
+      "billed_GB_seconds": 79.01875,
+      "GB_seconds_per_query": 26.339583333333334,
+      "temperature": {
+        "warm": {
+          "runs": 3,
+          "valid": 3,
+          "mean_s": 8.966233449000006,
+          "GB_seconds_per_query": 26.339583333333334,
+          "speedup": 1.0,
+          "relative_compute_usage": 1.0,
+          "compute_efficiency": 1.0
+        },
+        "cold": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        },
+        "unknown": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        }
+      },
+      "speedup": 1.0,
+      "relative_compute_usage": 1.0,
+      "compute_efficiency": 1.0
+    },
+    {
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 1,
+      "runs": 3,
+      "valid": 3,
+      "mean_s": 9.010539312999962,
+      "median_s": 8.28290866399999,
+      "invocation_attempts": 6,
+      "billing_complete": true,
+      "intermediate_bytes_written": 4941,
+      "billed_GB_seconds": 79.60625,
+      "GB_seconds_per_query": 26.535416666666666,
+      "temperature": {
+        "warm": {
+          "runs": 3,
+          "valid": 3,
+          "mean_s": 9.010539312999962,
+          "GB_seconds_per_query": 26.535416666666666,
+          "speedup": 0.9950828843356764,
+          "relative_compute_usage": 1.0074349442379182,
+          "compute_efficiency": 0.9877390992114278
+        },
+        "cold": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        },
+        "unknown": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        }
+      },
+      "speedup": 0.9950828843356764,
+      "relative_compute_usage": 1.0074349442379182,
+      "compute_efficiency": 0.9877390992114278
+    },
+    {
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 2,
+      "runs": 3,
+      "valid": 3,
+      "mean_s": 5.071051192999978,
+      "median_s": 5.007627588999981,
+      "invocation_attempts": 9,
+      "billing_complete": true,
+      "intermediate_bytes_written": 9886,
+      "billed_GB_seconds": 83.13125,
+      "GB_seconds_per_query": 27.710416666666664,
+      "temperature": {
+        "warm": {
+          "runs": 3,
+          "valid": 3,
+          "mean_s": 5.071051192999978,
+          "GB_seconds_per_query": 27.710416666666664,
+          "speedup": 1.7681212647541191,
+          "relative_compute_usage": 1.0520446096654275,
+          "compute_efficiency": 1.6806523682645162
+        },
+        "cold": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        },
+        "unknown": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        }
+      },
+      "speedup": 1.7681212647541191,
+      "relative_compute_usage": 1.0520446096654275,
+      "compute_efficiency": 1.6806523682645162
+    },
+    {
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 4,
+      "runs": 3,
+      "valid": 3,
+      "mean_s": 6.216400896333312,
+      "median_s": 3.668238754000015,
+      "invocation_attempts": 15,
+      "billing_complete": true,
+      "intermediate_bytes_written": 19796,
+      "billed_GB_seconds": 96.64375,
+      "GB_seconds_per_query": 32.21458333333333,
+      "temperature": {
+        "warm": {
+          "runs": 3,
+          "valid": 3,
+          "mean_s": 6.216400896333312,
+          "GB_seconds_per_query": 32.21458333333333,
+          "speedup": 1.442351225174145,
+          "relative_compute_usage": 1.2230483271375463,
+          "compute_efficiency": 1.1793084485466416
+        },
+        "cold": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        },
+        "unknown": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        }
+      },
+      "speedup": 1.442351225174145,
+      "relative_compute_usage": 1.2230483271375463,
+      "compute_efficiency": 1.1793084485466416
+    },
+    {
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 8,
+      "runs": 3,
+      "valid": 3,
+      "mean_s": 3.087419777333338,
+      "median_s": 2.4815272380000124,
+      "invocation_attempts": 27,
+      "billing_complete": true,
+      "intermediate_bytes_written": 39500,
+      "billed_GB_seconds": 121.90625,
+      "GB_seconds_per_query": 40.635416666666664,
+      "temperature": {
+        "warm": {
+          "runs": 2,
+          "valid": 2,
+          "mean_s": 2.4292608865000034,
+          "GB_seconds_per_query": 38.334375,
+          "speedup": 3.6909306443073104,
+          "relative_compute_usage": 1.4553903345724908,
+          "compute_efficiency": 2.5360417453861213
+        },
+        "cold": {
+          "runs": 1,
+          "valid": 1,
+          "mean_s": 4.403737559000007,
+          "GB_seconds_per_query": 45.2375,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        },
+        "unknown": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        }
+      },
+      "speedup": 2.9041186802088537,
+      "relative_compute_usage": 1.5427509293680297,
+      "compute_efficiency": 1.8824287348823654
+    },
+    {
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 16,
+      "runs": 3,
+      "valid": 3,
+      "mean_s": 3.0615016913333193,
+      "median_s": 1.9984075979999716,
+      "invocation_attempts": 51,
+      "billing_complete": true,
+      "intermediate_bytes_written": 78747,
+      "billed_GB_seconds": 170.9625,
+      "GB_seconds_per_query": 56.987500000000004,
+      "temperature": {
+        "warm": {
+          "runs": 2,
+          "valid": 2,
+          "mean_s": 1.9672899849999794,
+          "GB_seconds_per_query": 53.903125,
+          "speedup": 4.5576572428899444,
+          "relative_compute_usage": 2.046468401486989,
+          "compute_efficiency": 2.2270841023385923
+        },
+        "cold": {
+          "runs": 1,
+          "valid": 1,
+          "mean_s": 5.249925103999999,
+          "GB_seconds_per_query": 63.15625,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        },
+        "unknown": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        }
+      },
+      "speedup": 2.928704391829066,
+      "relative_compute_usage": 2.163568773234201,
+      "compute_efficiency": 1.353645157048142
+    },
+    {
+      "query": "q1",
+      "mode": "parallel",
+      "workers": 32,
+      "runs": 3,
+      "valid": 3,
+      "mean_s": 4.287458865000009,
+      "median_s": 3.912921521000044,
+      "invocation_attempts": 99,
+      "billing_complete": true,
+      "intermediate_bytes_written": 156125,
+      "billed_GB_seconds": 314.9,
+      "GB_seconds_per_query": 104.96666666666665,
+      "temperature": {
+        "warm": {
+          "runs": 1,
+          "valid": 1,
+          "mean_s": 3.912921521000044,
+          "GB_seconds_per_query": 96.64375,
+          "speedup": 2.2914421873476427,
+          "relative_compute_usage": 3.6691449814126393,
+          "compute_efficiency": 0.6245166650420627
+        },
+        "cold": {
+          "runs": 2,
+          "valid": 2,
+          "mean_s": 4.474727536999993,
+          "GB_seconds_per_query": 109.128125,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        },
+        "unknown": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        }
+      },
+      "speedup": 2.091269848019868,
+      "relative_compute_usage": 3.985130111524163,
+      "compute_efficiency": 0.5247682734303588
+    },
+    {
+      "query": "q12",
+      "mode": "single",
+      "workers": 1,
+      "runs": 3,
+      "valid": 3,
+      "mean_s": 19.845604561666676,
+      "median_s": 19.632259525000052,
+      "invocation_attempts": 3,
+      "billing_complete": true,
+      "intermediate_bytes_written": 0,
+      "billed_GB_seconds": 174.78125,
+      "GB_seconds_per_query": 58.260416666666664,
+      "temperature": {
+        "warm": {
+          "runs": 3,
+          "valid": 3,
+          "mean_s": 19.845604561666676,
+          "GB_seconds_per_query": 58.260416666666664,
+          "speedup": 1.0,
+          "relative_compute_usage": 1.0,
+          "compute_efficiency": 1.0
+        },
+        "cold": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        },
+        "unknown": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        }
+      },
+      "speedup": 1.0,
+      "relative_compute_usage": 1.0,
+      "compute_efficiency": 1.0
+    },
+    {
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 1,
+      "runs": 3,
+      "valid": 3,
+      "mean_s": 24.46786806133333,
+      "median_s": 24.148839220999946,
+      "invocation_attempts": 12,
+      "billing_complete": true,
+      "intermediate_bytes_written": 200885533,
+      "billed_GB_seconds": 215.90625,
+      "GB_seconds_per_query": 71.96875,
+      "temperature": {
+        "warm": {
+          "runs": 3,
+          "valid": 3,
+          "mean_s": 24.46786806133333,
+          "GB_seconds_per_query": 71.96875,
+          "speedup": 0.8110884247013235,
+          "relative_compute_usage": 1.2352941176470589,
+          "compute_efficiency": 0.6565953914248809
+        },
+        "cold": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        },
+        "unknown": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        }
+      },
+      "speedup": 0.8110884247013235,
+      "relative_compute_usage": 1.2352941176470589,
+      "compute_efficiency": 0.6565953914248809
+    },
+    {
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 2,
+      "runs": 3,
+      "valid": 3,
+      "mean_s": 13.908674697333348,
+      "median_s": 13.695888606999972,
+      "invocation_attempts": 21,
+      "billing_complete": true,
+      "intermediate_bytes_written": 202581649,
+      "billed_GB_seconds": 235.0,
+      "GB_seconds_per_query": 78.33333333333333,
+      "temperature": {
+        "warm": {
+          "runs": 3,
+          "valid": 3,
+          "mean_s": 13.908674697333348,
+          "GB_seconds_per_query": 78.33333333333333,
+          "speedup": 1.426850867787683,
+          "relative_compute_usage": 1.3445378151260503,
+          "compute_efficiency": 1.0612203329170893
+        },
+        "cold": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        },
+        "unknown": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        }
+      },
+      "speedup": 1.426850867787683,
+      "relative_compute_usage": 1.3445378151260503,
+      "compute_efficiency": 1.0612203329170893
+    },
+    {
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 4,
+      "runs": 3,
+      "valid": 3,
+      "mean_s": 9.796898118666661,
+      "median_s": 9.799270686,
+      "invocation_attempts": 39,
+      "billing_complete": true,
+      "intermediate_bytes_written": 204242324,
+      "billed_GB_seconds": 294.04375,
+      "GB_seconds_per_query": 98.01458333333333,
+      "temperature": {
+        "warm": {
+          "runs": 3,
+          "valid": 3,
+          "mean_s": 9.796898118666661,
+          "GB_seconds_per_query": 98.01458333333333,
+          "speedup": 2.0257028624043327,
+          "relative_compute_usage": 1.6823529411764706,
+          "compute_efficiency": 1.2040891140165615
+        },
+        "cold": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        },
+        "unknown": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        }
+      },
+      "speedup": 2.0257028624043327,
+      "relative_compute_usage": 1.6823529411764706,
+      "compute_efficiency": 1.2040891140165615
+    },
+    {
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 8,
+      "runs": 3,
+      "valid": 3,
+      "mean_s": 7.283684675333309,
+      "median_s": 7.373692854999945,
+      "invocation_attempts": 75,
+      "billing_complete": true,
+      "intermediate_bytes_written": 207234930,
+      "billed_GB_seconds": 395.975,
+      "GB_seconds_per_query": 131.99166666666667,
+      "temperature": {
+        "warm": {
+          "runs": 3,
+          "valid": 3,
+          "mean_s": 7.283684675333309,
+          "GB_seconds_per_query": 131.99166666666667,
+          "speedup": 2.7246655293680075,
+          "relative_compute_usage": 2.2655462184873953,
+          "compute_efficiency": 1.2026528115533859
+        },
+        "cold": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        },
+        "unknown": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        }
+      },
+      "speedup": 2.7246655293680075,
+      "relative_compute_usage": 2.2655462184873953,
+      "compute_efficiency": 1.2026528115533859
+    },
+    {
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 16,
+      "runs": 3,
+      "valid": 3,
+      "mean_s": 11.594223437999991,
+      "median_s": 12.130201225000008,
+      "invocation_attempts": 126,
+      "billing_complete": true,
+      "intermediate_bytes_written": 212962502,
+      "billed_GB_seconds": 702.35625,
+      "GB_seconds_per_query": 234.11875,
+      "temperature": {
+        "warm": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        },
+        "cold": {
+          "runs": 3,
+          "valid": 3,
+          "mean_s": 11.594223437999991,
+          "GB_seconds_per_query": 234.11875,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        },
+        "unknown": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        }
+      },
+      "speedup": 1.711680361154921,
+      "relative_compute_usage": 4.018487394957983,
+      "compute_efficiency": 0.42595140731375075
+    },
+    {
+      "query": "q12",
+      "mode": "parallel",
+      "workers": 32,
+      "runs": 3,
+      "valid": 3,
+      "mean_s": 15.087475887333369,
+      "median_s": 13.928080371000021,
+      "invocation_attempts": 222,
+      "billing_complete": true,
+      "intermediate_bytes_written": 222803298,
+      "billed_GB_seconds": 1568.33125,
+      "GB_seconds_per_query": 522.7770833333333,
+      "temperature": {
+        "warm": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        },
+        "cold": {
+          "runs": 3,
+          "valid": 3,
+          "mean_s": 15.087475887333369,
+          "GB_seconds_per_query": 522.7770833333333,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        },
+        "unknown": {
+          "runs": 0,
+          "valid": 0,
+          "mean_s": null,
+          "GB_seconds_per_query": null,
+          "speedup": null,
+          "relative_compute_usage": null,
+          "compute_efficiency": null
+        }
+      },
+      "speedup": 1.315369430239022,
+      "relative_compute_usage": 8.973109243697479,
+      "compute_efficiency": 0.14659015002663758
+    }
+  ],
+  "cost_note": "Compute efficiency = speedup / relative billed GB-seconds per query; higher is better, baseline=1. This is a latency-compute tradeoff score, not a percentage cost saving or total dollar cost. S3, invocation charges, storage and coordinator costs are excluded. Cold means at least one task reported cold; it does not mean all tasks were cold. Incomplete billing/invalid runs do not yield compute efficiency. Cold-start classification does not establish identical data-cache conditions."
+}

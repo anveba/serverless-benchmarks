@@ -1,0 +1,3848 @@
+[
+  {
+    "repetition": 1,
+    "query": "q6",
+    "mode": "single",
+    "workers": 1,
+    "run_id": "run-0000-295c35be6f2e",
+    "valid": true,
+    "client_s": 11.960439069999993,
+    "stages": [
+      {
+        "stage": "single",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 11.960171555000002,
+        "checkpoint_s": 0.0018023740000074895,
+        "recording_s": 0.0020079939999959606,
+        "max_record_lock_wait_s": 4.827799999418403e-05,
+        "last_response_s": 11.956153064000006,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        1230113636.0101
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 1,
+    "query": "q6",
+    "mode": "parallel",
+    "workers": 1,
+    "run_id": "run-0001-6a7b122ea1ad",
+    "valid": true,
+    "client_s": 8.310611710000003,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 7.9383294619999845,
+        "checkpoint_s": 0.0009662260000027345,
+        "recording_s": 0.0010120150000147987,
+        "max_record_lock_wait_s": 7.792999980438253e-06,
+        "last_response_s": 7.936884622000008,
+        "launch_span_s": 0.0
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.37215543100001014,
+        "checkpoint_s": 0.0006133349999970505,
+        "recording_s": 0.0006263569999873653,
+        "max_record_lock_wait_s": 7.457999998905507e-06,
+        "last_response_s": 0.37132798199999684,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        1230113636.0101
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 1,
+    "query": "q6",
+    "mode": "parallel",
+    "workers": 2,
+    "run_id": "run-0002-39de8f4071f6",
+    "valid": true,
+    "client_s": 8.10571754099999,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 2,
+        "max_in_flight": 2,
+        "wall_s": 7.678912011000023,
+        "checkpoint_s": 0.000997281999985944,
+        "recording_s": 0.0010214810000093166,
+        "max_record_lock_wait_s": 1.0284000012461547e-05,
+        "last_response_s": 7.6780703250000215,
+        "launch_span_s": 0.00044407999999407366
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.4266833599999984,
+        "checkpoint_s": 0.0004352409999910378,
+        "recording_s": 0.00044199600000638384,
+        "max_record_lock_wait_s": 4.321000005802489e-06,
+        "last_response_s": 0.4260732239999925,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        1230113636.0101
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 1,
+    "query": "q6",
+    "mode": "parallel",
+    "workers": 4,
+    "run_id": "run-0003-2fbdff13c6c0",
+    "valid": true,
+    "client_s": 5.603651694000007,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 4,
+        "max_in_flight": 4,
+        "wall_s": 5.20939297000001,
+        "checkpoint_s": 0.0018572569999832922,
+        "recording_s": 0.0019168820000174946,
+        "max_record_lock_wait_s": 6.557000006068847e-06,
+        "last_response_s": 5.208331014999999,
+        "launch_span_s": 0.0020873379999954977
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.39413944000000356,
+        "checkpoint_s": 0.0005416790000083438,
+        "recording_s": 0.0005511569999896437,
+        "max_record_lock_wait_s": 7.043000010753531e-06,
+        "last_response_s": 0.39338240699999005,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        1230113636.0101
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 1,
+    "query": "q6",
+    "mode": "parallel",
+    "workers": 8,
+    "run_id": "run-0004-d52e765c9350",
+    "valid": true,
+    "client_s": 4.7054724509999915,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 8,
+        "max_in_flight": 8,
+        "wall_s": 4.263615285999975,
+        "checkpoint_s": 0.0039261940000301365,
+        "recording_s": 0.003996362999970415,
+        "max_record_lock_wait_s": 8.276000016849139e-06,
+        "last_response_s": 4.262049575999981,
+        "launch_span_s": 0.015878587000003108
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.4416973740000003,
+        "checkpoint_s": 0.0004466630000194982,
+        "recording_s": 0.00045367399999918234,
+        "max_record_lock_wait_s": 5.280999999968117e-06,
+        "last_response_s": 0.441045895000002,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        1230113636.0101
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 1,
+    "query": "q6",
+    "mode": "parallel",
+    "workers": 16,
+    "run_id": "run-0005-5722dc9f763b",
+    "valid": true,
+    "client_s": 7.188628403999985,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 16,
+        "max_in_flight": 16,
+        "wall_s": 6.70076499000001,
+        "checkpoint_s": 0.007858177999992222,
+        "recording_s": 0.008002091000065548,
+        "max_record_lock_wait_s": 0.00021885600000359773,
+        "last_response_s": 6.697923147000012,
+        "launch_span_s": 0.050999836000016785
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.48758712099999,
+        "checkpoint_s": 0.0004833369999914794,
+        "recording_s": 0.000491576999991139,
+        "max_record_lock_wait_s": 5.5779999854621565e-06,
+        "last_response_s": 0.486905433000004,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        1230113636.0101
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 1,
+    "query": "q6",
+    "mode": "parallel",
+    "workers": 32,
+    "run_id": "run-0006-582f3e551f56",
+    "valid": true,
+    "client_s": 8.181406390999996,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 32,
+        "max_in_flight": 32,
+        "wall_s": 7.6133962769999926,
+        "checkpoint_s": 0.01498096699995699,
+        "recording_s": 0.015286749000011923,
+        "max_record_lock_wait_s": 1.8401999994921425e-05,
+        "last_response_s": 7.609336840999987,
+        "launch_span_s": 0.13561072600001012
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.5676899110000022,
+        "checkpoint_s": 0.0004992089999973359,
+        "recording_s": 0.0005073880000168174,
+        "max_record_lock_wait_s": 5.432999984122944e-06,
+        "last_response_s": 0.5669909230000201,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        1230113636.0101
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 1,
+    "query": "q1",
+    "mode": "single",
+    "workers": 1,
+    "run_id": "run-0007-1d57671456ef",
+    "valid": true,
+    "client_s": 6.908886334000016,
+    "stages": [
+      {
+        "stage": "single",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 6.90884298200001,
+        "checkpoint_s": 0.0008151749999854019,
+        "recording_s": 0.0008873019999953158,
+        "max_record_lock_wait_s": 5.644999987453048e-06,
+        "last_response_s": 6.90768450600001,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "A",
+        "F",
+        377518399.0,
+        566065727797.25,
+        537759104278.0656,
+        559276670892.1168,
+        25.500975103007097,
+        38237.15100895854,
+        0.0500065745402432,
+        14804077
+      ],
+      [
+        "N",
+        "F",
+        9851614.0,
+        14767438399.17,
+        14028805792.2114,
+        14590490998.366737,
+        25.522448302840946,
+        38257.81066008114,
+        0.04997336773765667,
+        385998
+      ],
+      [
+        "N",
+        "O",
+        743124873.0,
+        1114302286901.88,
+        1058580922144.9637,
+        1100937000170.5918,
+        25.498075870689316,
+        38233.90292348181,
+        0.05000081182113131,
+        29144351
+      ],
+      [
+        "R",
+        "F",
+        377732830.0,
+        566431054976.0,
+        538110922664.7677,
+        559634780885.0863,
+        25.50838478968014,
+        38251.219273559764,
+        0.04999679231408742,
+        14808183
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 1,
+    "query": "q1",
+    "mode": "parallel",
+    "workers": 1,
+    "run_id": "run-0008-4ec198045587",
+    "valid": true,
+    "client_s": 8.28290866399999,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 7.87864680200002,
+        "checkpoint_s": 0.0011406190000116112,
+        "recording_s": 0.0011537990000078935,
+        "max_record_lock_wait_s": 6.635000005417169e-06,
+        "last_response_s": 7.877084708000012,
+        "launch_span_s": 0.0
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.4040827099999831,
+        "checkpoint_s": 0.0006142670000031103,
+        "recording_s": 0.0006231729999797153,
+        "max_record_lock_wait_s": 5.525999995370512e-06,
+        "last_response_s": 0.40327471099999457,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "A",
+        "F",
+        377518399.0,
+        566065727797.25,
+        537759104278.0656,
+        559276670892.1168,
+        25.500975103007097,
+        38237.15100895854,
+        0.05000657454024321,
+        14804077
+      ],
+      [
+        "N",
+        "F",
+        9851614.0,
+        14767438399.17,
+        14028805792.2114,
+        14590490998.366737,
+        25.522448302840946,
+        38257.81066008114,
+        0.04997336773765667,
+        385998
+      ],
+      [
+        "N",
+        "O",
+        743124873.0,
+        1114302286901.88,
+        1058580922144.9637,
+        1100937000170.5918,
+        25.498075870689316,
+        38233.90292348181,
+        0.05000081182113131,
+        29144351
+      ],
+      [
+        "R",
+        "F",
+        377732830.0,
+        566431054976.0,
+        538110922664.7677,
+        559634780885.0863,
+        25.50838478968014,
+        38251.219273559764,
+        0.04999679231408742,
+        14808183
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 1,
+    "query": "q1",
+    "mode": "parallel",
+    "workers": 2,
+    "run_id": "run-0009-670f9e165ed8",
+    "valid": true,
+    "client_s": 5.007627588999981,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 2,
+        "max_in_flight": 2,
+        "wall_s": 4.648176277999994,
+        "checkpoint_s": 0.0011014069999930598,
+        "recording_s": 0.001182099000004655,
+        "max_record_lock_wait_s": 7.176999986313604e-06,
+        "last_response_s": 4.647117801000007,
+        "launch_span_s": 0.0003504419999842412
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.3593211360000055,
+        "checkpoint_s": 0.0005531600000097114,
+        "recording_s": 0.0005623950000028799,
+        "max_record_lock_wait_s": 5.520999991404096e-06,
+        "last_response_s": 0.35856233300000895,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "A",
+        "F",
+        377518399.0,
+        566065727797.25,
+        537759104278.0656,
+        559276670892.1168,
+        25.500975103007097,
+        38237.15100895854,
+        0.05000657454024321,
+        14804077
+      ],
+      [
+        "N",
+        "F",
+        9851614.0,
+        14767438399.17,
+        14028805792.2114,
+        14590490998.366737,
+        25.522448302840946,
+        38257.81066008114,
+        0.04997336773765667,
+        385998
+      ],
+      [
+        "N",
+        "O",
+        743124873.0,
+        1114302286901.88,
+        1058580922144.9637,
+        1100937000170.5918,
+        25.498075870689316,
+        38233.90292348181,
+        0.05000081182113131,
+        29144351
+      ],
+      [
+        "R",
+        "F",
+        377732830.0,
+        566431054976.0,
+        538110922664.7677,
+        559634780885.0863,
+        25.50838478968014,
+        38251.219273559764,
+        0.04999679231408742,
+        14808183
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 1,
+    "query": "q1",
+    "mode": "parallel",
+    "workers": 4,
+    "run_id": "run-0010-aeac3feeae9a",
+    "valid": true,
+    "client_s": 11.589782952999997,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 4,
+        "max_in_flight": 4,
+        "wall_s": 11.148158018000004,
+        "checkpoint_s": 0.0021603220000088186,
+        "recording_s": 0.0022704990000192993,
+        "max_record_lock_wait_s": 7.14699999093682e-06,
+        "last_response_s": 11.146069777999998,
+        "launch_span_s": 0.002001615000011725
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.44147256600001583,
+        "checkpoint_s": 0.0006078080000122554,
+        "recording_s": 0.000617915999981733,
+        "max_record_lock_wait_s": 5.85899999805406e-06,
+        "last_response_s": 0.44065547700000707,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "A",
+        "F",
+        377518399.0,
+        566065727797.25,
+        537759104278.0656,
+        559276670892.1168,
+        25.500975103007097,
+        38237.15100895854,
+        0.05000657454024321,
+        14804077
+      ],
+      [
+        "N",
+        "F",
+        9851614.0,
+        14767438399.17,
+        14028805792.2114,
+        14590490998.366737,
+        25.522448302840946,
+        38257.81066008114,
+        0.04997336773765667,
+        385998
+      ],
+      [
+        "N",
+        "O",
+        743124873.0,
+        1114302286901.88,
+        1058580922144.9637,
+        1100937000170.5918,
+        25.498075870689316,
+        38233.90292348181,
+        0.05000081182113131,
+        29144351
+      ],
+      [
+        "R",
+        "F",
+        377732830.0,
+        566431054976.0,
+        538110922664.7677,
+        559634780885.0863,
+        25.50838478968014,
+        38251.219273559764,
+        0.04999679231408742,
+        14808183
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 1,
+    "query": "q1",
+    "mode": "parallel",
+    "workers": 8,
+    "run_id": "run-0011-e12a3efb3113",
+    "valid": true,
+    "client_s": 4.403737559000007,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 8,
+        "max_in_flight": 8,
+        "wall_s": 3.985672075000025,
+        "checkpoint_s": 0.003602292000067564,
+        "recording_s": 0.003896546999953898,
+        "max_record_lock_wait_s": 7.447999990972676e-06,
+        "last_response_s": 3.9840986310000233,
+        "launch_span_s": 0.004419991000020218
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.4179148780000048,
+        "checkpoint_s": 0.0005285459999981867,
+        "recording_s": 0.0005366800000103922,
+        "max_record_lock_wait_s": 4.880999995293678e-06,
+        "last_response_s": 0.41715537999999697,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "A",
+        "F",
+        377518399.0,
+        566065727797.25,
+        537759104278.0656,
+        559276670892.1168,
+        25.500975103007097,
+        38237.15100895854,
+        0.05000657454024321,
+        14804077
+      ],
+      [
+        "N",
+        "F",
+        9851614.0,
+        14767438399.17,
+        14028805792.2114,
+        14590490998.366737,
+        25.522448302840946,
+        38257.81066008114,
+        0.04997336773765667,
+        385998
+      ],
+      [
+        "N",
+        "O",
+        743124873.0,
+        1114302286901.88,
+        1058580922144.9637,
+        1100937000170.5918,
+        25.498075870689316,
+        38233.90292348181,
+        0.05000081182113131,
+        29144351
+      ],
+      [
+        "R",
+        "F",
+        377732830.0,
+        566431054976.0,
+        538110922664.7677,
+        559634780885.0863,
+        25.50838478968014,
+        38251.219273559764,
+        0.04999679231408742,
+        14808183
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 1,
+    "query": "q1",
+    "mode": "parallel",
+    "workers": 16,
+    "run_id": "run-0012-627d01266a6e",
+    "valid": true,
+    "client_s": 5.249925103999999,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 16,
+        "max_in_flight": 16,
+        "wall_s": 4.695427283000015,
+        "checkpoint_s": 0.0074465540000687724,
+        "recording_s": 0.007585611999985531,
+        "max_record_lock_wait_s": 7.081999996216837e-06,
+        "last_response_s": 4.691642635000022,
+        "launch_span_s": 0.040565444000009165
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.5539586329999793,
+        "checkpoint_s": 0.0008638320000216027,
+        "recording_s": 0.0008745220000037079,
+        "max_record_lock_wait_s": 7.299000003513356e-06,
+        "last_response_s": 0.5528796019999902,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "A",
+        "F",
+        377518399.0,
+        566065727797.25,
+        537759104278.0656,
+        559276670892.1168,
+        25.500975103007097,
+        38237.15100895854,
+        0.05000657454024321,
+        14804077
+      ],
+      [
+        "N",
+        "F",
+        9851614.0,
+        14767438399.17,
+        14028805792.2114,
+        14590490998.366737,
+        25.522448302840946,
+        38257.81066008114,
+        0.04997336773765667,
+        385998
+      ],
+      [
+        "N",
+        "O",
+        743124873.0,
+        1114302286901.88,
+        1058580922144.9637,
+        1100937000170.5918,
+        25.498075870689316,
+        38233.90292348181,
+        0.05000081182113131,
+        29144351
+      ],
+      [
+        "R",
+        "F",
+        377732830.0,
+        566431054976.0,
+        538110922664.7677,
+        559634780885.0863,
+        25.50838478968014,
+        38251.219273559764,
+        0.04999679231408742,
+        14808183
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 1,
+    "query": "q1",
+    "mode": "parallel",
+    "workers": 32,
+    "run_id": "run-0013-b28dbbc09570",
+    "valid": true,
+    "client_s": 5.545063799000019,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 32,
+        "max_in_flight": 32,
+        "wall_s": 4.733117010000001,
+        "checkpoint_s": 0.01530673300004537,
+        "recording_s": 0.015715552000017396,
+        "max_record_lock_wait_s": 0.00020683899998630295,
+        "last_response_s": 4.727871133000008,
+        "launch_span_s": 0.0964272420000043
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.8116054950000091,
+        "checkpoint_s": 0.0006026640000129646,
+        "recording_s": 0.0006115950000094017,
+        "max_record_lock_wait_s": 5.44799999602219e-06,
+        "last_response_s": 0.8108138630000212,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "A",
+        "F",
+        377518399.0,
+        566065727797.25,
+        537759104278.0656,
+        559276670892.1168,
+        25.500975103007097,
+        38237.15100895854,
+        0.05000657454024321,
+        14804077
+      ],
+      [
+        "N",
+        "F",
+        9851614.0,
+        14767438399.17,
+        14028805792.2114,
+        14590490998.366737,
+        25.522448302840946,
+        38257.81066008114,
+        0.04997336773765667,
+        385998
+      ],
+      [
+        "N",
+        "O",
+        743124873.0,
+        1114302286901.88,
+        1058580922144.9637,
+        1100937000170.5918,
+        25.498075870689316,
+        38233.90292348181,
+        0.05000081182113131,
+        29144351
+      ],
+      [
+        "R",
+        "F",
+        377732830.0,
+        566431054976.0,
+        538110922664.7677,
+        559634780885.0863,
+        25.50838478968014,
+        38251.219273559764,
+        0.04999679231408742,
+        14808183
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 1,
+    "query": "q12",
+    "mode": "single",
+    "workers": 1,
+    "run_id": "run-0014-1908a7af065e",
+    "valid": true,
+    "client_s": 20.466718958,
+    "stages": [
+      {
+        "stage": "single",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 20.466294441000002,
+        "checkpoint_s": 0.00418969199998287,
+        "recording_s": 0.004595618000024615,
+        "max_record_lock_wait_s": 0.0002460599999949409,
+        "last_response_s": 20.459363215000025,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "MAIL",
+        62071,
+        93045
+      ],
+      [
+        "SHIP",
+        62426,
+        93261
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 1,
+    "query": "q12",
+    "mode": "parallel",
+    "workers": 1,
+    "run_id": "run-0015-3f52078f6d5b",
+    "valid": true,
+    "client_s": 22.557154489999988,
+    "stages": [
+      {
+        "stage": "partition_lineitem",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 13.897563738999992,
+        "checkpoint_s": 0.0045348780000153965,
+        "recording_s": 0.004958042999987811,
+        "max_record_lock_wait_s": 0.00020749600000158352,
+        "last_response_s": 13.890082137999997,
+        "launch_span_s": 0.0
+      },
+      {
+        "stage": "partition_orders",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 6.493926180000017,
+        "checkpoint_s": 0.005041513000037412,
+        "recording_s": 0.00547322299996722,
+        "max_record_lock_wait_s": 0.00017525000004070534,
+        "last_response_s": 6.485805911999989,
+        "launch_span_s": 0.0
+      },
+      {
+        "stage": "join",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 1.8302292129999955,
+        "checkpoint_s": 0.0013819949999742676,
+        "recording_s": 0.0014671310000267113,
+        "max_record_lock_wait_s": 1.9471000030080177e-05,
+        "last_response_s": 1.8282458790000078,
+        "launch_span_s": 0.0
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.3334717420000288,
+        "checkpoint_s": 0.0008872359999827495,
+        "recording_s": 0.0009743159999970885,
+        "max_record_lock_wait_s": 6.8429999942054565e-06,
+        "last_response_s": 0.3322170459999825,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "MAIL",
+        62071.0,
+        93045.0
+      ],
+      [
+        "SHIP",
+        62426.0,
+        93261.0
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 1,
+    "query": "q12",
+    "mode": "parallel",
+    "workers": 2,
+    "run_id": "run-0016-dfe310fde54b",
+    "valid": true,
+    "client_s": 13.695888606999972,
+    "stages": [
+      {
+        "stage": "partition_lineitem",
+        "tasks": 2,
+        "max_in_flight": 2,
+        "wall_s": 7.915912239000022,
+        "checkpoint_s": 0.006829122999988613,
+        "recording_s": 0.007418126000004577,
+        "max_record_lock_wait_s": 6.173500003114896e-05,
+        "last_response_s": 7.913755755000011,
+        "launch_span_s": 0.001517163000016808
+      },
+      {
+        "stage": "partition_orders",
+        "tasks": 2,
+        "max_in_flight": 2,
+        "wall_s": 3.99372428800001,
+        "checkpoint_s": 0.002961436000020967,
+        "recording_s": 0.003130745999953888,
+        "max_record_lock_wait_s": 8.398799997166861e-05,
+        "last_response_s": 3.9916803640000467,
+        "launch_span_s": 0.0007987590000197997
+      },
+      {
+        "stage": "join",
+        "tasks": 2,
+        "max_in_flight": 2,
+        "wall_s": 1.3694971659999737,
+        "checkpoint_s": 0.0019985129999895435,
+        "recording_s": 0.0020380139999360836,
+        "max_record_lock_wait_s": 1.52950000256169e-05,
+        "last_response_s": 1.3685386529999732,
+        "launch_span_s": 0.0005778469999881963
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.41565968999998404,
+        "checkpoint_s": 0.0006919819999779975,
+        "recording_s": 0.0007035539999833418,
+        "max_record_lock_wait_s": 7.586999970499164e-06,
+        "last_response_s": 0.4146490990000302,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "MAIL",
+        62071.0,
+        93045.0
+      ],
+      [
+        "SHIP",
+        62426.0,
+        93261.0
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 1,
+    "query": "q12",
+    "mode": "parallel",
+    "workers": 4,
+    "run_id": "run-0017-16c136631dc5",
+    "valid": true,
+    "client_s": 9.527151954000033,
+    "stages": [
+      {
+        "stage": "partition_lineitem",
+        "tasks": 4,
+        "max_in_flight": 4,
+        "wall_s": 5.172986032999972,
+        "checkpoint_s": 0.005384589000016149,
+        "recording_s": 0.0055800609999892,
+        "max_record_lock_wait_s": 0.00014278999998396102,
+        "last_response_s": 5.170687472999987,
+        "launch_span_s": 0.0054471849999799815
+      },
+      {
+        "stage": "partition_orders",
+        "tasks": 4,
+        "max_in_flight": 4,
+        "wall_s": 2.87286908599998,
+        "checkpoint_s": 0.003293749000022217,
+        "recording_s": 0.0033779379999714365,
+        "max_record_lock_wait_s": 3.4941000023991364e-05,
+        "last_response_s": 2.871246618999976,
+        "launch_span_s": 0.004147020999994311
+      },
+      {
+        "stage": "join",
+        "tasks": 4,
+        "max_in_flight": 4,
+        "wall_s": 1.1080016980000096,
+        "checkpoint_s": 0.0033626099999537473,
+        "recording_s": 0.0035533189999910064,
+        "max_record_lock_wait_s": 1.7099999979564018e-05,
+        "last_response_s": 1.1064418160000287,
+        "launch_span_s": 0.0025586900000007518
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.3724391179999884,
+        "checkpoint_s": 0.0004939279999689461,
+        "recording_s": 0.0005040799999846968,
+        "max_record_lock_wait_s": 6.755000015346013e-06,
+        "last_response_s": 0.3717007089999811,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "MAIL",
+        62071.0,
+        93045.0
+      ],
+      [
+        "SHIP",
+        62426.0,
+        93261.0
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 1,
+    "query": "q12",
+    "mode": "parallel",
+    "workers": 8,
+    "run_id": "run-0018-03cc5ac54757",
+    "valid": true,
+    "client_s": 7.47341109599995,
+    "stages": [
+      {
+        "stage": "partition_lineitem",
+        "tasks": 8,
+        "max_in_flight": 8,
+        "wall_s": 3.090855328000032,
+        "checkpoint_s": 0.006046540000056666,
+        "recording_s": 0.0068197589999385855,
+        "max_record_lock_wait_s": 1.0473999964233371e-05,
+        "last_response_s": 3.0881297530000325,
+        "launch_span_s": 0.01233226800002285
+      },
+      {
+        "stage": "partition_orders",
+        "tasks": 8,
+        "max_in_flight": 8,
+        "wall_s": 2.7940620480000007,
+        "checkpoint_s": 0.0058904070000949105,
+        "recording_s": 0.006008196999914617,
+        "max_record_lock_wait_s": 1.4688000021578773e-05,
+        "last_response_s": 2.7920916339999735,
+        "launch_span_s": 0.017632343000002493
+      },
+      {
+        "stage": "join",
+        "tasks": 8,
+        "max_in_flight": 8,
+        "wall_s": 1.113568698999984,
+        "checkpoint_s": 0.004803605999882166,
+        "recording_s": 0.0049074960000439205,
+        "max_record_lock_wait_s": 6.863999999495718e-06,
+        "last_response_s": 1.1118383609999682,
+        "launch_span_s": 0.012837916000023597
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.47428399599999693,
+        "checkpoint_s": 0.0005069129999810684,
+        "recording_s": 0.0005181819999506843,
+        "max_record_lock_wait_s": 1.3308999996297644e-05,
+        "last_response_s": 0.47356853399998045,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "MAIL",
+        62071.0,
+        93045.0
+      ],
+      [
+        "SHIP",
+        62426.0,
+        93261.0
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 1,
+    "query": "q12",
+    "mode": "parallel",
+    "workers": 16,
+    "run_id": "run-0019-56ca06af2bb2",
+    "valid": true,
+    "client_s": 12.130201225000008,
+    "stages": [
+      {
+        "stage": "partition_lineitem",
+        "tasks": 16,
+        "max_in_flight": 16,
+        "wall_s": 5.630966311999998,
+        "checkpoint_s": 0.013483807999989494,
+        "recording_s": 0.01382129500012752,
+        "max_record_lock_wait_s": 0.0002912989999686033,
+        "last_response_s": 5.627511054999957,
+        "launch_span_s": 0.04393970299997818
+      },
+      {
+        "stage": "partition_orders",
+        "tasks": 9,
+        "max_in_flight": 16,
+        "wall_s": 2.4152109749999795,
+        "checkpoint_s": 0.00769298099982052,
+        "recording_s": 0.007859697999947457,
+        "max_record_lock_wait_s": 1.4205000013589597e-05,
+        "last_response_s": 2.411595919999968,
+        "launch_span_s": 0.014844183000036537
+      },
+      {
+        "stage": "join",
+        "tasks": 16,
+        "max_in_flight": 16,
+        "wall_s": 3.4205163819999598,
+        "checkpoint_s": 0.009694533000015326,
+        "recording_s": 0.00986734800000022,
+        "max_record_lock_wait_s": 0.0003402459999506391,
+        "last_response_s": 3.407289483999989,
+        "launch_span_s": 0.043273673999976836
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.6623404039999627,
+        "checkpoint_s": 0.0006574440000122195,
+        "recording_s": 0.0006701879999582161,
+        "max_record_lock_wait_s": 1.136399998813431e-05,
+        "last_response_s": 0.6614333409999631,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "MAIL",
+        62071.0,
+        93045.0
+      ],
+      [
+        "SHIP",
+        62426.0,
+        93261.0
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 1,
+    "query": "q12",
+    "mode": "parallel",
+    "workers": 32,
+    "run_id": "run-0020-1aace4d74778",
+    "valid": true,
+    "client_s": 17.46701220700004,
+    "stages": [
+      {
+        "stage": "partition_lineitem",
+        "tasks": 32,
+        "max_in_flight": 32,
+        "wall_s": 8.819027028999983,
+        "checkpoint_s": 0.030447045999949296,
+        "recording_s": 0.03095677799990426,
+        "max_record_lock_wait_s": 0.0004863710000222454,
+        "last_response_s": 8.810707519999994,
+        "launch_span_s": 0.23617777300000853
+      },
+      {
+        "stage": "partition_orders",
+        "tasks": 9,
+        "max_in_flight": 32,
+        "wall_s": 3.4569803450000336,
+        "checkpoint_s": 0.009249504999957026,
+        "recording_s": 0.009473711999930856,
+        "max_record_lock_wait_s": 3.2693000036942976e-05,
+        "last_response_s": 3.454843251,
+        "launch_span_s": 0.011316912000040702
+      },
+      {
+        "stage": "join",
+        "tasks": 32,
+        "max_in_flight": 32,
+        "wall_s": 4.5871855710000204,
+        "checkpoint_s": 0.021977952999804984,
+        "recording_s": 0.022514861000047404,
+        "max_record_lock_wait_s": 6.0413000028347597e-05,
+        "last_response_s": 4.571650388000023,
+        "launch_span_s": 0.14769131799999968
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.6019087359999844,
+        "checkpoint_s": 0.0006996520000370765,
+        "recording_s": 0.0007144600000401624,
+        "max_record_lock_wait_s": 7.562000007510505e-06,
+        "last_response_s": 0.600958893999973,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "MAIL",
+        62071.0,
+        93045.0
+      ],
+      [
+        "SHIP",
+        62426.0,
+        93261.0
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 2,
+    "query": "q6",
+    "mode": "parallel",
+    "workers": 1,
+    "run_id": "run-0021-ff7f53980813",
+    "valid": true,
+    "client_s": 7.419972014999985,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 7.106540703999997,
+        "checkpoint_s": 0.003980882999996993,
+        "recording_s": 0.004317499999956453,
+        "max_record_lock_wait_s": 0.00032092300000385876,
+        "last_response_s": 7.099379177999992,
+        "launch_span_s": 0.0
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.3129444939999644,
+        "checkpoint_s": 0.0009772700000212353,
+        "recording_s": 0.0009906600000135768,
+        "max_record_lock_wait_s": 1.5474999997877603e-05,
+        "last_response_s": 0.3116089359999705,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        1230113636.0101
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 2,
+    "query": "q6",
+    "mode": "parallel",
+    "workers": 2,
+    "run_id": "run-0022-905f283efa07",
+    "valid": true,
+    "client_s": 4.337957840000001,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 2,
+        "max_in_flight": 2,
+        "wall_s": 3.8535383239999987,
+        "checkpoint_s": 0.007665574999975888,
+        "recording_s": 0.008164742000019487,
+        "max_record_lock_wait_s": 0.0001672930000040651,
+        "last_response_s": 3.8501409890000104,
+        "launch_span_s": 0.0008055090000311793
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.4835607520000167,
+        "checkpoint_s": 0.0008236150000016096,
+        "recording_s": 0.00090712599995868,
+        "max_record_lock_wait_s": 8.886999978585663e-06,
+        "last_response_s": 0.4823727060000351,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        1230113636.0101
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 2,
+    "query": "q6",
+    "mode": "parallel",
+    "workers": 4,
+    "run_id": "run-0023-db36d7fd45e8",
+    "valid": true,
+    "client_s": 2.922563552999975,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 4,
+        "max_in_flight": 4,
+        "wall_s": 2.4899894609999933,
+        "checkpoint_s": 0.002921155999899838,
+        "recording_s": 0.0030082899999115398,
+        "max_record_lock_wait_s": 1.0949999989406933e-05,
+        "last_response_s": 2.488270019999959,
+        "launch_span_s": 0.004521006999993915
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.43233154699998977,
+        "checkpoint_s": 0.0006976519999852826,
+        "recording_s": 0.0007201909999707823,
+        "max_record_lock_wait_s": 1.1504999974931707e-05,
+        "last_response_s": 0.431401993999998,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        1230113636.0101
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 2,
+    "query": "q6",
+    "mode": "parallel",
+    "workers": 8,
+    "run_id": "run-0024-b7becdc0750c",
+    "valid": true,
+    "client_s": 2.155816291000008,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 8,
+        "max_in_flight": 8,
+        "wall_s": 1.7265001919999463,
+        "checkpoint_s": 0.004926124000007803,
+        "recording_s": 0.005022611999947912,
+        "max_record_lock_wait_s": 9.720999969431432e-06,
+        "last_response_s": 1.7249975759999643,
+        "launch_span_s": 0.01514503800001421
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.4290615670000193,
+        "checkpoint_s": 0.0008070019999877331,
+        "recording_s": 0.0008185199999957149,
+        "max_record_lock_wait_s": 7.64800000752075e-06,
+        "last_response_s": 0.428032155999972,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        1230113636.0101
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 2,
+    "query": "q6",
+    "mode": "parallel",
+    "workers": 16,
+    "run_id": "run-0025-13ee3bfc87d3",
+    "valid": true,
+    "client_s": 2.6600167909999755,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 16,
+        "max_in_flight": 16,
+        "wall_s": 2.1273891959999673,
+        "checkpoint_s": 0.009054007000031561,
+        "recording_s": 0.009362866999993003,
+        "max_record_lock_wait_s": 0.00011032700001578633,
+        "last_response_s": 2.1243325039999945,
+        "launch_span_s": 0.06516695599998457
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.5322646149999741,
+        "checkpoint_s": 0.0007340569999882973,
+        "recording_s": 0.0007750439999654191,
+        "max_record_lock_wait_s": 8.32000000627886e-06,
+        "last_response_s": 0.5312003519999848,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        1230113636.0101
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 2,
+    "query": "q6",
+    "mode": "parallel",
+    "workers": 32,
+    "run_id": "run-0026-c0f8adf3a08b",
+    "valid": true,
+    "client_s": 2.5515095519999704,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 32,
+        "max_in_flight": 32,
+        "wall_s": 1.9837633019999998,
+        "checkpoint_s": 0.017344420999961585,
+        "recording_s": 0.01770881199985297,
+        "max_record_lock_wait_s": 5.241700000624405e-05,
+        "last_response_s": 1.9799182790000032,
+        "launch_span_s": 0.1652237239999863
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.5673452149999889,
+        "checkpoint_s": 0.0005370370000150615,
+        "recording_s": 0.0005481609999833381,
+        "max_record_lock_wait_s": 6.901000006109825e-06,
+        "last_response_s": 0.5665740439999922,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        1230113636.0101
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 2,
+    "query": "q6",
+    "mode": "single",
+    "workers": 1,
+    "run_id": "run-0027-8cbda1cb7bfb",
+    "valid": true,
+    "client_s": 7.181147011000007,
+    "stages": [
+      {
+        "stage": "single",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 7.180368009999995,
+        "checkpoint_s": 0.007293271999969875,
+        "recording_s": 0.007804027000020142,
+        "max_record_lock_wait_s": 0.000316586999986157,
+        "last_response_s": 7.1691227019999815,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        1230113636.0101
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 2,
+    "query": "q1",
+    "mode": "parallel",
+    "workers": 1,
+    "run_id": "run-0028-02dc56d9d1c9",
+    "valid": true,
+    "client_s": 7.588183823999998,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 7.251754528999982,
+        "checkpoint_s": 0.0037459270000113065,
+        "recording_s": 0.004065614000012374,
+        "max_record_lock_wait_s": 0.000181672999985949,
+        "last_response_s": 7.245592550000026,
+        "launch_span_s": 0.0
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.3353301790000387,
+        "checkpoint_s": 0.0012812199999530094,
+        "recording_s": 0.0013699589999873751,
+        "max_record_lock_wait_s": 8.030000003600435e-06,
+        "last_response_s": 0.33366964600003257,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "A",
+        "F",
+        377518399.0,
+        566065727797.25,
+        537759104278.0656,
+        559276670892.1168,
+        25.500975103007097,
+        38237.15100895854,
+        0.05000657454024321,
+        14804077
+      ],
+      [
+        "N",
+        "F",
+        9851614.0,
+        14767438399.17,
+        14028805792.2114,
+        14590490998.366737,
+        25.522448302840946,
+        38257.81066008114,
+        0.04997336773765667,
+        385998
+      ],
+      [
+        "N",
+        "O",
+        743124873.0,
+        1114302286901.88,
+        1058580922144.9637,
+        1100937000170.5918,
+        25.498075870689316,
+        38233.90292348181,
+        0.05000081182113131,
+        29144351
+      ],
+      [
+        "R",
+        "F",
+        377732830.0,
+        566431054976.0,
+        538110922664.7677,
+        559634780885.0863,
+        25.50838478968014,
+        38251.219273559764,
+        0.04999679231408742,
+        14808183
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 2,
+    "query": "q1",
+    "mode": "parallel",
+    "workers": 2,
+    "run_id": "run-0029-958d68627a80",
+    "valid": true,
+    "client_s": 4.907037632999959,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 2,
+        "max_in_flight": 2,
+        "wall_s": 4.529498623999984,
+        "checkpoint_s": 0.006024631999991925,
+        "recording_s": 0.006470485000022563,
+        "max_record_lock_wait_s": 0.0002003839999815682,
+        "last_response_s": 4.527172216999986,
+        "launch_span_s": 0.0008316500000091764
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.3767494179999744,
+        "checkpoint_s": 0.0008443790000001172,
+        "recording_s": 0.0008606829999848742,
+        "max_record_lock_wait_s": 9.488999978657375e-06,
+        "last_response_s": 0.3756955860000062,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "A",
+        "F",
+        377518399.0,
+        566065727797.25,
+        537759104278.0656,
+        559276670892.1168,
+        25.500975103007097,
+        38237.15100895854,
+        0.05000657454024321,
+        14804077
+      ],
+      [
+        "N",
+        "F",
+        9851614.0,
+        14767438399.17,
+        14028805792.2114,
+        14590490998.366737,
+        25.522448302840946,
+        38257.81066008114,
+        0.04997336773765667,
+        385998
+      ],
+      [
+        "N",
+        "O",
+        743124873.0,
+        1114302286901.88,
+        1058580922144.9637,
+        1100937000170.5918,
+        25.498075870689316,
+        38233.90292348181,
+        0.05000081182113131,
+        29144351
+      ],
+      [
+        "R",
+        "F",
+        377732830.0,
+        566431054976.0,
+        538110922664.7677,
+        559634780885.0863,
+        25.50838478968014,
+        38251.219273559764,
+        0.04999679231408742,
+        14808183
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 2,
+    "query": "q1",
+    "mode": "parallel",
+    "workers": 4,
+    "run_id": "run-0030-2e09e6e45663",
+    "valid": true,
+    "client_s": 3.668238754000015,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 4,
+        "max_in_flight": 4,
+        "wall_s": 3.268610178000017,
+        "checkpoint_s": 0.0031957929999748558,
+        "recording_s": 0.003302460999975665,
+        "max_record_lock_wait_s": 1.0159999987990886e-05,
+        "last_response_s": 3.266227270999991,
+        "launch_span_s": 0.003609927000013613
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.3991195320000429,
+        "checkpoint_s": 0.0007209049999801209,
+        "recording_s": 0.0007309110000051078,
+        "max_record_lock_wait_s": 6.492000011348864e-06,
+        "last_response_s": 0.3980020490000129,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "A",
+        "F",
+        377518399.0,
+        566065727797.25,
+        537759104278.0656,
+        559276670892.1168,
+        25.500975103007097,
+        38237.15100895854,
+        0.05000657454024321,
+        14804077
+      ],
+      [
+        "N",
+        "F",
+        9851614.0,
+        14767438399.17,
+        14028805792.2114,
+        14590490998.366737,
+        25.522448302840946,
+        38257.81066008114,
+        0.04997336773765667,
+        385998
+      ],
+      [
+        "N",
+        "O",
+        743124873.0,
+        1114302286901.88,
+        1058580922144.9637,
+        1100937000170.5918,
+        25.498075870689316,
+        38233.90292348181,
+        0.05000081182113131,
+        29144351
+      ],
+      [
+        "R",
+        "F",
+        377732830.0,
+        566431054976.0,
+        538110922664.7677,
+        559634780885.0863,
+        25.50838478968014,
+        38251.219273559764,
+        0.04999679231408742,
+        14808183
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 2,
+    "query": "q1",
+    "mode": "parallel",
+    "workers": 8,
+    "run_id": "run-0031-23733a1c96f7",
+    "valid": true,
+    "client_s": 2.4815272380000124,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 8,
+        "max_in_flight": 8,
+        "wall_s": 2.015358434999996,
+        "checkpoint_s": 0.004786347000049318,
+        "recording_s": 0.004892857000015738,
+        "max_record_lock_wait_s": 1.1958000015965808e-05,
+        "last_response_s": 2.013710509999953,
+        "launch_span_s": 0.018429642999990392
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.4658581989999675,
+        "checkpoint_s": 0.0006578640000043379,
+        "recording_s": 0.0006683209999778228,
+        "max_record_lock_wait_s": 7.401999994272046e-06,
+        "last_response_s": 0.46499388099999805,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "A",
+        "F",
+        377518399.0,
+        566065727797.25,
+        537759104278.0656,
+        559276670892.1168,
+        25.500975103007097,
+        38237.15100895854,
+        0.05000657454024321,
+        14804077
+      ],
+      [
+        "N",
+        "F",
+        9851614.0,
+        14767438399.17,
+        14028805792.2114,
+        14590490998.366737,
+        25.522448302840946,
+        38257.81066008114,
+        0.04997336773765667,
+        385998
+      ],
+      [
+        "N",
+        "O",
+        743124873.0,
+        1114302286901.88,
+        1058580922144.9637,
+        1100937000170.5918,
+        25.498075870689316,
+        38233.90292348181,
+        0.05000081182113131,
+        29144351
+      ],
+      [
+        "R",
+        "F",
+        377732830.0,
+        566431054976.0,
+        538110922664.7677,
+        559634780885.0863,
+        25.50838478968014,
+        38251.219273559764,
+        0.04999679231408742,
+        14808183
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 2,
+    "query": "q1",
+    "mode": "parallel",
+    "workers": 16,
+    "run_id": "run-0032-49e346bbe68b",
+    "valid": true,
+    "client_s": 1.9984075979999716,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 16,
+        "max_in_flight": 16,
+        "wall_s": 1.4778839399999697,
+        "checkpoint_s": 0.007853695000108019,
+        "recording_s": 0.008035660999951233,
+        "max_record_lock_wait_s": 0.00023438099998429607,
+        "last_response_s": 1.475349467000001,
+        "launch_span_s": 0.062363988000015524
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.5202880200000095,
+        "checkpoint_s": 0.0006758960000183833,
+        "recording_s": 0.0006895129999975325,
+        "max_record_lock_wait_s": 6.825000014032412e-06,
+        "last_response_s": 0.5194103089999658,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "A",
+        "F",
+        377518399.0,
+        566065727797.25,
+        537759104278.0656,
+        559276670892.1168,
+        25.500975103007097,
+        38237.15100895854,
+        0.05000657454024321,
+        14804077
+      ],
+      [
+        "N",
+        "F",
+        9851614.0,
+        14767438399.17,
+        14028805792.2114,
+        14590490998.366737,
+        25.522448302840946,
+        38257.81066008114,
+        0.04997336773765667,
+        385998
+      ],
+      [
+        "N",
+        "O",
+        743124873.0,
+        1114302286901.88,
+        1058580922144.9637,
+        1100937000170.5918,
+        25.498075870689316,
+        38233.90292348181,
+        0.05000081182113131,
+        29144351
+      ],
+      [
+        "R",
+        "F",
+        377732830.0,
+        566431054976.0,
+        538110922664.7677,
+        559634780885.0863,
+        25.50838478968014,
+        38251.219273559764,
+        0.04999679231408742,
+        14808183
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 2,
+    "query": "q1",
+    "mode": "parallel",
+    "workers": 32,
+    "run_id": "run-0033-9f5bbaa5ca8b",
+    "valid": true,
+    "client_s": 3.4043912749999663,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 32,
+        "max_in_flight": 32,
+        "wall_s": 2.793810618000009,
+        "checkpoint_s": 0.018002990000013597,
+        "recording_s": 0.01834215599996014,
+        "max_record_lock_wait_s": 3.235999997741601e-05,
+        "last_response_s": 2.784387154000001,
+        "launch_span_s": 0.15558853500004943
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.609950888999947,
+        "checkpoint_s": 0.0006085760000473783,
+        "recording_s": 0.0006197519999773249,
+        "max_record_lock_wait_s": 6.591999976990337e-06,
+        "last_response_s": 0.6091052059999811,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "A",
+        "F",
+        377518399.0,
+        566065727797.25,
+        537759104278.0656,
+        559276670892.1168,
+        25.500975103007097,
+        38237.15100895854,
+        0.05000657454024321,
+        14804077
+      ],
+      [
+        "N",
+        "F",
+        9851614.0,
+        14767438399.17,
+        14028805792.2114,
+        14590490998.366737,
+        25.522448302840946,
+        38257.81066008114,
+        0.04997336773765667,
+        385998
+      ],
+      [
+        "N",
+        "O",
+        743124873.0,
+        1114302286901.88,
+        1058580922144.9637,
+        1100937000170.5918,
+        25.498075870689316,
+        38233.90292348181,
+        0.05000081182113131,
+        29144351
+      ],
+      [
+        "R",
+        "F",
+        377732830.0,
+        566431054976.0,
+        538110922664.7677,
+        559634780885.0863,
+        25.50838478968014,
+        38251.219273559764,
+        0.04999679231408742,
+        14808183
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 2,
+    "query": "q1",
+    "mode": "single",
+    "workers": 1,
+    "run_id": "run-0034-bdcee54b6cbb",
+    "valid": true,
+    "client_s": 9.69655464699997,
+    "stages": [
+      {
+        "stage": "single",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 9.695959934999962,
+        "checkpoint_s": 0.008643948999974782,
+        "recording_s": 0.009316208000029746,
+        "max_record_lock_wait_s": 0.00019126199998709126,
+        "last_response_s": 9.68110667999997,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "A",
+        "F",
+        377518399.0,
+        566065727797.25,
+        537759104278.0656,
+        559276670892.1168,
+        25.500975103007097,
+        38237.15100895854,
+        0.0500065745402432,
+        14804077
+      ],
+      [
+        "N",
+        "F",
+        9851614.0,
+        14767438399.17,
+        14028805792.2114,
+        14590490998.366737,
+        25.522448302840946,
+        38257.81066008114,
+        0.04997336773765667,
+        385998
+      ],
+      [
+        "N",
+        "O",
+        743124873.0,
+        1114302286901.88,
+        1058580922144.9637,
+        1100937000170.5918,
+        25.498075870689316,
+        38233.90292348181,
+        0.05000081182113131,
+        29144351
+      ],
+      [
+        "R",
+        "F",
+        377732830.0,
+        566431054976.0,
+        538110922664.7677,
+        559634780885.0863,
+        25.50838478968014,
+        38251.219273559764,
+        0.04999679231408742,
+        14808183
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 2,
+    "query": "q12",
+    "mode": "parallel",
+    "workers": 1,
+    "run_id": "run-0035-d54d959bc019",
+    "valid": true,
+    "client_s": 24.148839220999946,
+    "stages": [
+      {
+        "stage": "partition_lineitem",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 16.295150519000003,
+        "checkpoint_s": 0.007116320000022824,
+        "recording_s": 0.007981494000034672,
+        "max_record_lock_wait_s": 0.00045003099995710727,
+        "last_response_s": 16.281282746000045,
+        "launch_span_s": 0.0
+      },
+      {
+        "stage": "partition_orders",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 5.744271421999997,
+        "checkpoint_s": 0.005425784999999905,
+        "recording_s": 0.005870488000027763,
+        "max_record_lock_wait_s": 0.0002530560000195692,
+        "last_response_s": 5.734716386999992,
+        "launch_span_s": 0.0
+      },
+      {
+        "stage": "join",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 1.753615260999993,
+        "checkpoint_s": 0.001467719999993733,
+        "recording_s": 0.0015522719999694345,
+        "max_record_lock_wait_s": 1.7482999965068302e-05,
+        "last_response_s": 1.7513146450000363,
+        "launch_span_s": 0.0
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.3535695610000289,
+        "checkpoint_s": 0.001267398000038611,
+        "recording_s": 0.001341451000030247,
+        "max_record_lock_wait_s": 7.154999991598743e-06,
+        "last_response_s": 0.35191997700002275,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "MAIL",
+        62071.0,
+        93045.0
+      ],
+      [
+        "SHIP",
+        62426.0,
+        93261.0
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 2,
+    "query": "q12",
+    "mode": "parallel",
+    "workers": 2,
+    "run_id": "run-0036-5eac0aed5233",
+    "valid": true,
+    "client_s": 13.335559782000018,
+    "stages": [
+      {
+        "stage": "partition_lineitem",
+        "tasks": 2,
+        "max_in_flight": 2,
+        "wall_s": 7.516546922999964,
+        "checkpoint_s": 0.005854306000003362,
+        "recording_s": 0.0062758619999954135,
+        "max_record_lock_wait_s": 8.099300004005272e-05,
+        "last_response_s": 7.514151629999958,
+        "launch_span_s": 0.0009922599999754311
+      },
+      {
+        "stage": "partition_orders",
+        "tasks": 2,
+        "max_in_flight": 2,
+        "wall_s": 4.006135319000009,
+        "checkpoint_s": 0.0028525019999960932,
+        "recording_s": 0.0030040830000075402,
+        "max_record_lock_wait_s": 7.982500000025539e-05,
+        "last_response_s": 4.004118863999963,
+        "launch_span_s": 0.0008636130000354569
+      },
+      {
+        "stage": "join",
+        "tasks": 2,
+        "max_in_flight": 2,
+        "wall_s": 1.2885245020000298,
+        "checkpoint_s": 0.0017658350000715473,
+        "recording_s": 0.001954118999947241,
+        "max_record_lock_wait_s": 4.2930000006435876e-05,
+        "last_response_s": 1.2868987120000384,
+        "launch_span_s": 0.0011777390000133892
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.5225582150000037,
+        "checkpoint_s": 0.0009056609999902321,
+        "recording_s": 0.0009929099999794744,
+        "max_record_lock_wait_s": 7.503000006181537e-06,
+        "last_response_s": 0.5213647560000254,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "MAIL",
+        62071.0,
+        93045.0
+      ],
+      [
+        "SHIP",
+        62426.0,
+        93261.0
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 2,
+    "query": "q12",
+    "mode": "parallel",
+    "workers": 4,
+    "run_id": "run-0037-29f3696fb93c",
+    "valid": true,
+    "client_s": 10.06427171599995,
+    "stages": [
+      {
+        "stage": "partition_lineitem",
+        "tasks": 4,
+        "max_in_flight": 4,
+        "wall_s": 5.447999139999979,
+        "checkpoint_s": 0.005240624000066418,
+        "recording_s": 0.005577964000053726,
+        "max_record_lock_wait_s": 0.00013146700001698264,
+        "last_response_s": 5.445940920999988,
+        "launch_span_s": 0.004226105999975971
+      },
+      {
+        "stage": "partition_orders",
+        "tasks": 4,
+        "max_in_flight": 4,
+        "wall_s": 2.808222466000018,
+        "checkpoint_s": 0.0032193350000397913,
+        "recording_s": 0.0033041280000247752,
+        "max_record_lock_wait_s": 7.788999994318146e-06,
+        "last_response_s": 2.8067659240000467,
+        "launch_span_s": 0.002341034000039599
+      },
+      {
+        "stage": "join",
+        "tasks": 4,
+        "max_in_flight": 4,
+        "wall_s": 1.398552643999949,
+        "checkpoint_s": 0.3582961760000103,
+        "recording_s": 0.3583403669999825,
+        "max_record_lock_wait_s": 7.831999994323269e-06,
+        "last_response_s": 1.397551132999979,
+        "launch_span_s": 0.00369975399996747
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.40863800800002537,
+        "checkpoint_s": 0.000532301000021107,
+        "recording_s": 0.0005437840000013239,
+        "max_record_lock_wait_s": 8.406999995713704e-06,
+        "last_response_s": 0.4078863230000138,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "MAIL",
+        62071.0,
+        93045.0
+      ],
+      [
+        "SHIP",
+        62426.0,
+        93261.0
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 2,
+    "query": "q12",
+    "mode": "parallel",
+    "workers": 8,
+    "run_id": "run-0038-34243fd7b32c",
+    "valid": true,
+    "client_s": 7.003950075000034,
+    "stages": [
+      {
+        "stage": "partition_lineitem",
+        "tasks": 8,
+        "max_in_flight": 8,
+        "wall_s": 3.220373804000019,
+        "checkpoint_s": 0.004411511999990125,
+        "recording_s": 0.0045407389999923,
+        "max_record_lock_wait_s": 3.1122999985200295e-05,
+        "last_response_s": 3.218759607000038,
+        "launch_span_s": 0.009243065000021033
+      },
+      {
+        "stage": "partition_orders",
+        "tasks": 8,
+        "max_in_flight": 8,
+        "wall_s": 2.321893509000006,
+        "checkpoint_s": 0.004466825000008612,
+        "recording_s": 0.004557441999963885,
+        "max_record_lock_wait_s": 6.589999998141138e-06,
+        "last_response_s": 2.320180348000008,
+        "launch_span_s": 0.00758635099998628
+      },
+      {
+        "stage": "join",
+        "tasks": 8,
+        "max_in_flight": 8,
+        "wall_s": 1.0417039189999855,
+        "checkpoint_s": 0.0038681980000774274,
+        "recording_s": 0.003949868000006518,
+        "max_record_lock_wait_s": 1.5235999967444513e-05,
+        "last_response_s": 1.0392499719999932,
+        "launch_span_s": 0.013992282000003797
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.41949695800002473,
+        "checkpoint_s": 0.0004460330000028989,
+        "recording_s": 0.0004542830000104914,
+        "max_record_lock_wait_s": 4.961999991337507e-06,
+        "last_response_s": 0.4188493460000018,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "MAIL",
+        62071.0,
+        93045.0
+      ],
+      [
+        "SHIP",
+        62426.0,
+        93261.0
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 2,
+    "query": "q12",
+    "mode": "parallel",
+    "workers": 16,
+    "run_id": "run-0039-6e495492e9cb",
+    "valid": true,
+    "client_s": 12.23325214800002,
+    "stages": [
+      {
+        "stage": "partition_lineitem",
+        "tasks": 16,
+        "max_in_flight": 16,
+        "wall_s": 5.096957483999972,
+        "checkpoint_s": 0.010901355999976658,
+        "recording_s": 0.01120484100010799,
+        "max_record_lock_wait_s": 2.7079000005869602e-05,
+        "last_response_s": 5.089142089000006,
+        "launch_span_s": 0.030258225000011407
+      },
+      {
+        "stage": "partition_orders",
+        "tasks": 9,
+        "max_in_flight": 16,
+        "wall_s": 4.5688372100000265,
+        "checkpoint_s": 0.009588625000105822,
+        "recording_s": 0.009919536000040807,
+        "max_record_lock_wait_s": 0.00013802699999132528,
+        "last_response_s": 4.560710615999994,
+        "launch_span_s": 0.026525287000026765
+      },
+      {
+        "stage": "join",
+        "tasks": 16,
+        "max_in_flight": 16,
+        "wall_s": 2.0768930899999987,
+        "checkpoint_s": 0.00879659699990043,
+        "recording_s": 0.008980527999995047,
+        "max_record_lock_wait_s": 0.00033168400000249676,
+        "last_response_s": 2.0743231339999966,
+        "launch_span_s": 0.09155780700001515
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.48916206799998463,
+        "checkpoint_s": 0.0007501669999783189,
+        "recording_s": 0.0007729619999850001,
+        "max_record_lock_wait_s": 6.331999998110405e-06,
+        "last_response_s": 0.48816352799997276,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "MAIL",
+        62071.0,
+        93045.0
+      ],
+      [
+        "SHIP",
+        62426.0,
+        93261.0
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 2,
+    "query": "q12",
+    "mode": "parallel",
+    "workers": 32,
+    "run_id": "run-0040-3ecb83f171c8",
+    "valid": true,
+    "client_s": 13.928080371000021,
+    "stages": [
+      {
+        "stage": "partition_lineitem",
+        "tasks": 32,
+        "max_in_flight": 32,
+        "wall_s": 7.152532225000016,
+        "checkpoint_s": 0.024830897999947865,
+        "recording_s": 0.02523729000000685,
+        "max_record_lock_wait_s": 9.586599998101519e-05,
+        "last_response_s": 7.145716440000001,
+        "launch_span_s": 0.10879024500002288
+      },
+      {
+        "stage": "partition_orders",
+        "tasks": 9,
+        "max_in_flight": 32,
+        "wall_s": 3.440386864000004,
+        "checkpoint_s": 0.008746459999997569,
+        "recording_s": 0.00892185499998277,
+        "max_record_lock_wait_s": 0.0006856490000473059,
+        "last_response_s": 3.438341058999981,
+        "launch_span_s": 0.016355362000012974
+      },
+      {
+        "stage": "join",
+        "tasks": 32,
+        "max_in_flight": 32,
+        "wall_s": 2.796764467999992,
+        "checkpoint_s": 0.01980082900013258,
+        "recording_s": 0.020357888000035018,
+        "max_record_lock_wait_s": 0.0004499419999888232,
+        "last_response_s": 2.790232741000011,
+        "launch_span_s": 0.13674475999999913
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.5367972980000104,
+        "checkpoint_s": 0.0006163049999940995,
+        "recording_s": 0.0006284149999942201,
+        "max_record_lock_wait_s": 7.446999973126367e-06,
+        "last_response_s": 0.5359430290000091,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "MAIL",
+        62071.0,
+        93045.0
+      ],
+      [
+        "SHIP",
+        62426.0,
+        93261.0
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 2,
+    "query": "q12",
+    "mode": "single",
+    "workers": 1,
+    "run_id": "run-0041-dbb019ada291",
+    "valid": true,
+    "client_s": 19.632259525000052,
+    "stages": [
+      {
+        "stage": "single",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 19.63125802899998,
+        "checkpoint_s": 0.009397495999962757,
+        "recording_s": 0.00992290099998172,
+        "max_record_lock_wait_s": 0.0003825179999807915,
+        "last_response_s": 19.617573741,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "MAIL",
+        62071,
+        93045
+      ],
+      [
+        "SHIP",
+        62426,
+        93261
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 3,
+    "query": "q6",
+    "mode": "parallel",
+    "workers": 2,
+    "run_id": "run-0042-8833a829678f",
+    "valid": true,
+    "client_s": 4.892473873000029,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 2,
+        "max_in_flight": 2,
+        "wall_s": 4.424222968000038,
+        "checkpoint_s": 0.004058745999998337,
+        "recording_s": 0.004409136999981911,
+        "max_record_lock_wait_s": 9.275100001104875e-05,
+        "last_response_s": 4.421854036000013,
+        "launch_span_s": 0.0008796529999699487
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.4677500900000382,
+        "checkpoint_s": 0.0006364370000255803,
+        "recording_s": 0.0006652659999986099,
+        "max_record_lock_wait_s": 1.1233999998694344e-05,
+        "last_response_s": 0.4664583840000205,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        1230113636.0101
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 3,
+    "query": "q6",
+    "mode": "parallel",
+    "workers": 4,
+    "run_id": "run-0043-e73f3cc165df",
+    "valid": true,
+    "client_s": 4.084310027000015,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 4,
+        "max_in_flight": 4,
+        "wall_s": 3.619620187999999,
+        "checkpoint_s": 0.0026105359999633038,
+        "recording_s": 0.002719771999977638,
+        "max_record_lock_wait_s": 1.0921000011876458e-05,
+        "last_response_s": 3.6181565450000335,
+        "launch_span_s": 0.006702254000003904
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.4643946200000073,
+        "checkpoint_s": 0.0006620550000207004,
+        "recording_s": 0.000672549999990224,
+        "max_record_lock_wait_s": 6.229999996776314e-06,
+        "last_response_s": 0.4634222349999959,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        1230113636.0101
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 3,
+    "query": "q6",
+    "mode": "parallel",
+    "workers": 8,
+    "run_id": "run-0044-ea6e2600ef90",
+    "valid": true,
+    "client_s": 2.146650834000013,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 8,
+        "max_in_flight": 8,
+        "wall_s": 1.7194090229999688,
+        "checkpoint_s": 0.004262406000066221,
+        "recording_s": 0.004561818000013318,
+        "max_record_lock_wait_s": 1.0111999984019349e-05,
+        "last_response_s": 1.7177337349999675,
+        "launch_span_s": 0.01672659600001225
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.4269881839999812,
+        "checkpoint_s": 0.0006471259999898393,
+        "recording_s": 0.0006568440000478404,
+        "max_record_lock_wait_s": 5.6669999821679085e-06,
+        "last_response_s": 0.42611562299998695,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        1230113636.0101
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 3,
+    "query": "q6",
+    "mode": "parallel",
+    "workers": 16,
+    "run_id": "run-0045-80638485950e",
+    "valid": true,
+    "client_s": 2.088805337999986,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 16,
+        "max_in_flight": 16,
+        "wall_s": 1.6184584370000152,
+        "checkpoint_s": 0.009213082000030681,
+        "recording_s": 0.009432543000116311,
+        "max_record_lock_wait_s": 1.4340000006995979e-05,
+        "last_response_s": 1.6147441680000156,
+        "launch_span_s": 0.050130335000005743
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.4699755529999834,
+        "checkpoint_s": 0.0005051859999980479,
+        "recording_s": 0.0005159960000469255,
+        "max_record_lock_wait_s": 8.232000027419417e-06,
+        "last_response_s": 0.4692360649999614,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        1230113636.0101
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 3,
+    "query": "q6",
+    "mode": "parallel",
+    "workers": 32,
+    "run_id": "run-0046-4e72998d77be",
+    "valid": true,
+    "client_s": 2.3227382210000087,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 32,
+        "max_in_flight": 32,
+        "wall_s": 1.6464204019999897,
+        "checkpoint_s": 0.01683680599978743,
+        "recording_s": 0.01718674600004988,
+        "max_record_lock_wait_s": 7.153000012749544e-06,
+        "last_response_s": 1.6415251800000306,
+        "launch_span_s": 0.13350597900000594
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.6760232819999601,
+        "checkpoint_s": 0.00048816700001452773,
+        "recording_s": 0.0004990819999761698,
+        "max_record_lock_wait_s": 5.775000033736433e-06,
+        "last_response_s": 0.6753467439999667,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        1230113636.0101
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 3,
+    "query": "q6",
+    "mode": "single",
+    "workers": 1,
+    "run_id": "run-0047-350004f96fff",
+    "valid": true,
+    "client_s": 7.211499599000035,
+    "stages": [
+      {
+        "stage": "single",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 7.2108085250000045,
+        "checkpoint_s": 0.004282323999973414,
+        "recording_s": 0.004642548999981955,
+        "max_record_lock_wait_s": 0.00014528799999879993,
+        "last_response_s": 7.2036580480000225,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        1230113636.0101
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 3,
+    "query": "q6",
+    "mode": "parallel",
+    "workers": 1,
+    "run_id": "run-0048-c6aba6a3a68b",
+    "valid": true,
+    "client_s": 7.515635234999991,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 7.186633305999976,
+        "checkpoint_s": 0.006529162999981963,
+        "recording_s": 0.007100740000055339,
+        "max_record_lock_wait_s": 0.00015850400006911514,
+        "last_response_s": 7.177200442999947,
+        "launch_span_s": 0.0
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.3282797119999259,
+        "checkpoint_s": 0.001073759000064456,
+        "recording_s": 0.0012126579999858222,
+        "max_record_lock_wait_s": 1.6324000057466037e-05,
+        "last_response_s": 0.3268076199999541,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        1230113636.0101
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 3,
+    "query": "q1",
+    "mode": "parallel",
+    "workers": 2,
+    "run_id": "run-0049-688156aa5cf1",
+    "valid": true,
+    "client_s": 5.2984883569999965,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 2,
+        "max_in_flight": 2,
+        "wall_s": 4.896913988000051,
+        "checkpoint_s": 0.005412693000039326,
+        "recording_s": 0.006141750999972828,
+        "max_record_lock_wait_s": 0.00012673799994900037,
+        "last_response_s": 4.894630265000046,
+        "launch_span_s": 0.0004850609999493827
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.4009169320000865,
+        "checkpoint_s": 0.0009830859999055974,
+        "recording_s": 0.0009943259999545262,
+        "max_record_lock_wait_s": 1.3912999975218554e-05,
+        "last_response_s": 0.399526546000061,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "A",
+        "F",
+        377518399.0,
+        566065727797.25,
+        537759104278.0656,
+        559276670892.1168,
+        25.500975103007097,
+        38237.15100895854,
+        0.05000657454024321,
+        14804077
+      ],
+      [
+        "N",
+        "F",
+        9851614.0,
+        14767438399.17,
+        14028805792.2114,
+        14590490998.366737,
+        25.522448302840946,
+        38257.81066008114,
+        0.04997336773765667,
+        385998
+      ],
+      [
+        "N",
+        "O",
+        743124873.0,
+        1114302286901.88,
+        1058580922144.9637,
+        1100937000170.5918,
+        25.498075870689316,
+        38233.90292348181,
+        0.05000081182113131,
+        29144351
+      ],
+      [
+        "R",
+        "F",
+        377732830.0,
+        566431054976.0,
+        538110922664.7677,
+        559634780885.0863,
+        25.50838478968014,
+        38251.219273559764,
+        0.04999679231408742,
+        14808183
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 3,
+    "query": "q1",
+    "mode": "parallel",
+    "workers": 4,
+    "run_id": "run-0050-7fc1b2ba5b8f",
+    "valid": true,
+    "client_s": 3.3911809819999235,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 4,
+        "max_in_flight": 4,
+        "wall_s": 2.9066524230000823,
+        "checkpoint_s": 0.002615139999988969,
+        "recording_s": 0.0028499850001253435,
+        "max_record_lock_wait_s": 1.26989999671423e-05,
+        "last_response_s": 2.905108774000041,
+        "launch_span_s": 0.0034715450000248893
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.48427370100000644,
+        "checkpoint_s": 0.0008673399998997411,
+        "recording_s": 0.0008795370000598268,
+        "max_record_lock_wait_s": 1.4697000096930424e-05,
+        "last_response_s": 0.4831275919999598,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "A",
+        "F",
+        377518399.0,
+        566065727797.25,
+        537759104278.0656,
+        559276670892.1168,
+        25.500975103007097,
+        38237.15100895854,
+        0.05000657454024321,
+        14804077
+      ],
+      [
+        "N",
+        "F",
+        9851614.0,
+        14767438399.17,
+        14028805792.2114,
+        14590490998.366737,
+        25.522448302840946,
+        38257.81066008114,
+        0.04997336773765667,
+        385998
+      ],
+      [
+        "N",
+        "O",
+        743124873.0,
+        1114302286901.88,
+        1058580922144.9637,
+        1100937000170.5918,
+        25.498075870689316,
+        38233.90292348181,
+        0.05000081182113131,
+        29144351
+      ],
+      [
+        "R",
+        "F",
+        377732830.0,
+        566431054976.0,
+        538110922664.7677,
+        559634780885.0863,
+        25.50838478968014,
+        38251.219273559764,
+        0.04999679231408742,
+        14808183
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 3,
+    "query": "q1",
+    "mode": "parallel",
+    "workers": 8,
+    "run_id": "run-0051-b8ac77950cea",
+    "valid": true,
+    "client_s": 2.3769945349999944,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 8,
+        "max_in_flight": 8,
+        "wall_s": 1.926793900000007,
+        "checkpoint_s": 0.003844890999744166,
+        "recording_s": 0.0039490640000394706,
+        "max_record_lock_wait_s": 8.793000006335205e-06,
+        "last_response_s": 1.925279504999935,
+        "launch_span_s": 0.005887365000035061
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.44990080200000193,
+        "checkpoint_s": 0.0007179439999163151,
+        "recording_s": 0.0007269670001051054,
+        "max_record_lock_wait_s": 5.6119999953807564e-06,
+        "last_response_s": 0.4489554630000612,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "A",
+        "F",
+        377518399.0,
+        566065727797.25,
+        537759104278.0656,
+        559276670892.1168,
+        25.500975103007097,
+        38237.15100895854,
+        0.05000657454024321,
+        14804077
+      ],
+      [
+        "N",
+        "F",
+        9851614.0,
+        14767438399.17,
+        14028805792.2114,
+        14590490998.366737,
+        25.522448302840946,
+        38257.81066008114,
+        0.04997336773765667,
+        385998
+      ],
+      [
+        "N",
+        "O",
+        743124873.0,
+        1114302286901.88,
+        1058580922144.9637,
+        1100937000170.5918,
+        25.498075870689316,
+        38233.90292348181,
+        0.05000081182113131,
+        29144351
+      ],
+      [
+        "R",
+        "F",
+        377732830.0,
+        566431054976.0,
+        538110922664.7677,
+        559634780885.0863,
+        25.50838478968014,
+        38251.219273559764,
+        0.04999679231408742,
+        14808183
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 3,
+    "query": "q1",
+    "mode": "parallel",
+    "workers": 16,
+    "run_id": "run-0052-e67397d50a04",
+    "valid": true,
+    "client_s": 1.9361723719999873,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 16,
+        "max_in_flight": 16,
+        "wall_s": 1.345119238000052,
+        "checkpoint_s": 0.007965063000142436,
+        "recording_s": 0.008121979000065949,
+        "max_record_lock_wait_s": 0.00025569000001723907,
+        "last_response_s": 1.342225929000051,
+        "launch_span_s": 0.029239009999969312
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.5907500409999784,
+        "checkpoint_s": 0.0009054759999571615,
+        "recording_s": 0.0009229680000544249,
+        "max_record_lock_wait_s": 1.1817999961749592e-05,
+        "last_response_s": 0.5896276390000139,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "A",
+        "F",
+        377518399.0,
+        566065727797.25,
+        537759104278.0656,
+        559276670892.1168,
+        25.500975103007097,
+        38237.15100895854,
+        0.05000657454024321,
+        14804077
+      ],
+      [
+        "N",
+        "F",
+        9851614.0,
+        14767438399.17,
+        14028805792.2114,
+        14590490998.366737,
+        25.522448302840946,
+        38257.81066008114,
+        0.04997336773765667,
+        385998
+      ],
+      [
+        "N",
+        "O",
+        743124873.0,
+        1114302286901.88,
+        1058580922144.9637,
+        1100937000170.5918,
+        25.498075870689316,
+        38233.90292348181,
+        0.05000081182113131,
+        29144351
+      ],
+      [
+        "R",
+        "F",
+        377732830.0,
+        566431054976.0,
+        538110922664.7677,
+        559634780885.0863,
+        25.50838478968014,
+        38251.219273559764,
+        0.04999679231408742,
+        14808183
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 3,
+    "query": "q1",
+    "mode": "parallel",
+    "workers": 32,
+    "run_id": "run-0053-82890866e23d",
+    "valid": true,
+    "client_s": 3.912921521000044,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 32,
+        "max_in_flight": 32,
+        "wall_s": 3.006933697000022,
+        "checkpoint_s": 0.016494161999844437,
+        "recording_s": 0.016838698000128716,
+        "max_record_lock_wait_s": 0.00024471300002915086,
+        "last_response_s": 3.0025313400000186,
+        "launch_span_s": 0.1819733490000317
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.9054275040000448,
+        "checkpoint_s": 0.0007141930000216234,
+        "recording_s": 0.0007243820000439882,
+        "max_record_lock_wait_s": 6.308000024546345e-06,
+        "last_response_s": 0.9044313780000266,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "A",
+        "F",
+        377518399.0,
+        566065727797.25,
+        537759104278.0656,
+        559276670892.1168,
+        25.500975103007097,
+        38237.15100895854,
+        0.05000657454024321,
+        14804077
+      ],
+      [
+        "N",
+        "F",
+        9851614.0,
+        14767438399.17,
+        14028805792.2114,
+        14590490998.366737,
+        25.522448302840946,
+        38257.81066008114,
+        0.04997336773765667,
+        385998
+      ],
+      [
+        "N",
+        "O",
+        743124873.0,
+        1114302286901.88,
+        1058580922144.9637,
+        1100937000170.5918,
+        25.498075870689316,
+        38233.90292348181,
+        0.05000081182113131,
+        29144351
+      ],
+      [
+        "R",
+        "F",
+        377732830.0,
+        566431054976.0,
+        538110922664.7677,
+        559634780885.0863,
+        25.50838478968014,
+        38251.219273559764,
+        0.04999679231408742,
+        14808183
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 3,
+    "query": "q1",
+    "mode": "single",
+    "workers": 1,
+    "run_id": "run-0054-6549803a8d62",
+    "valid": true,
+    "client_s": 10.29325936600003,
+    "stages": [
+      {
+        "stage": "single",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 10.292416746000072,
+        "checkpoint_s": 0.008206704000031095,
+        "recording_s": 0.008731794000027548,
+        "max_record_lock_wait_s": 0.0002745319999348794,
+        "last_response_s": 10.280492662000029,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "A",
+        "F",
+        377518399.0,
+        566065727797.25,
+        537759104278.0656,
+        559276670892.1168,
+        25.500975103007097,
+        38237.15100895854,
+        0.0500065745402432,
+        14804077
+      ],
+      [
+        "N",
+        "F",
+        9851614.0,
+        14767438399.17,
+        14028805792.2114,
+        14590490998.366737,
+        25.522448302840946,
+        38257.81066008114,
+        0.04997336773765667,
+        385998
+      ],
+      [
+        "N",
+        "O",
+        743124873.0,
+        1114302286901.88,
+        1058580922144.9637,
+        1100937000170.5918,
+        25.498075870689316,
+        38233.90292348181,
+        0.05000081182113131,
+        29144351
+      ],
+      [
+        "R",
+        "F",
+        377732830.0,
+        566431054976.0,
+        538110922664.7677,
+        559634780885.0863,
+        25.50838478968014,
+        38251.219273559764,
+        0.04999679231408742,
+        14808183
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 3,
+    "query": "q1",
+    "mode": "parallel",
+    "workers": 1,
+    "run_id": "run-0055-e5a492071e50",
+    "valid": true,
+    "client_s": 11.160525450999899,
+    "stages": [
+      {
+        "stage": "partial",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 10.789346358999978,
+        "checkpoint_s": 0.007513526000025195,
+        "recording_s": 0.007998740999937581,
+        "max_record_lock_wait_s": 0.0002950609999743392,
+        "last_response_s": 10.77762885200002,
+        "launch_span_s": 0.0
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.3702677160000576,
+        "checkpoint_s": 0.0009642630000143981,
+        "recording_s": 0.0009754569999813612,
+        "max_record_lock_wait_s": 7.231999916257337e-06,
+        "last_response_s": 0.36893563500007076,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "A",
+        "F",
+        377518399.0,
+        566065727797.25,
+        537759104278.0656,
+        559276670892.1168,
+        25.500975103007097,
+        38237.15100895854,
+        0.05000657454024321,
+        14804077
+      ],
+      [
+        "N",
+        "F",
+        9851614.0,
+        14767438399.17,
+        14028805792.2114,
+        14590490998.366737,
+        25.522448302840946,
+        38257.81066008114,
+        0.04997336773765667,
+        385998
+      ],
+      [
+        "N",
+        "O",
+        743124873.0,
+        1114302286901.88,
+        1058580922144.9637,
+        1100937000170.5918,
+        25.498075870689316,
+        38233.90292348181,
+        0.05000081182113131,
+        29144351
+      ],
+      [
+        "R",
+        "F",
+        377732830.0,
+        566431054976.0,
+        538110922664.7677,
+        559634780885.0863,
+        25.50838478968014,
+        38251.219273559764,
+        0.04999679231408742,
+        14808183
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 3,
+    "query": "q12",
+    "mode": "parallel",
+    "workers": 2,
+    "run_id": "run-0056-dc48ffe96b9c",
+    "valid": true,
+    "client_s": 14.694575703000055,
+    "stages": [
+      {
+        "stage": "partition_lineitem",
+        "tasks": 2,
+        "max_in_flight": 2,
+        "wall_s": 8.463345789999948,
+        "checkpoint_s": 0.006028177999951367,
+        "recording_s": 0.00647859299999709,
+        "max_record_lock_wait_s": 0.0002535589999297372,
+        "last_response_s": 8.46072823399993,
+        "launch_span_s": 0.0006991059999563731
+      },
+      {
+        "stage": "partition_orders",
+        "tasks": 2,
+        "max_in_flight": 2,
+        "wall_s": 4.3352772440000535,
+        "checkpoint_s": 0.002869437000072139,
+        "recording_s": 0.003065134000053149,
+        "max_record_lock_wait_s": 1.1053999969590222e-05,
+        "last_response_s": 4.333546268000077,
+        "launch_span_s": 0.0009263829999781592
+      },
+      {
+        "stage": "join",
+        "tasks": 2,
+        "max_in_flight": 2,
+        "wall_s": 1.4867734160000055,
+        "checkpoint_s": 0.0014057979999506642,
+        "recording_s": 0.001430006999953548,
+        "max_record_lock_wait_s": 8.705000027475762e-06,
+        "last_response_s": 1.485579217999998,
+        "launch_span_s": 0.0007954010000048584
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.4080135709999695,
+        "checkpoint_s": 0.0005329919999894628,
+        "recording_s": 0.0005425470000091082,
+        "max_record_lock_wait_s": 5.068000064056832e-06,
+        "last_response_s": 0.4072759649999398,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "MAIL",
+        62071.0,
+        93045.0
+      ],
+      [
+        "SHIP",
+        62426.0,
+        93261.0
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 3,
+    "query": "q12",
+    "mode": "parallel",
+    "workers": 4,
+    "run_id": "run-0057-b2979846544e",
+    "valid": true,
+    "client_s": 9.799270686,
+    "stages": [
+      {
+        "stage": "partition_lineitem",
+        "tasks": 4,
+        "max_in_flight": 4,
+        "wall_s": 4.883961721999981,
+        "checkpoint_s": 0.0038286730001573233,
+        "recording_s": 0.004006567000146788,
+        "max_record_lock_wait_s": 2.784499997687817e-05,
+        "last_response_s": 4.882318123000005,
+        "launch_span_s": 0.004938862000017252
+      },
+      {
+        "stage": "partition_orders",
+        "tasks": 4,
+        "max_in_flight": 4,
+        "wall_s": 3.3898391449999963,
+        "checkpoint_s": 0.0029651429998693857,
+        "recording_s": 0.0030170799998359144,
+        "max_record_lock_wait_s": 8.773999979894143e-06,
+        "last_response_s": 3.388239811999938,
+        "launch_span_s": 0.0036406949999445715
+      },
+      {
+        "stage": "join",
+        "tasks": 4,
+        "max_in_flight": 4,
+        "wall_s": 1.162800381000011,
+        "checkpoint_s": 0.002793504999885954,
+        "recording_s": 0.002839206999965427,
+        "max_record_lock_wait_s": 8.039000022108667e-06,
+        "last_response_s": 1.1616290749999507,
+        "launch_span_s": 0.0019303099999206097
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.36201001599999927,
+        "checkpoint_s": 0.0006791969999540015,
+        "recording_s": 0.0006984199999351404,
+        "max_record_lock_wait_s": 6.787999950574886e-06,
+        "last_response_s": 0.36109479200001715,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "MAIL",
+        62071.0,
+        93045.0
+      ],
+      [
+        "SHIP",
+        62426.0,
+        93261.0
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 3,
+    "query": "q12",
+    "mode": "parallel",
+    "workers": 8,
+    "run_id": "run-0058-ed2165ae2ec7",
+    "valid": true,
+    "client_s": 7.373692854999945,
+    "stages": [
+      {
+        "stage": "partition_lineitem",
+        "tasks": 8,
+        "max_in_flight": 8,
+        "wall_s": 3.559717235999983,
+        "checkpoint_s": 0.005820393000021795,
+        "recording_s": 0.005978316000096129,
+        "max_record_lock_wait_s": 4.750699997657648e-05,
+        "last_response_s": 3.5574843300000794,
+        "launch_span_s": 0.010981839999999465
+      },
+      {
+        "stage": "partition_orders",
+        "tasks": 8,
+        "max_in_flight": 8,
+        "wall_s": 2.3448520140000255,
+        "checkpoint_s": 0.004300685999965026,
+        "recording_s": 0.004389429999832828,
+        "max_record_lock_wait_s": 1.4051999983166752e-05,
+        "last_response_s": 2.343226387999948,
+        "launch_span_s": 0.01932425300003615
+      },
+      {
+        "stage": "join",
+        "tasks": 8,
+        "max_in_flight": 8,
+        "wall_s": 1.0061647080000284,
+        "checkpoint_s": 0.00438560900010998,
+        "recording_s": 0.004453096000133883,
+        "max_record_lock_wait_s": 6.035000069459784e-06,
+        "last_response_s": 1.0049363090000725,
+        "launch_span_s": 0.009369837000008374
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.4623114239999495,
+        "checkpoint_s": 0.0005302749999600564,
+        "recording_s": 0.0005401549999533017,
+        "max_record_lock_wait_s": 7.314999947993783e-06,
+        "last_response_s": 0.4615781940000261,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "MAIL",
+        62071.0,
+        93045.0
+      ],
+      [
+        "SHIP",
+        62426.0,
+        93261.0
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 3,
+    "query": "q12",
+    "mode": "parallel",
+    "workers": 16,
+    "run_id": "run-0059-9b29474b5c86",
+    "valid": true,
+    "client_s": 10.419216940999945,
+    "stages": [
+      {
+        "stage": "partition_lineitem",
+        "tasks": 16,
+        "max_in_flight": 16,
+        "wall_s": 4.63171394099993,
+        "checkpoint_s": 0.014257638000117367,
+        "recording_s": 0.01457166000000143,
+        "max_record_lock_wait_s": 5.4030999990573036e-05,
+        "last_response_s": 4.625612078000017,
+        "launch_span_s": 0.04876703499996893
+      },
+      {
+        "stage": "partition_orders",
+        "tasks": 9,
+        "max_in_flight": 16,
+        "wall_s": 2.4154266809999854,
+        "checkpoint_s": 0.007143270000028679,
+        "recording_s": 0.007253174999846124,
+        "max_record_lock_wait_s": 1.4414000020224194e-05,
+        "last_response_s": 2.4133343060000243,
+        "launch_span_s": 0.006804751000004217
+      },
+      {
+        "stage": "join",
+        "tasks": 16,
+        "max_in_flight": 16,
+        "wall_s": 2.8352216140000337,
+        "checkpoint_s": 0.009521785000060845,
+        "recording_s": 0.00973030599982394,
+        "max_record_lock_wait_s": 0.00030452800001512514,
+        "last_response_s": 2.8303433390000237,
+        "launch_span_s": 0.04380095499993786
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.5357224150000093,
+        "checkpoint_s": 0.0005711649999966539,
+        "recording_s": 0.0005828409999821815,
+        "max_record_lock_wait_s": 6.641000027229893e-06,
+        "last_response_s": 0.5349392790000138,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "MAIL",
+        62071.0,
+        93045.0
+      ],
+      [
+        "SHIP",
+        62426.0,
+        93261.0
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 3,
+    "query": "q12",
+    "mode": "parallel",
+    "workers": 32,
+    "run_id": "run-0060-a7f462e1226b",
+    "valid": true,
+    "client_s": 13.867335084000047,
+    "stages": [
+      {
+        "stage": "partition_lineitem",
+        "tasks": 32,
+        "max_in_flight": 32,
+        "wall_s": 6.4332653829999344,
+        "checkpoint_s": 0.026913968000030764,
+        "recording_s": 0.027376738000157275,
+        "max_record_lock_wait_s": 0.0003160899999556932,
+        "last_response_s": 6.426461460999917,
+        "launch_span_s": 0.08680004799998642
+      },
+      {
+        "stage": "partition_orders",
+        "tasks": 9,
+        "max_in_flight": 32,
+        "wall_s": 3.2361919530000023,
+        "checkpoint_s": 0.009126398000034897,
+        "recording_s": 0.009354554999958964,
+        "max_record_lock_wait_s": 0.0003078559999494246,
+        "last_response_s": 3.233973551999952,
+        "launch_span_s": 0.012669048000020666
+      },
+      {
+        "stage": "join",
+        "tasks": 32,
+        "max_in_flight": 32,
+        "wall_s": 3.5914015239999344,
+        "checkpoint_s": 0.01850104200025271,
+        "recording_s": 0.018920051999771204,
+        "max_record_lock_wait_s": 0.00031259699994734547,
+        "last_response_s": 3.5815184939999654,
+        "launch_span_s": 0.17615998999997373
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.6048748270000033,
+        "checkpoint_s": 0.0007069949999731762,
+        "recording_s": 0.0007190949999085205,
+        "max_record_lock_wait_s": 6.825000014032412e-06,
+        "last_response_s": 0.6039500390000967,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "MAIL",
+        62071.0,
+        93045.0
+      ],
+      [
+        "SHIP",
+        62426.0,
+        93261.0
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 3,
+    "query": "q12",
+    "mode": "single",
+    "workers": 1,
+    "run_id": "run-0061-34a2d0a3aa1c",
+    "valid": true,
+    "client_s": 19.437835201999974,
+    "stages": [
+      {
+        "stage": "single",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 19.437098365999987,
+        "checkpoint_s": 0.006393321999894397,
+        "recording_s": 0.006797538999990138,
+        "max_record_lock_wait_s": 0.00021134100006747758,
+        "last_response_s": 19.427101117000007,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "MAIL",
+        62071,
+        93045
+      ],
+      [
+        "SHIP",
+        62426,
+        93261
+      ]
+    ],
+    "validation_error": null
+  },
+  {
+    "repetition": 3,
+    "query": "q12",
+    "mode": "parallel",
+    "workers": 1,
+    "run_id": "run-0062-24cf6004c136",
+    "valid": true,
+    "client_s": 26.697610473000054,
+    "stages": [
+      {
+        "stage": "partition_lineitem",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 18.049401382000042,
+        "checkpoint_s": 0.006777512999974533,
+        "recording_s": 0.0073410280000416606,
+        "max_record_lock_wait_s": 0.0002538029999641367,
+        "last_response_s": 18.03896954800007,
+        "launch_span_s": 0.0
+      },
+      {
+        "stage": "partition_orders",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 6.615950498000075,
+        "checkpoint_s": 0.005160240000009253,
+        "recording_s": 0.00551123400009601,
+        "max_record_lock_wait_s": 0.00014366199991400208,
+        "last_response_s": 6.607372964000092,
+        "launch_span_s": 0.0
+      },
+      {
+        "stage": "join",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 1.681544964000068,
+        "checkpoint_s": 0.0017402469999296954,
+        "recording_s": 0.001775422000036997,
+        "max_record_lock_wait_s": 2.2768000007999945e-05,
+        "last_response_s": 1.6792781520000517,
+        "launch_span_s": 0.0
+      },
+      {
+        "stage": "final",
+        "tasks": 1,
+        "max_in_flight": 1,
+        "wall_s": 0.3483003789999657,
+        "checkpoint_s": 0.001018354999928306,
+        "recording_s": 0.0010290380000697041,
+        "max_record_lock_wait_s": 9.89399995887652e-06,
+        "last_response_s": 0.3470472400000517,
+        "launch_span_s": 0.0
+      }
+    ],
+    "rows": [
+      [
+        "MAIL",
+        62071.0,
+        93045.0
+      ],
+      [
+        "SHIP",
+        62426.0,
+        93261.0
+      ]
+    ],
+    "validation_error": null
+  }
+]

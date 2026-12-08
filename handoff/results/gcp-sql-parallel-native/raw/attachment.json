@@ -1,0 +1,467 @@
+{
+  "schema_version": 1,
+  "provider": "gcp",
+  "project": "dphpc-sebs",
+  "region": "europe-west1",
+  "deployment": {
+    "name": "gcp",
+    "region": "europe-west1",
+    "credentials": {
+      "project_id": "dphpc-sebs"
+    }
+  },
+  "function_id": "projects/dphpc-sebs/locations/europe-west1/services/sebs-dd873b4c-710-python-3-12-x64-gen2",
+  "function": {
+    "benchmark": "710.sql-query",
+    "bucket": "sebs-deployment-dd873b4c",
+    "config": {
+      "architecture": "x64",
+      "memory": 3008,
+      "runtime": {
+        "language": "python",
+        "language-variant": "default",
+        "version": "3.12"
+      },
+      "timeout": 300
+    },
+    "container-uri": null,
+    "deployment_config": {
+      "cpu-boost": false,
+      "cpu-throttle": true,
+      "gcp-concurrency": 1,
+      "max-instances": 33,
+      "min-instances": 0,
+      "vcpus": 2,
+      "worker-concurrency": 1,
+      "worker-threads": 8
+    },
+    "deployment_type": "function-gen2",
+    "hash": "177325f1e9e9efc00c7e9babd0daeb4d",
+    "name": "sebs_dd873b4c_710_python_3_12_x64_gen2",
+    "triggers": [
+      {
+        "type": "HTTP",
+        "url": "https://sebs-dd873b4c-710-python-3-12-x64-gen2-o2x4whe74a-ew.a.run.app"
+      }
+    ]
+  },
+  "revision": "projects/dphpc-sebs/locations/europe-west1/services/sebs-dd873b4c-710-python-3-12-x64-gen2/revisions/sebs-dd873b4c-710-python-3-12-x64-gen2-00002-mix",
+  "endpoint": "https://sebs-dd873b4c-710-python-3-12-x64-gen2-o2x4whe74a-ew.a.run.app",
+  "memory_mib": 3008,
+  "vcpus": 2,
+  "input": {
+    "bucket": {
+      "bucket": "sebs-benchmarks-dd873b4c",
+      "input": "710.sql-query-0-input",
+      "output": "710.sql-query-0-output"
+    },
+    "scale_factor": 10,
+    "access_mode": "httpfs",
+    "tables": {
+      "customer": [
+        "710.sql-query-0-input/large/customer/data_0.parquet",
+        "710.sql-query-0-input/large/customer/data_1.parquet"
+      ],
+      "orders": [
+        "710.sql-query-0-input/large/orders/data_0.parquet",
+        "710.sql-query-0-input/large/orders/data_1.parquet",
+        "710.sql-query-0-input/large/orders/data_2.parquet",
+        "710.sql-query-0-input/large/orders/data_3.parquet",
+        "710.sql-query-0-input/large/orders/data_4.parquet",
+        "710.sql-query-0-input/large/orders/data_5.parquet",
+        "710.sql-query-0-input/large/orders/data_6.parquet",
+        "710.sql-query-0-input/large/orders/data_7.parquet",
+        "710.sql-query-0-input/large/orders/data_8.parquet"
+      ],
+      "lineitem": [
+        "710.sql-query-0-input/large/lineitem/data_0.parquet",
+        "710.sql-query-0-input/large/lineitem/data_1.parquet",
+        "710.sql-query-0-input/large/lineitem/data_10.parquet",
+        "710.sql-query-0-input/large/lineitem/data_11.parquet",
+        "710.sql-query-0-input/large/lineitem/data_12.parquet",
+        "710.sql-query-0-input/large/lineitem/data_13.parquet",
+        "710.sql-query-0-input/large/lineitem/data_14.parquet",
+        "710.sql-query-0-input/large/lineitem/data_15.parquet",
+        "710.sql-query-0-input/large/lineitem/data_16.parquet",
+        "710.sql-query-0-input/large/lineitem/data_17.parquet",
+        "710.sql-query-0-input/large/lineitem/data_18.parquet",
+        "710.sql-query-0-input/large/lineitem/data_19.parquet",
+        "710.sql-query-0-input/large/lineitem/data_2.parquet",
+        "710.sql-query-0-input/large/lineitem/data_20.parquet",
+        "710.sql-query-0-input/large/lineitem/data_21.parquet",
+        "710.sql-query-0-input/large/lineitem/data_22.parquet",
+        "710.sql-query-0-input/large/lineitem/data_23.parquet",
+        "710.sql-query-0-input/large/lineitem/data_24.parquet",
+        "710.sql-query-0-input/large/lineitem/data_25.parquet",
+        "710.sql-query-0-input/large/lineitem/data_26.parquet",
+        "710.sql-query-0-input/large/lineitem/data_27.parquet",
+        "710.sql-query-0-input/large/lineitem/data_28.parquet",
+        "710.sql-query-0-input/large/lineitem/data_29.parquet",
+        "710.sql-query-0-input/large/lineitem/data_3.parquet",
+        "710.sql-query-0-input/large/lineitem/data_30.parquet",
+        "710.sql-query-0-input/large/lineitem/data_31.parquet",
+        "710.sql-query-0-input/large/lineitem/data_32.parquet",
+        "710.sql-query-0-input/large/lineitem/data_4.parquet",
+        "710.sql-query-0-input/large/lineitem/data_5.parquet",
+        "710.sql-query-0-input/large/lineitem/data_6.parquet",
+        "710.sql-query-0-input/large/lineitem/data_7.parquet",
+        "710.sql-query-0-input/large/lineitem/data_8.parquet",
+        "710.sql-query-0-input/large/lineitem/data_9.parquet"
+      ],
+      "supplier": [
+        "710.sql-query-0-input/large/supplier/data_0.parquet"
+      ],
+      "nation": [
+        "710.sql-query-0-input/large/nation/data_0.parquet"
+      ]
+    }
+  },
+  "input_identity": "ea1f8d3e7c93a5bc1d9268f82dfb1348e7ddafeabdb0fbd068724986310e6b96",
+  "input_objects": [
+    {
+      "key": "710.sql-query-0-input/large/customer/data_0.parquet",
+      "bytes": 70599964,
+      "md5": "dIhcwJwdqfhiVHCiOBd7Hw==",
+      "generation": "1796744950393649"
+    },
+    {
+      "key": "710.sql-query-0-input/large/customer/data_1.parquet",
+      "bytes": 52533556,
+      "md5": "QYoVLlTBJTI5AxhUFXNp3A==",
+      "generation": "1796744953373897"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_0.parquet",
+      "bytes": 67847507,
+      "md5": "Iu2JZ2TUr1I1j6gTtV17IA==",
+      "generation": "1796744985868005"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_1.parquet",
+      "bytes": 67832359,
+      "md5": "XZm23tE6yx8NWN2iMjtxpg==",
+      "generation": "1796744989210868"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_10.parquet",
+      "bytes": 67860275,
+      "md5": "D9o3mLas77BubtNeXGkaKg==",
+      "generation": "1796744992438696"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_11.parquet",
+      "bytes": 67917908,
+      "md5": "/wFLwqcDdQC48OIzUjqCjw==",
+      "generation": "1796745056083804"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_12.parquet",
+      "bytes": 67880544,
+      "md5": "dpkwTB0t7PIvx22DEbcedA==",
+      "generation": "1796745059731886"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_13.parquet",
+      "bytes": 67802529,
+      "md5": "rgT59Eyc0JkmGpIfsxhtLg==",
+      "generation": "1796745063920972"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_14.parquet",
+      "bytes": 67885232,
+      "md5": "VYhc7NmzdZZwFSCk8K9tfw==",
+      "generation": "1796745067388861"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_15.parquet",
+      "bytes": 67907272,
+      "md5": "E3tGAI0dDosPI3Z3TcQWXA==",
+      "generation": "1796745070923790"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_16.parquet",
+      "bytes": 67846284,
+      "md5": "8JKb+Zwpb1FoIjXoxsvURQ==",
+      "generation": "1796745074710257"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_17.parquet",
+      "bytes": 67917253,
+      "md5": "EFQ9TL27tr7ks+SEdyy6iQ==",
+      "generation": "1796745078215811"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_18.parquet",
+      "bytes": 67871703,
+      "md5": "wdxmhQzJnX3PUcj1FXXoOA==",
+      "generation": "1796745081833993"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_19.parquet",
+      "bytes": 67891010,
+      "md5": "z5f92RPhPU7Iv++Gt6ODXw==",
+      "generation": "1796745085277700"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_2.parquet",
+      "bytes": 67910835,
+      "md5": "bx2qPUKi1sjTVMHfbL1i8g==",
+      "generation": "1796745088626599"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_20.parquet",
+      "bytes": 67843944,
+      "md5": "9IjmvZ+CicP7AbP0myuXcQ==",
+      "generation": "1796745091928824"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_21.parquet",
+      "bytes": 67879381,
+      "md5": "Kr5hN6WSlAJbHBhcpNo9DQ==",
+      "generation": "1796745095322874"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_22.parquet",
+      "bytes": 67875115,
+      "md5": "/YXkGKJ0xpDKBdwpsPG34Q==",
+      "generation": "1796745098685634"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_23.parquet",
+      "bytes": 67883824,
+      "md5": "pQax76zHSb8j6MW1poep2A==",
+      "generation": "1796745101962860"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_24.parquet",
+      "bytes": 67848147,
+      "md5": "Ju7fjxl+Vg+JbKnKetLTZQ==",
+      "generation": "1796745105102116"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_25.parquet",
+      "bytes": 67873591,
+      "md5": "7Q9mFmB2LHbUuU46rBMeEA==",
+      "generation": "1796745109044208"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_26.parquet",
+      "bytes": 67824392,
+      "md5": "Zluuv9S8Y4eA0QXugHwXcg==",
+      "generation": "1796745112638833"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_27.parquet",
+      "bytes": 67882705,
+      "md5": "28dGlLan+Gy5GC6oNdWa+w==",
+      "generation": "1796745116007546"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_28.parquet",
+      "bytes": 67864008,
+      "md5": "Gx9x0IXorjPOGL6d0zgtAg==",
+      "generation": "1796745119405064"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_29.parquet",
+      "bytes": 67908420,
+      "md5": "uTxN5cTr5JajWg8MbepcJQ==",
+      "generation": "1796745122674150"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_3.parquet",
+      "bytes": 67850872,
+      "md5": "uKThSk5b5AIvRbq85DQJ/A==",
+      "generation": "1796745125920752"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_30.parquet",
+      "bytes": 67901963,
+      "md5": "T47SyKF+6FodlX7YDfYDbw==",
+      "generation": "1796745129377428"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_31.parquet",
+      "bytes": 67788893,
+      "md5": "2nWGpf1FneZrS/R7Wee34Q==",
+      "generation": "1796745132547503"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_32.parquet",
+      "bytes": 34518180,
+      "md5": "GAsY3kkVp/vm0xgXl0uQpg==",
+      "generation": "1796745134332133"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_4.parquet",
+      "bytes": 67832464,
+      "md5": "3j4hPb7tXXQ2yfSslXV/KQ==",
+      "generation": "1796745137800203"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_5.parquet",
+      "bytes": 67831650,
+      "md5": "DIRL8r0Tnd6vczu/fOeafA==",
+      "generation": "1796745141470140"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_6.parquet",
+      "bytes": 67949565,
+      "md5": "B4JRJu+DHLey1a1yK5OEww==",
+      "generation": "1796745145047538"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_7.parquet",
+      "bytes": 67849840,
+      "md5": "3LT2CLpuHFvv1iBccQKvTw==",
+      "generation": "1796745148690926"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_8.parquet",
+      "bytes": 67864118,
+      "md5": "q+svZGifcqa3Za8ANZ9wzQ==",
+      "generation": "1796745151914518"
+    },
+    {
+      "key": "710.sql-query-0-input/large/lineitem/data_9.parquet",
+      "bytes": 67873223,
+      "md5": "F9sOpeC/4wH1lJtdnsQDCQ==",
+      "generation": "1796745155205217"
+    },
+    {
+      "key": "710.sql-query-0-input/large/nation/data_0.parquet",
+      "bytes": 2434,
+      "md5": "Knh/3lviC07vtLSNNYKMWg==",
+      "generation": "1796745155758463"
+    },
+    {
+      "key": "710.sql-query-0-input/large/orders/data_0.parquet",
+      "bytes": 66737403,
+      "md5": "z4muUv6l6I2Ww6pRogSQHg==",
+      "generation": "1796744957021855"
+    },
+    {
+      "key": "710.sql-query-0-input/large/orders/data_1.parquet",
+      "bytes": 66735789,
+      "md5": "/nm9BDadI52AhmvOG4YsTQ==",
+      "generation": "1796744960134461"
+    },
+    {
+      "key": "710.sql-query-0-input/large/orders/data_2.parquet",
+      "bytes": 66745780,
+      "md5": "pevy4k2HMvxIkZ8fsqJGcA==",
+      "generation": "1796744963406788"
+    },
+    {
+      "key": "710.sql-query-0-input/large/orders/data_3.parquet",
+      "bytes": 66728938,
+      "md5": "VBCsz0Ov7BMDSdlhohCm+A==",
+      "generation": "1796744966887563"
+    },
+    {
+      "key": "710.sql-query-0-input/large/orders/data_4.parquet",
+      "bytes": 66721010,
+      "md5": "CSeAh2nk1fxBU1aP2jOmkw==",
+      "generation": "1796744970608727"
+    },
+    {
+      "key": "710.sql-query-0-input/large/orders/data_5.parquet",
+      "bytes": 66724627,
+      "md5": "fSKW727T9EHWiY855GpH2A==",
+      "generation": "1796744973841403"
+    },
+    {
+      "key": "710.sql-query-0-input/large/orders/data_6.parquet",
+      "bytes": 66744355,
+      "md5": "o5E7AmoV/3nkvqGz9Hq3qg==",
+      "generation": "1796744976919913"
+    },
+    {
+      "key": "710.sql-query-0-input/large/orders/data_7.parquet",
+      "bytes": 66114309,
+      "md5": "TkhLSbvh4kYdEEly+2rSqw==",
+      "generation": "1796744980126475"
+    },
+    {
+      "key": "710.sql-query-0-input/large/orders/data_8.parquet",
+      "bytes": 48143341,
+      "md5": "57FJqXe4c4e+wpi556u9Yw==",
+      "generation": "1796744982471275"
+    },
+    {
+      "key": "710.sql-query-0-input/large/supplier/data_0.parquet",
+      "bytes": 7867184,
+      "md5": "Ufo8LblvMpXJTZ/XlzUMUA==",
+      "generation": "1796745155665736"
+    }
+  ],
+  "expected": {
+    "q6": [
+      [
+        "1230113636.0101"
+      ]
+    ],
+    "q1": [
+      [
+        "A",
+        "F",
+        "377518399.00",
+        "566065727797.25",
+        "537759104278.0656",
+        "559276670892.116819",
+        "25.500975103007097",
+        "38237.15100895854",
+        "0.05000657454024321",
+        "14804077"
+      ],
+      [
+        "N",
+        "F",
+        "9851614.00",
+        "14767438399.17",
+        "14028805792.2114",
+        "14590490998.366737",
+        "25.522448302840946",
+        "38257.81066008114",
+        "0.04997336773765667",
+        "385998"
+      ],
+      [
+        "N",
+        "O",
+        "743124873.00",
+        "1114302286901.88",
+        "1058580922144.9638",
+        "1100937000170.591854",
+        "25.498075870689316",
+        "38233.90292348181",
+        "0.05000081182113131",
+        "29144351"
+      ],
+      [
+        "R",
+        "F",
+        "377732830.00",
+        "566431054976.00",
+        "538110922664.7677",
+        "559634780885.086257",
+        "25.50838478968014",
+        "38251.219273559764",
+        "0.04999679231408742",
+        "14808183"
+      ]
+    ],
+    "q12": [
+      [
+        "MAIL",
+        "62071",
+        "93045"
+      ],
+      [
+        "SHIP",
+        "62426",
+        "93261"
+      ]
+    ]
+  }
+}

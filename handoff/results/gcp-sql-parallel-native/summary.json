@@ -1,0 +1,419 @@
+{
+ "study": "GCP sql-parallel function family through native SeBS (sebs experiment invoke sql-parallel --attachment)",
+ "date": "2026-12-08",
+ "all_valid": true,
+ "runs": 63,
+ "trace_settings": {
+  "queries": [
+   "q6",
+   "q1",
+   "q12"
+  ],
+  "input-size": "large",
+  "workers": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32
+  ],
+  "repetitions": 3,
+  "memory": 3008,
+  "threads": 2,
+  "duckdb-memory-mb": 1536,
+  "profile": false,
+  "access-mode": "httpfs",
+  "s3-accounting": false,
+  "blob-accounting": false
+ },
+ "billing": "derived: SeBS wrapper handler time rounded up to 100 ms; Cloud Run request logs unavailable",
+ "prices_assumed": {
+  "n2_vcpu_hour": 0.034773,
+  "n2_gb_hour": 0.004661,
+  "cloud_run_vcpu_s": 2.4e-05,
+  "cloud_run_gib_s": 2.5e-06,
+  "cloud_run_request": 4.0000000000000003e-07,
+  "note": "list prices assumed for europe-west1, not quotes; VM cost is busy-time allocation (VMs x hourly x query seconds) like the AWS report; storage requests, driver, disks excluded"
+ },
+ "results": [
+  {
+   "query": "q6",
+   "config": "single",
+   "valid": 3,
+   "runs": 3,
+   "mean_s": 8.784,
+   "min_s": 7.181,
+   "times_s": [
+    11.96,
+    7.181,
+    7.211
+   ],
+   "tasks_per_run": 1,
+   "runs_with_cold_task": 1,
+   "warm_mean_s": 7.196,
+   "billed_s_per_query": 8.77,
+   "cost_usd_per_query": 0.000486
+  },
+  {
+   "query": "q6",
+   "config": "parallel-1",
+   "valid": 3,
+   "runs": 3,
+   "mean_s": 7.749,
+   "min_s": 7.42,
+   "times_s": [
+    8.311,
+    7.42,
+    7.516
+   ],
+   "tasks_per_run": 2,
+   "runs_with_cold_task": 0,
+   "warm_mean_s": 7.749,
+   "billed_s_per_query": 7.77,
+   "cost_usd_per_query": 0.000431
+  },
+  {
+   "query": "q6",
+   "config": "parallel-2",
+   "valid": 3,
+   "runs": 3,
+   "mean_s": 5.779,
+   "min_s": 4.338,
+   "times_s": [
+    8.106,
+    4.338,
+    4.892
+   ],
+   "tasks_per_run": 3,
+   "runs_with_cold_task": 1,
+   "warm_mean_s": 4.615,
+   "billed_s_per_query": 8.9,
+   "cost_usd_per_query": 0.000494
+  },
+  {
+   "query": "q6",
+   "config": "parallel-4",
+   "valid": 3,
+   "runs": 3,
+   "mean_s": 4.204,
+   "min_s": 2.923,
+   "times_s": [
+    5.604,
+    2.923,
+    4.084
+   ],
+   "tasks_per_run": 5,
+   "runs_with_cold_task": 1,
+   "warm_mean_s": 3.503,
+   "billed_s_per_query": 11.97,
+   "cost_usd_per_query": 0.000664
+  },
+  {
+   "query": "q6",
+   "config": "parallel-8",
+   "valid": 3,
+   "runs": 3,
+   "mean_s": 3.003,
+   "min_s": 2.147,
+   "times_s": [
+    4.705,
+    2.156,
+    2.147
+   ],
+   "tasks_per_run": 9,
+   "runs_with_cold_task": 1,
+   "warm_mean_s": 2.151,
+   "billed_s_per_query": 13.33,
+   "cost_usd_per_query": 0.000742
+  },
+  {
+   "query": "q6",
+   "config": "parallel-16",
+   "valid": 3,
+   "runs": 3,
+   "mean_s": 3.979,
+   "min_s": 2.089,
+   "times_s": [
+    7.189,
+    2.66,
+    2.089
+   ],
+   "tasks_per_run": 17,
+   "runs_with_cold_task": 1,
+   "warm_mean_s": 2.374,
+   "billed_s_per_query": 26.77,
+   "cost_usd_per_query": 0.001488
+  },
+  {
+   "query": "q6",
+   "config": "parallel-32",
+   "valid": 3,
+   "runs": 3,
+   "mean_s": 4.352,
+   "min_s": 2.323,
+   "times_s": [
+    8.181,
+    2.552,
+    2.323
+   ],
+   "tasks_per_run": 33,
+   "runs_with_cold_task": 1,
+   "warm_mean_s": 2.437,
+   "billed_s_per_query": 33.8,
+   "cost_usd_per_query": 0.001884
+  },
+  {
+   "query": "q1",
+   "config": "single",
+   "valid": 3,
+   "runs": 3,
+   "mean_s": 8.966,
+   "min_s": 6.909,
+   "times_s": [
+    6.909,
+    9.697,
+    10.293
+   ],
+   "tasks_per_run": 1,
+   "runs_with_cold_task": 0,
+   "warm_mean_s": 8.966,
+   "billed_s_per_query": 8.97,
+   "cost_usd_per_query": 0.000497
+  },
+  {
+   "query": "q1",
+   "config": "parallel-1",
+   "valid": 3,
+   "runs": 3,
+   "mean_s": 9.011,
+   "min_s": 7.588,
+   "times_s": [
+    8.283,
+    7.588,
+    11.161
+   ],
+   "tasks_per_run": 2,
+   "runs_with_cold_task": 0,
+   "warm_mean_s": 9.011,
+   "billed_s_per_query": 9.03,
+   "cost_usd_per_query": 0.000501
+  },
+  {
+   "query": "q1",
+   "config": "parallel-2",
+   "valid": 3,
+   "runs": 3,
+   "mean_s": 5.071,
+   "min_s": 4.907,
+   "times_s": [
+    5.008,
+    4.907,
+    5.298
+   ],
+   "tasks_per_run": 3,
+   "runs_with_cold_task": 0,
+   "warm_mean_s": 5.071,
+   "billed_s_per_query": 9.43,
+   "cost_usd_per_query": 0.000523
+  },
+  {
+   "query": "q1",
+   "config": "parallel-4",
+   "valid": 3,
+   "runs": 3,
+   "mean_s": 6.216,
+   "min_s": 3.391,
+   "times_s": [
+    11.59,
+    3.668,
+    3.391
+   ],
+   "tasks_per_run": 5,
+   "runs_with_cold_task": 0,
+   "warm_mean_s": 6.216,
+   "billed_s_per_query": 10.97,
+   "cost_usd_per_query": 0.000609
+  },
+  {
+   "query": "q1",
+   "config": "parallel-8",
+   "valid": 3,
+   "runs": 3,
+   "mean_s": 3.087,
+   "min_s": 2.377,
+   "times_s": [
+    4.404,
+    2.482,
+    2.377
+   ],
+   "tasks_per_run": 9,
+   "runs_with_cold_task": 1,
+   "warm_mean_s": 2.429,
+   "billed_s_per_query": 13.83,
+   "cost_usd_per_query": 0.000769
+  },
+  {
+   "query": "q1",
+   "config": "parallel-16",
+   "valid": 3,
+   "runs": 3,
+   "mean_s": 3.062,
+   "min_s": 1.936,
+   "times_s": [
+    5.25,
+    1.998,
+    1.936
+   ],
+   "tasks_per_run": 17,
+   "runs_with_cold_task": 1,
+   "warm_mean_s": 1.967,
+   "billed_s_per_query": 19.4,
+   "cost_usd_per_query": 0.00108
+  },
+  {
+   "query": "q1",
+   "config": "parallel-32",
+   "valid": 3,
+   "runs": 3,
+   "mean_s": 4.287,
+   "min_s": 3.404,
+   "times_s": [
+    5.545,
+    3.404,
+    3.913
+   ],
+   "tasks_per_run": 33,
+   "runs_with_cold_task": 2,
+   "warm_mean_s": 3.913,
+   "billed_s_per_query": 35.73,
+   "cost_usd_per_query": 0.001991
+  },
+  {
+   "query": "q12",
+   "config": "single",
+   "valid": 3,
+   "runs": 3,
+   "mean_s": 19.846,
+   "min_s": 19.438,
+   "times_s": [
+    20.467,
+    19.632,
+    19.438
+   ],
+   "tasks_per_run": 1,
+   "runs_with_cold_task": 0,
+   "warm_mean_s": 19.846,
+   "billed_s_per_query": 19.83,
+   "cost_usd_per_query": 0.001098
+  },
+  {
+   "query": "q12",
+   "config": "parallel-1",
+   "valid": 3,
+   "runs": 3,
+   "mean_s": 24.468,
+   "min_s": 22.557,
+   "times_s": [
+    22.557,
+    24.149,
+    26.698
+   ],
+   "tasks_per_run": 4,
+   "runs_with_cold_task": 0,
+   "warm_mean_s": 24.468,
+   "billed_s_per_query": 24.5,
+   "cost_usd_per_query": 0.001358
+  },
+  {
+   "query": "q12",
+   "config": "parallel-2",
+   "valid": 3,
+   "runs": 3,
+   "mean_s": 13.909,
+   "min_s": 13.336,
+   "times_s": [
+    13.696,
+    13.336,
+    14.695
+   ],
+   "tasks_per_run": 7,
+   "runs_with_cold_task": 0,
+   "warm_mean_s": 13.909,
+   "billed_s_per_query": 26.67,
+   "cost_usd_per_query": 0.001479
+  },
+  {
+   "query": "q12",
+   "config": "parallel-4",
+   "valid": 3,
+   "runs": 3,
+   "mean_s": 9.797,
+   "min_s": 9.527,
+   "times_s": [
+    9.527,
+    10.064,
+    9.799
+   ],
+   "tasks_per_run": 13,
+   "runs_with_cold_task": 0,
+   "warm_mean_s": 9.797,
+   "billed_s_per_query": 33.37,
+   "cost_usd_per_query": 0.001852
+  },
+  {
+   "query": "q12",
+   "config": "parallel-8",
+   "valid": 3,
+   "runs": 3,
+   "mean_s": 7.284,
+   "min_s": 7.004,
+   "times_s": [
+    7.473,
+    7.004,
+    7.374
+   ],
+   "tasks_per_run": 25,
+   "runs_with_cold_task": 0,
+   "warm_mean_s": 7.284,
+   "billed_s_per_query": 44.93,
+   "cost_usd_per_query": 0.002497
+  },
+  {
+   "query": "q12",
+   "config": "parallel-16",
+   "valid": 3,
+   "runs": 3,
+   "mean_s": 11.594,
+   "min_s": 10.419,
+   "times_s": [
+    12.13,
+    12.233,
+    10.419
+   ],
+   "tasks_per_run": 42,
+   "runs_with_cold_task": 3,
+   "warm_mean_s": null,
+   "billed_s_per_query": 79.7,
+   "cost_usd_per_query": 0.004428
+  },
+  {
+   "query": "q12",
+   "config": "parallel-32",
+   "valid": 3,
+   "runs": 3,
+   "mean_s": 15.087,
+   "min_s": 13.867,
+   "times_s": [
+    17.467,
+    13.928,
+    13.867
+   ],
+   "tasks_per_run": 74,
+   "runs_with_cold_task": 3,
+   "warm_mean_s": null,
+   "billed_s_per_query": 177.97,
+   "cost_usd_per_query": 0.009879
+  }
+ ]
+}

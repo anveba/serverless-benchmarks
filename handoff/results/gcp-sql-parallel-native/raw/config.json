@@ -1,0 +1,49 @@
+{
+  "experiments": {
+    "deployment": "gcp",
+    "update_code": false,
+    "update_storage": false,
+    "download_results": false,
+    "architecture": "x64",
+    "system_variant": "function-gen2",
+    "runtime": {
+      "language": "python",
+      "version": "3.12"
+    },
+    "type": "sql-parallel",
+    "benchmark-inputs": {
+      "710.sql-query": {
+        "queries": [
+          "q6",
+          "q1",
+          "q12"
+        ]
+      }
+    },
+    "sql-parallel": {
+      "queries": [
+        "q6",
+        "q1",
+        "q12"
+      ],
+      "input-size": "large",
+      "workers": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "repetitions": 3,
+      "memory": 3008,
+      "threads": 2,
+      "duckdb-memory-mb": 1536,
+      "profile": false,
+      "access-mode": "httpfs"
+    }
+  },
+  "deployment": {
+    "name": "gcp"
+  }
+}
