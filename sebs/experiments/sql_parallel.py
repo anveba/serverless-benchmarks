@@ -151,8 +151,8 @@ class SqlParallel(SqlWorkload):
 
     def prepare(self, sebs_client, deployment_client):
         self._settings = validate_settings(self.config.experiment_settings(self.name()))
-        if deployment_client.name() != 'aws':
-            raise ValueError('sql-parallel cloud integration is initially AWS only')
+        if deployment_client.name() not in ('aws', 'gcp'):
+            raise ValueError('sql-parallel runs natively on AWS and GCP; Azure uses an attachment')
         self._out = Path(sebs_client.output_dir) / self.name()
         self._out.mkdir(parents=True, exist_ok=True)
         if any(self._out.iterdir()):
@@ -170,7 +170,8 @@ class SqlParallel(SqlWorkload):
             self._function, self._benchmark, self._benchmark.system_variant,
             self._benchmark.container_uri if self._benchmark.system_variant.is_container else '')
         sebs_client.cache_client.update_function(self._function)
-        trigger_type = Trigger.TriggerType.get('library')
+        # GCP gen2 functions are only invocable over HTTP in SeBS
+        trigger_type = Trigger.TriggerType.get('http' if deployment_client.name() == 'gcp' else 'library')
         triggers = self._function.triggers(trigger_type)
         self._trigger = triggers[0] if triggers else deployment_client.create_trigger(self._function, trigger_type)
         self._storage = deployment_client.system_resources.get_storage()

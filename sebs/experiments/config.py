@@ -257,10 +257,11 @@ class Config:
             InvocationOverhead,
             EvictionModel,
             SqlWorkload,
+            SqlParallel,
         )
 
         # Load experiment-specific settings if present
-        for exp in [NetworkPingPong, PerfCost, InvocationOverhead, EvictionModel, SqlWorkload]:
+        for exp in [NetworkPingPong, PerfCost, InvocationOverhead, EvictionModel, SqlWorkload, SqlParallel]:
             if exp.name() in config:
                 cfg._experiment_configs[exp.name()] = config[exp.name()]
             elif exp.name() in config.get("experiments", {}):
