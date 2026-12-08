@@ -12,7 +12,7 @@
 | Inference      | 411.image-recognition    | Python, C++ | x64 | Image recognition with ResNet and pytorch. |
 | Scientific      | 501.graph-pagerank    | Python, Node.js, C++, Java, .NET | x64, arm64 | PageRank implementation with igraph. |
 | Scientific      | 502.graph-mst    | Python    | x64, arm64 | Minimum spanning tree (MST)  implementation with igraph. |
-| Scientific      | 503.graph-bfs    | Python, C++ | x64, arm64 | Breadth-first search (BFS) implementation with igraph. |
+| Scientific      | 503.graph-bfs    | Python, C++, .NET | x64, arm64 | Breadth-first search (BFS) implementation with igraph. |
 | Scientific      | 504.dna-visualisation    | Python   | x64, arm64 | Creates a visualization data for DNA sequence. |
 
 For more details on benchmark selection and their characterization, please refer to [our papers](../README.md#publications). Detailed information about each benchmark can be found in its respective README.md file.
