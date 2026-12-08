@@ -21,6 +21,7 @@ class BenchmarkModule(str, Enum):
 
     STORAGE = "storage"
     NOSQL = "nosql"
+    MCP = "mcp"
 
 
 class Platforms(str, Enum):

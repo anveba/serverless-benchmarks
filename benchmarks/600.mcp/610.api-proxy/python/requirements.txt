@@ -1,0 +1,3 @@
+# Copyright 2020-2025 ETH Zurich and the SeBS authors. All rights reserved.
+# The official MCP Python SDK, pinned so package size and import time are reproducible.
+mcp==2.3.0
