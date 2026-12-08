@@ -112,6 +112,7 @@ packages = [
     "sebs.storage",
     "sebs.experiments",
     "sebs.mcp",
+    "sebs.mcp.replay",
     "sebs.benchmarks",
     "sebs.dockerfiles",
     "sebs.configs",
