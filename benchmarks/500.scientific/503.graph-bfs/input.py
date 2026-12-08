@@ -25,6 +25,14 @@ expected_checksums = {
     }
 }
 
+# Java implements a hand-written graph generator and search, which return the layers and
+# parents of igraph's bfs for the same graph.
+expected_checksums['java'] = {
+    10: '1dfb71bebaebcfb1a850f5b81610c2f7',
+    10000: '909c13f91092c7235c87080c0d480da0',
+    100000: '80877f3767fb386bf998f84392403fe1',
+}
+
 def generate_input(data_dir, size, benchmarks_bucket, input_paths, output_paths, upload_func, nosql_func):
     return { 'size': size_generators[size], 'seed': 42}
 
