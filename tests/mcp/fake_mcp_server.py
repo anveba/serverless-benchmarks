@@ -2,7 +2,7 @@
 
 Loads a benchmark's real `python/function.py` handler in-process and exposes both
 MCP Streamable HTTP (legacy `2025-06-18` and modern `2026-07-28` revisions) and
-plain JSON POST, so `sebs.mcp.client` and `600.mcp` tool
+plain JSON POST, so `sebs.mcp.client`, `sebs.mcp.replay`, and `600.mcp` tool
 tests run without requiring external SDK wheels or Docker.
 """
 

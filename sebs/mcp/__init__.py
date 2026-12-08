@@ -1,1 +1,1 @@
-"""MCP client, mock upstream, and empirical distributions for SeBS."""
+"""MCP client, mock upstream, empirical distributions, and trace replay for SeBS."""
