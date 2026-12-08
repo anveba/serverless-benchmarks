@@ -325,7 +325,22 @@
             "com.microsoft.azure.functions:azure-functions-java-library": "3.0.0",
             "com.fasterxml.jackson.core:jackson-databind": "2.17.1"
           },
-          "module_packages": {}
+          "module_packages": {
+            "storage": {
+              "com.azure:azure-storage-blob": {
+                "version": "12.37.2",
+                "exclusions": [
+                  "com.azure:azure-core-http-netty"
+                ]
+              },
+              "com.azure:azure-core-http-jdk-httpclient": "1.4.0"
+            }
+          },
+          "module_files": {
+            "storage": [
+              "modules/storage/src"
+            ]
+          }
         }
       }
     },
