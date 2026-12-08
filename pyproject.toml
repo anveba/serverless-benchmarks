@@ -111,6 +111,7 @@ packages = [
     "sebs.faas",
     "sebs.storage",
     "sebs.experiments",
+    "sebs.mcp",
     "sebs.benchmarks",
     "sebs.dockerfiles",
     "sebs.configs",
@@ -127,6 +128,7 @@ packages = [
 [tool.setuptools.package-data]
 # Include all necessary non-Python files
 sebs = ["py.typed"]
+"sebs.mcp" = ["*.json"]
 "sebs.configs" = ["systems.json"]
 "sebs.benchmarks" = [
     "**/*.py",
