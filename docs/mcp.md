@@ -14,7 +14,7 @@ Each benchmark exposes a Streamable HTTP MCP endpoint speaking both the legacy h
 
 ## Mock Upstream Service
 
-The `600.mcp` benchmarks call a controllable mock upstream service bundled in `sebs.mcp.mock_upstream`:
+All three `600.mcp` benchmarks call a controllable mock upstream service bundled in `sebs.mcp.mock_upstream` (backed by empirical log-normal latency and payload distributions in `sebs/mcp/upstream-distributions.json`):
 
 ```bash
 python -m sebs.mcp.mock_upstream --host 0.0.0.0 --port 8080
@@ -30,7 +30,7 @@ Use `sebs.mcp.client` to measure phase-by-phase timings (`connect_us`, `ttfb_us`
 python -m sebs.mcp.client --url <function-url> --protocol legacy --tool search_products \
     --arguments '{"upstream": "http://<host>:8080", "latency_ms": 200, "size": 16384}' --calls 10
 
-# MCP 2026-07-28 (no handshake)
+# MCP 2026-07-28 (no handshake) with deterministic sampled upstream parameters
 python -m sebs.mcp.client --url <function-url> --protocol modern --tool search_products \
-    --arguments '{"upstream": "http://<host>:8080", "latency_ms": 200, "size": 16384}' --calls 10
+    --arguments '{"upstream": "http://<host>:8080"}' --profile api_wrapper --seed 42 --calls 50
 ```

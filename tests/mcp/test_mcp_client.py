@@ -5,6 +5,7 @@ import unittest
 
 from sebs.mcp.client import PROTOCOL_VERSION_MODERN, MCPClient, run_mcp, run_plain
 from tests.mcp.fake_mcp_server import FakeMCPServer
+from tests.mcp.test_mcp_tools import Upstream
 
 
 class ClientProtocolTests(unittest.TestCase):
@@ -90,6 +91,39 @@ class ClientProtocolTests(unittest.TestCase):
         plain = run_plain(self.fn.url, self.args, calls=2, fresh_connection=False)
         self.assertEqual(len(plain), 2)
         self.assertEqual(plain[0]["phase"], "plain")
+
+    def test_sampled_profile_determinism(self):
+        upstream = Upstream()
+        self.addCleanup(upstream.stop)
+        api_fn = FakeMCPServer("600.mcp/610.api-proxy")
+        self.addCleanup(api_fn.stop)
+        base = {"upstream": upstream.url}
+        s1 = run_mcp(
+            api_fn.url,
+            base,
+            calls=3,
+            fresh_connection=False,
+            tool="search_products",
+            protocol="modern",
+            profile="api_wrapper",
+            seed=7,
+            list_tools=False,
+        )
+        s2 = run_mcp(
+            api_fn.url,
+            base,
+            calls=3,
+            fresh_connection=False,
+            tool="search_products",
+            protocol="modern",
+            profile="api_wrapper",
+            seed=7,
+            list_tools=False,
+        )
+        self.assertEqual(
+            [(r["sampled_latency_ms"], r["sampled_size_bytes"], r["sampled_seed"]) for r in s1],
+            [(r["sampled_latency_ms"], r["sampled_size_bytes"], r["sampled_seed"]) for r in s2],
+        )
 
 
 if __name__ == "__main__":

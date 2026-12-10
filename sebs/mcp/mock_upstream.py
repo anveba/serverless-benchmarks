@@ -4,10 +4,11 @@
 Most MCP tools wrap a remote API or fetch a web page.
 Benchmarking against live services gives rate limits, regional blocking and
 latency we don't control, so the tools call this server instead. Each request
-sets delay and size explicitly:
+either sets delay and size explicitly or draws them from a fitted profile:
 
     GET /api?latency_ms=200&size=8192&seed=1        JSON list of records, ~size bytes
     GET /page?latency_ms=100&size=100000&seed=1     HTML article with boilerplate, ~size bytes
+    GET /api?profile=api_wrapper&sample_seed=42&sample_index=0
     GET /health
 
 Bodies are assembled in O(size) from cached per-seed byte templates (so continuous
@@ -22,11 +23,14 @@ Responses are uncompressed HTTP so `upstream_bytes` equals parsed payload bytes.
 import argparse
 import functools
 import json
+import os
 import random
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from typing import Optional
+from typing import Dict, Optional
 from urllib.parse import parse_qs, urlsplit
+
+from sebs.mcp.distributions import DEFAULT_PROFILES_PATH, load_profiles, sample_pair
 
 MAX_SIZE = 16 * 1024 * 1024
 API_POOL_SIZE = 256
@@ -152,6 +156,7 @@ class Handler(BaseHTTPRequestHandler):
 
     protocol_version = "HTTP/1.1"
     disable_nagle_algorithm = True
+    profiles: Dict[str, dict] = {}
 
     def do_GET(self):
         """Serve a deterministic JSON/HTML mock response after the configured delay."""
@@ -164,10 +169,25 @@ class Handler(BaseHTTPRequestHandler):
         if url.path not in ("/api", "/page"):
             return self._send(404, b'{"error": "not found"}', "application/json")
 
+        profile_name = query.get("profile")
         try:
-            latency_ms = float(query.get("latency_ms", 0))
-            size = min(int(query.get("size", 1024)), MAX_SIZE)
-            seed = int(query.get("seed", 0))
+            if profile_name:
+                if profile_name not in self.profiles:
+                    err = f'{{"error": "unknown profile: {profile_name}"}}'.encode()
+                    return self._send(400, err, "application/json")
+                sample_seed = int(query.get("sample_seed", 42))
+                sample_index = int(query.get("sample_index", 0))
+                sampled = sample_pair(self.profiles[profile_name], sample_seed, sample_index)
+                latency_ms = (
+                    float(query["latency_ms"]) if "latency_ms" in query else sampled["latency_ms"]
+                )
+                raw_size = int(query["size"]) if "size" in query else sampled["size_bytes"]
+                size = min(raw_size, MAX_SIZE)
+                seed = int(query["seed"]) if "seed" in query else sampled["payload_seed"]
+            else:
+                latency_ms = float(query.get("latency_ms", 0))
+                size = min(int(query.get("size", 1024)), MAX_SIZE)
+                seed = int(query.get("seed", 0))
         except ValueError:
             return self._send(400, b'{"error": "invalid parameters"}', "application/json")
 
@@ -185,6 +205,8 @@ class Handler(BaseHTTPRequestHandler):
             "X-Upstream-Latency-Ms": str(latency_ms),
             "X-Upstream-Bytes": str(len(body)),
         }
+        if profile_name:
+            headers["X-Upstream-Profile"] = profile_name
         self._send(200, body, content_type, headers)
 
     def _send(
@@ -208,9 +230,18 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
-def serve(host: str, port: int) -> ThreadingHTTPServer:
+def serve(host: str, port: int, profiles: Optional[Dict[str, dict]] = None) -> ThreadingHTTPServer:
     """Create a configured threaded HTTP server for the mock upstream."""
-    server = ThreadingHTTPServer((host, port), Handler)
+    if profiles is None and os.path.exists(DEFAULT_PROFILES_PATH):
+        profiles = load_profiles(DEFAULT_PROFILES_PATH)
+
+    class ConfiguredHandler(Handler):
+        """Handler subclass bound to the loaded upstream profiles."""
+
+        pass
+
+    ConfiguredHandler.profiles = profiles or {}
+    server = ThreadingHTTPServer((host, port), ConfiguredHandler)
     server.daemon_threads = True
     return server
 
@@ -222,8 +253,14 @@ def main(argv=None):
     )
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=8080)
+    parser.add_argument(
+        "--profiles",
+        default=None,
+        help="Optional path to upstream-distributions.json (defaults to bundled profiles)",
+    )
     args = parser.parse_args(argv)
-    server = serve(args.host, args.port)
+    profiles = load_profiles(args.profiles) if args.profiles else None
+    server = serve(args.host, args.port, profiles=profiles)
     print(f"mock upstream on http://{args.host}:{server.server_address[1]}", flush=True)
     server.serve_forever()
 

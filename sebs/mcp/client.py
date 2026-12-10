@@ -287,6 +287,25 @@ class MCPClient:
         return result, record
 
 
+def _sampled_args(base_args: dict, sampler, profile: Optional[str], index: int):
+    """Return `(call_args, sample_meta)` for call `index` using `sampler` if `profile` is set."""
+    if not profile:
+        return base_args, {}
+    drawn = sampler.sample(profile, index=index)
+    call_args = dict(base_args)
+    call_args["latency_ms"] = drawn["latency_ms"]
+    call_args["size"] = drawn["size_bytes"]
+    call_args["seed"] = drawn["payload_seed"]
+    meta = {
+        "upstream_profile": profile,
+        "sampled_latency_ms": drawn["latency_ms"],
+        "sampled_size_bytes": drawn["size_bytes"],
+        "sampled_seed": drawn["payload_seed"],
+        "sample_index": drawn["sample_index"],
+    }
+    return call_args, meta
+
+
 def run_mcp(
     url: str,
     arguments: dict,
@@ -295,10 +314,19 @@ def run_mcp(
     tool: Optional[str],
     interval: float = 0.0,
     protocol: str = "auto",
+    profile: Optional[str] = None,
+    profiles_path: Optional[str] = None,
+    seed: int = 42,
+    start_index: int = 0,
     warmup: int = 0,
     list_tools: bool = True,
 ):
     """Run an MCP session of `calls` invocations and return per-request timing records."""
+    sampler = None
+    if profile:
+        from sebs.mcp.distributions import DistributionSampler
+
+        sampler = DistributionSampler(profiles_path=profiles_path, seed=seed)
     client = MCPClient(url, fresh_connection, protocol)
     try:
         records = client.connect()
@@ -307,13 +335,21 @@ def run_mcp(
             tools, record = client.list_tools()
             records.append(record)
             name = name or tools[0]["name"]
-        for _ in range(warmup):
-            client.call_tool(name, arguments)
+        for w in range(warmup):
+            w_args, _ = (
+                _sampled_args(arguments, sampler, profile, start_index - warmup + w)
+                if profile
+                else (arguments, {})
+            )
+            client.call_tool(name, w_args)
         for i in range(calls):
             if i and interval:
                 time.sleep(interval)
-            _, record = client.call_tool(name, arguments)
+            call_args, sample_meta = _sampled_args(arguments, sampler, profile, start_index + i)
+            _, record = client.call_tool(name, call_args)
             record["call"] = i
+            if sample_meta:
+                record.update(sample_meta)
             records.append(record)
     finally:
         client.close()
@@ -326,16 +362,30 @@ def run_plain(
     calls: int,
     fresh_connection: bool,
     interval: float = 0.0,
+    profile: Optional[str] = None,
+    profiles_path: Optional[str] = None,
+    seed: int = 42,
+    start_index: int = 0,
     warmup: int = 0,
 ):
     """Invoke the function the way SeBS's HTTP trigger does, for a protocol-free baseline."""
+    sampler = None
+    if profile:
+        from sebs.mcp.distributions import DistributionSampler
+
+        sampler = DistributionSampler(profiles_path=profiles_path, seed=seed)
     conn = Connection(url)
     records = []
     try:
-        for _ in range(warmup):
+        for w in range(warmup):
+            w_args, _ = (
+                _sampled_args(arguments, sampler, profile, start_index - warmup + w)
+                if profile
+                else (arguments, {})
+            )
             if fresh_connection:
                 conn.close()
-            w_body = json.dumps(arguments).encode()
+            w_body = json.dumps(w_args).encode()
             status, _, data, _ = conn.post(w_body, {"Content-Type": "application/json"})
             if status != 200:
                 raise RuntimeError(f"HTTP {status}: {data[:500]!r}")
@@ -344,7 +394,8 @@ def run_plain(
                 time.sleep(interval)
             if fresh_connection:
                 conn.close()
-            body = json.dumps(arguments).encode()
+            call_args, sample_meta = _sampled_args(arguments, sampler, profile, start_index + i)
+            body = json.dumps(call_args).encode()
             status, _, data, timing = conn.post(body, {"Content-Type": "application/json"})
             if status != 200:
                 raise RuntimeError(f"HTTP {status}: {data[:500]!r}")
@@ -361,6 +412,8 @@ def run_plain(
             record.update(timing)
             record.update(_server_times(output))
             record.update(_tool_measurement(output.get("result")))
+            if sample_meta:
+                record.update(sample_meta)
             records.append(record)
     finally:
         conn.close()
@@ -425,6 +478,26 @@ def main(argv=None):
         help="Send a fresh X-Cloud-Trace-Context per request and record trace_id (GCP)",
     )
     parser.add_argument(
+        "--profile",
+        help="Upstream distribution profile (api_wrapper, search_fetch, data_analysis)",
+    )
+    parser.add_argument(
+        "--profiles",
+        help="Path to upstream-distributions.json (defaults to bundled profiles)",
+    )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=42,
+        help="Deterministic RNG seed for --profile sampling",
+    )
+    parser.add_argument(
+        "--start-index",
+        type=int,
+        default=0,
+        help="Starting sample index for --profile sampling",
+    )
+    parser.add_argument(
         "--warmup",
         type=int,
         default=0,
@@ -449,6 +522,10 @@ def main(argv=None):
             args.tool,
             args.interval,
             args.protocol,
+            profile=args.profile,
+            profiles_path=args.profiles,
+            seed=args.seed,
+            start_index=args.start_index,
             warmup=args.warmup,
             list_tools=not args.skip_list_tools,
         )
@@ -459,6 +536,10 @@ def main(argv=None):
             args.calls,
             args.fresh_connection,
             args.interval,
+            profile=args.profile,
+            profiles_path=args.profiles,
+            seed=args.seed,
+            start_index=args.start_index,
             warmup=args.warmup,
         )
     labels = json.loads(args.meta)
