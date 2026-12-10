@@ -1,0 +1,5 @@
+# Copyright 2020-2025 ETH Zurich and the SeBS authors. All rights reserved.
+# The official MCP SDK plus the scientific stack data-analysis MCP servers ship.
+mcp==2.3.0
+numpy==2.2.6
+pandas==2.3.3
