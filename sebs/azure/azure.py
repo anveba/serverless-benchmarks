@@ -1261,9 +1261,10 @@ class Azure(System):
         self.cold_start_counter += 1
         for func in functions:
             self._enforce_cold_start(func, code_package)
-        import time
 
-        time.sleep(20)
+        # Experiments showed that Flex Consumption requires 30s sleep for clean cold starts
+        propagation_sleep = 30 if self.config.is_flex_consumption else 20
+        time.sleep(propagation_sleep)
 
     def create_trigger(self, function: Function, trigger_type: Trigger.TriggerType) -> Trigger:
         """Create trigger for Azure Function.
