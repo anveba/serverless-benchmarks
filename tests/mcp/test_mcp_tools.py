@@ -109,5 +109,45 @@ class ApiProxy(ToolTest):
             client.call_tool("search_products", {"upstream": self.upstream.url, "size": "x"})
 
 
+class FetchMarkdown(ToolTest):
+    benchmark = "600.mcp/620.fetch-markdown"
+
+    def test_sebs_input_and_validation(self):
+        arguments = self.sebs_input("test")
+        client = self.client()
+        tools, _ = client.list_tools()
+        self.assertEqual(tools[0]["name"], "fetch")
+        result, _ = client.call_tool("fetch", arguments)
+        output = result["structuredContent"]
+        self.validate(arguments, output)
+        self.assertEqual(len(output["result"]["content"]), 5000)
+        self.assertEqual(output["result"]["next_start_index"], 5000)
+
+    def test_paging_through_a_page(self):
+        client = self.client()
+        arguments = {"upstream": self.upstream.url, "size": 30_000, "max_length": 4000}
+        first = client.call_tool("fetch", arguments)[0]["structuredContent"]["result"]
+        second = client.call_tool(
+            "fetch", dict(arguments, start_index=first["next_start_index"])
+        )[0]["structuredContent"]["result"]
+        whole = client.call_tool(
+            "fetch", dict(arguments, max_length=first["total_length"])
+        )[0]["structuredContent"]["result"]
+        self.assertEqual(first["content"] + second["content"], whole["content"][:8000])
+        self.assertNotIn("next_start_index", whole)
+
+    def test_conversion_drops_boilerplate(self):
+        client = self.client()
+        out = client.call_tool(
+            "fetch", {"upstream": self.upstream.url, "size": 50_000, "max_length": 10**6}
+        )[0]["structuredContent"]
+        content = out["result"]["content"]
+        self.assertTrue(content.startswith("# Benchmark article"))
+        for leaked in ("<", "analytics", "Footer text", "Related"):
+            self.assertNotIn(leaked, content)
+        self.assertIn("| --- |", content)
+        self.assertGreater(out["measurement"]["process_us"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -21,6 +21,7 @@ BENCHMARKS = os.path.join(ROOT, "benchmarks")
 
 TOOL_NAMES = {
     "600.mcp/610.api-proxy": "search_products",
+    "600.mcp/620.fetch-markdown": "fetch",
     "000.microbenchmarks/010.sleep": "sleep",
 }
 
