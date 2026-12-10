@@ -841,10 +841,12 @@ class CloudFunctionGen1Strategy(DeploymentStrategy):
         name = self.get_full_function_name(self.config.project_name, self.config.region, func_name)
         status_req = self.function_client.projects().locations().functions().get(name=name)
         status_res = self._execute_with_retry(self.logging, status_req)
+        # The v1 API returns versionId as a string (int64 in JSON); compare as integers.
+        current = int(status_res["versionId"])
         if versionId == -1:
-            return (status_res["status"] == "ACTIVE", status_res["versionId"])
+            return (status_res["status"] == "ACTIVE", current)
         else:
-            return (status_res["versionId"] == versionId, status_res["versionId"])
+            return (current == int(versionId), current)
 
     def delete_function(self, func_name: str) -> None:
         """Delete a Google Cloud Function.
