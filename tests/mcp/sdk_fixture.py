@@ -36,3 +36,44 @@ def package(platform: str, directory: str):
         os.path.join(WRAPPERS, "mcp", "python", platform, "handler.py"),
         os.path.join(directory, "handler.py"),
     )
+
+
+HTTP_FIXTURE_SERVER = os.path.join(FIXTURES, "http_fixture_server.py")
+
+
+def serve_aws_fixture(directory: str):
+    """Package the fixture into `directory` and serve it; returns `(process, url)`."""
+    import subprocess
+    import sys
+
+    package("aws", directory)
+    err_path = os.path.join(directory, "fixture_stderr.log")
+    env = dict(os.environ, SEBS_COLD_RUN_FILE=os.path.join(directory, "cold_run"))
+    err_file = open(err_path, "w")
+    try:
+        proc = subprocess.Popen(
+            [sys.executable, HTTP_FIXTURE_SERVER, directory],
+            stdout=subprocess.PIPE,
+            stderr=err_file,
+            text=True,
+            cwd=directory,
+            env=env,
+        )
+    finally:
+        err_file.close()
+    assert proc.stdout is not None
+    line = proc.stdout.readline().strip()
+    proc.stdout.close()
+    if not line:
+        proc.terminate()
+        try:
+            proc.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.wait(timeout=5)
+        with open(err_path) as f:
+            stderr_text = f.read()
+        raise RuntimeError(
+            f"AWS fixture server exited before reporting its port:\n{stderr_text}"
+        )
+    return proc, f"http://127.0.0.1:{int(line)}/"
