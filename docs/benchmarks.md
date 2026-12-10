@@ -14,6 +14,7 @@
 | Scientific      | 502.graph-mst    | Python    | x64, arm64 | Minimum spanning tree (MST)  implementation with igraph. |
 | Scientific      | 503.graph-bfs    | Python, C++ | x64, arm64 | Breadth-first search (BFS) implementation with igraph. |
 | Scientific      | 504.dna-visualisation    | Python   | x64, arm64 | Creates a visualization data for DNA sequence. |
+| MCP Tools       | 610.api-proxy            | Python   | x64, arm64 | MCP server wrapping a remote JSON REST API (`search_products`). |
 
 For more details on benchmark selection and their characterization, please refer to [our papers](../README.md#publications). Detailed information about each benchmark can be found in its respective README.md file.
 
@@ -80,6 +81,14 @@ Breadth-first search (BFS) implementation with igraph. [Details →](../benchmar
 ### 504.dna-visualisation - DNA Visualization
 
 Creates a visualization data for DNA sequence. [Details →](../benchmarks/500.scientific/504.dna-visualisation/README.md)
+
+## MCP Tools
+
+Model Context Protocol (MCP) tool benchmarks opt into the `mcp` benchmark module (`"modules": ["mcp"]`) and run on the official Python MCP SDK (`mcp==2.3.0`). See [docs/mcp.md](mcp.md) for running the mock upstream and MCP client.
+
+### 610.api-proxy - MCP API Wrapper
+
+MCP server wrapping a remote JSON REST API. [Details →](../benchmarks/600.mcp/610.api-proxy/README.md)
 
 ## Serverless Workflows
 

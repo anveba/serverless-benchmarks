@@ -13,6 +13,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SEBS_DIR = ROOT
 BENCHMARKS = os.path.join(SEBS_DIR, "benchmarks")
+MCP_BENCHMARKS = ("600.mcp/610.api-proxy",)
 NON_MCP_BENCHMARKS = ("000.microbenchmarks/010.sleep", "100.webapps/110.dynamic-html")
 
 try:
@@ -23,6 +24,18 @@ except Exception:
 
 
 class StaticLayoutAndIsolation(unittest.TestCase):
+    def test_mcp_benchmarks_declare_module_and_variants(self):
+        for bench in MCP_BENCHMARKS:
+            bench_dir = os.path.join(BENCHMARKS, bench)
+            with open(os.path.join(bench_dir, "config.json")) as f:
+                cfg = json.load(f)
+            self.assertEqual(cfg["modules"], ["mcp"], bench)
+            py_spec = next(spec for spec in cfg["languages"] if spec["language"] == "python")
+            self.assertEqual(py_spec["variants"], ["default"], bench)
+            self.assertTrue(os.path.isfile(os.path.join(bench_dir, "python", "mcp_server.py")), bench)
+            with open(os.path.join(bench_dir, "python", "requirements.txt")) as f:
+                self.assertIn("mcp==2.3.0", f.read(), bench)
+
     def test_systems_json_has_no_global_mcp_wrappers(self):
         with open(os.path.join(SEBS_DIR, "configs", "systems.json")) as f:
             text = f.read()
@@ -106,6 +119,27 @@ class SeBSPackaging(unittest.TestCase):
                         self.assertIn("handler.py", files)
                         with open(os.path.join(out_dir, "handler.py")) as f:
                             self.assertIn("mcp_sdk_bridge", f.read())
+                finally:
+                    shutil.rmtree(out_dir)
+
+    def test_mcp_packages(self):
+        for deployment in ("aws", "gcp", "azure", "local"):
+            with self.subTest(deployment=deployment):
+                bench = self._make_benchmark("610.api-proxy", deployment, "default")
+                out_dir = tempfile.mkdtemp(prefix="sebs-pkg-test-")
+                try:
+                    bench.copy_code(out_dir)
+                    bench.add_deployment_files(out_dir)
+                    files = set(os.listdir(out_dir))
+                    self.assertIn("function.py", files)
+                    self.assertIn("mcp_sdk_bridge.py", files)
+                    self.assertIn("mcp_server.py", files)
+                    if deployment != "local":
+                        self.assertIn("handler.py", files)
+                        with open(os.path.join(out_dir, "handler.py")) as f:
+                            self.assertIn("mcp_sdk_bridge", f.read())
+                    with open(os.path.join(out_dir, "requirements.txt")) as f:
+                        self.assertIn("mcp==2.3.0", f.read())
                 finally:
                     shutil.rmtree(out_dir)
 

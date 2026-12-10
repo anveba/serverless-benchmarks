@@ -1,8 +1,23 @@
-# MCP Benchmark Support
+# MCP Tool Benchmarks (`600.mcp`)
 
 SeBS supports benchmarking Model Context Protocol (MCP) tool servers on AWS Lambda, GCP Cloud Run Functions, Azure Functions, and local Docker via the opt-in `mcp` benchmark module (`"modules": ["mcp"]`). Non-MCP benchmarks (`010`–`504`) are unaffected.
 
-Benchmarks opting into `"modules": ["mcp"]` provide a Python `mcp_server.py` built on the official Python MCP SDK (`mcp==2.3.0`) and are packaged with `benchmarks/wrappers/mcp/python/mcp_sdk_bridge.py` and the platform's dedicated MCP handler. Each endpoint speaks both the legacy handshake revisions (`2025-06-18`) and the handshake-free `2026-07-28` revision (`server/discover`), while retaining plain JSON POST support for `sebs benchmark invoke`.
+## Benchmarks
+
+| Benchmark | Tool | Workload Class | Stack |
+|---|---|---|---|
+| `610.api-proxy` | `search_products` | REST API wrapper (I/O wait) | Official Python MCP SDK (`mcp==2.3.0`) |
+
+Each benchmark exposes a Streamable HTTP MCP endpoint speaking both the legacy handshake revisions (`2025-06-18`) and the handshake-free `2026-07-28` revision (`server/discover`), while retaining plain JSON POST support for `sebs benchmark invoke`.
+
+## Mock Upstream Service
+
+The `600.mcp` benchmarks call a controllable mock upstream service bundled in `sebs.mcp.mock_upstream`:
+
+```bash
+python -m sebs.mcp.mock_upstream --host 0.0.0.0 --port 8080
+export SEBS_MOCK_UPSTREAM=http://<reachable-host>:8080
+```
 
 ## Invoking Over MCP
 
@@ -10,10 +25,10 @@ Use `sebs.mcp.client` to measure phase-by-phase timings (`connect_us`, `ttfb_us`
 
 ```bash
 # Legacy handshake revision (initialize + notifications/initialized + tools/list + tools/call)
-python -m sebs.mcp.client --url <function-url> --protocol legacy --tool <tool-name> \
-    --arguments '{}' --calls 10
+python -m sebs.mcp.client --url <function-url> --protocol legacy --tool search_products \
+    --arguments '{"upstream": "http://<host>:8080", "latency_ms": 200, "size": 16384}' --calls 10
 
 # MCP 2026-07-28 (no handshake)
-python -m sebs.mcp.client --url <function-url> --protocol modern --tool <tool-name> \
-    --arguments '{}' --calls 10
+python -m sebs.mcp.client --url <function-url> --protocol modern --tool search_products \
+    --arguments '{"upstream": "http://<host>:8080", "latency_ms": 200, "size": 16384}' --calls 10
 ```

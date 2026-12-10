@@ -20,6 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 BENCHMARKS = os.path.join(ROOT, "benchmarks")
 
 TOOL_NAMES = {
+    "600.mcp/610.api-proxy": "search_products",
     "000.microbenchmarks/010.sleep": "sleep",
 }
 
