@@ -8,6 +8,7 @@ SeBS supports benchmarking Model Context Protocol (MCP) tool servers on AWS Lamb
 |---|---|---|---|
 | `610.api-proxy` | `search_products` | REST API wrapper (I/O wait) | Official Python MCP SDK (`mcp==2.3.0`) |
 | `620.fetch-markdown` | `fetch` | Web fetch + HTML → Markdown | Official Python MCP SDK (`mcp==2.3.0`) |
+| `630.data-analysis` | `summarize_catalog` | Heavy startup (`pandas`/`numpy`) + cached aggregation | Official Python MCP SDK (`mcp==2.3.0`) |
 
 Each benchmark exposes a Streamable HTTP MCP endpoint speaking both the legacy handshake revisions (`2025-06-18`) and the handshake-free `2026-07-28` revision (`server/discover`), while retaining plain JSON POST support for `sebs benchmark invoke`.
 

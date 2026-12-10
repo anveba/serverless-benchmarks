@@ -13,7 +13,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SEBS_DIR = ROOT
 BENCHMARKS = os.path.join(SEBS_DIR, "benchmarks")
-MCP_BENCHMARKS = ("600.mcp/610.api-proxy", "600.mcp/620.fetch-markdown")
+MCP_BENCHMARKS = ("600.mcp/610.api-proxy", "600.mcp/620.fetch-markdown", "600.mcp/630.data-analysis")
 NON_MCP_BENCHMARKS = ("000.microbenchmarks/010.sleep", "100.webapps/110.dynamic-html")
 
 try:
