@@ -460,6 +460,14 @@ class AzureResources(Resources):
         """
 
         storage_account_name = account.account_name
+        if (
+            self._data_storage_account is not None
+            and storage_account_name == self._data_storage_account.account_name
+        ):
+            self.logging.warning(
+                f"Refusing to delete shared benchmark data storage account {storage_account_name}."
+            )
+            return
         try:
             cli_instance.execute(
                 f"az storage account delete --name {storage_account_name} "
@@ -825,6 +833,23 @@ class FlexConsumptionConfig:
         self.always_ready_instances = always_ready_instances
         self.per_instance_concurrency = per_instance_concurrency
 
+    def __eq__(self, other: object) -> bool:
+        """Compare two FlexConsumptionConfig instances for equality.
+
+        Args:
+            other: Object to compare against.
+
+        Returns:
+            True if all Flex Consumption scaling settings match.
+        """
+        if not isinstance(other, FlexConsumptionConfig):
+            return NotImplemented
+        return (
+            self.maximum_instance_count == other.maximum_instance_count
+            and self.always_ready_instances == other.always_ready_instances
+            and self.per_instance_concurrency == other.per_instance_concurrency
+        )
+
     def serialize(self) -> dict:
         """Serialize Flex Consumption configuration to dictionary.
 
@@ -988,6 +1013,40 @@ class AzureConfig(Config):
         if cached_config:
             config_obj.logging.info("Using cached config for Azure")
             AzureConfig.initialize(config_obj, cached_config)
+            requested_plan_val = config.get("plan")
+            if requested_plan_val is not None:
+                requested_plan = AzurePlan(requested_plan_val)
+                if requested_plan != config_obj.plan:
+                    raise ValueError(
+                        f"Cached Azure deployment uses plan '{config_obj.plan.value}', "
+                        f"but configuration requested '{requested_plan.value}'. "
+                        "Use a separate cache directory to switch Azure hosting plans."
+                    )
+            if config_obj.is_flex_consumption:
+                user_flex_cfg = config.get("flex-consumption") or config.get("flex_consumption")
+                flat_flex_keys = (
+                    "maximum-instance-count",
+                    "maximum_instance_count",
+                    "always-ready-instances",
+                    "always_ready_instances",
+                    "per-instance-concurrency",
+                    "per_instance_concurrency",
+                )
+                if user_flex_cfg is not None:
+                    fresh_flex = FlexConsumptionConfig.deserialize(user_flex_cfg)
+                elif any(key in config for key in flat_flex_keys):
+                    fresh_flex = FlexConsumptionConfig.deserialize(config)
+                else:
+                    fresh_flex = None
+                if fresh_flex is not None and fresh_flex != config_obj.flex_consumption:
+                    config_obj.logging.info(
+                        "Updating cached Azure Flex Consumption settings from user config."
+                    )
+                    config_obj._flex_consumption = fresh_flex
+                    cache.update_config(
+                        val=fresh_flex.serialize(),
+                        keys=["azure", "flex-consumption"],
+                    )
         else:
             config_obj.logging.info("Using user-provided config for Azure")
             AzureConfig.initialize(config_obj, config)

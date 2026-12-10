@@ -5,7 +5,9 @@ The AzureFunction class extends the base Function class and adds
 one Azure-specific property: storage account associated with this function.
 """
 
-from sebs.azure.config import AzureResources
+from typing import Optional
+
+from sebs.azure.config import AzureResources, FlexConsumptionConfig
 from sebs.faas.function import Function, FunctionConfig
 
 
@@ -14,6 +16,7 @@ class AzureFunction(Function):
 
     Attributes:
         function_storage: Azure Storage account used for function code storage
+        flex_config: Optional Flex Consumption scaling configuration applied to the function
     """
 
     def __init__(
@@ -23,6 +26,7 @@ class AzureFunction(Function):
         code_hash: str,
         function_storage: AzureResources.Storage,
         cfg: FunctionConfig,
+        flex_config: Optional[FlexConsumptionConfig] = None,
     ) -> None:
         """Initialize Azure Function.
 
@@ -32,9 +36,11 @@ class AzureFunction(Function):
             code_hash: Hash of the function code for caching
             function_storage: Azure Storage account for function code
             cfg: Function configuration with memory, timeout, etc.
+            flex_config: Optional Flex Consumption scaling settings applied to this function
         """
         super().__init__(benchmark, name, code_hash, cfg)
         self.function_storage = function_storage
+        self.flex_config = flex_config
 
     def serialize(self) -> dict:
         """Serialize function to dictionary.
@@ -42,10 +48,13 @@ class AzureFunction(Function):
         Returns:
             Dictionary containing function data including Azure-specific storage.
         """
-        return {
+        out = {
             **super().serialize(),
             "function_storage": self.function_storage.serialize(),
         }
+        if self.flex_config is not None:
+            out["flex_config"] = self.flex_config.serialize()
+        return out
 
     @staticmethod
     def deserialize(cached_config: dict) -> Function:
@@ -64,12 +73,18 @@ class AzureFunction(Function):
             AssertionError: If unknown trigger type is encountered.
         """
         cfg = FunctionConfig.deserialize(cached_config["config"])
+        flex_cfg = (
+            FlexConsumptionConfig.deserialize(cached_config["flex_config"])
+            if "flex_config" in cached_config and cached_config["flex_config"] is not None
+            else None
+        )
         ret = AzureFunction(
             cached_config["name"],
             cached_config["benchmark"],
             cached_config["hash"],
             AzureResources.Storage.deserialize(cached_config["function_storage"]),
             cfg,
+            flex_config=flex_cfg,
         )
         from sebs.azure.triggers import HTTPTrigger
 

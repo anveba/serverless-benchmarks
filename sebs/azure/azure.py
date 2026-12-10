@@ -38,6 +38,7 @@ import re
 import os
 import shutil
 import time
+import urllib.parse
 import uuid
 from typing import cast, Dict, List, Optional, Set, Tuple, Type  # noqa
 
@@ -47,7 +48,12 @@ from sebs.azure.blob_storage import BlobStorage
 from sebs.azure.cli import AzureCLI
 from sebs.azure.cosmosdb import CosmosDB
 from sebs.azure.function import AzureFunction
-from sebs.azure.config import AzureConfig, AzureResources, FLEX_INSTANCE_MEMORY_SIZES
+from sebs.azure.config import (
+    AzureConfig,
+    AzureResources,
+    FLEX_INSTANCE_MEMORY_SIZES,
+    FlexConsumptionConfig,
+)
 from sebs.azure.system_resources import AzureSystemResources
 from sebs.azure.triggers import AzureTrigger, HTTPTrigger
 from sebs.faas.function import Trigger
@@ -493,6 +499,19 @@ class Azure(System):
             cached_function.config.timeout = new_timeout
             changed = True
 
+        azure_func = cast(AzureFunction, cached_function)
+        if azure_func.flex_config != self.config.flex_consumption:
+            cached_flex = azure_func.flex_config.serialize() if azure_func.flex_config else None
+            self.logging.info(
+                f"Updating function configuration due to changed Flex Consumption settings: "
+                f"cached function has {cached_flex} "
+                f"whereas {self.config.flex_consumption.serialize()} has been requested."
+            )
+            azure_func.flex_config = FlexConsumptionConfig.deserialize(
+                self.config.flex_consumption.serialize()
+            )
+            changed = True
+
         return changed
 
     def _apply_flex_scale_config(
@@ -508,25 +527,27 @@ class Azure(System):
         resource_group = self.config.resources.resource_group(self.cli_instance)
         flex = self.config.flex_consumption
 
-        self.cli_instance.execute(
+        scale_cmd = (
             f"az functionapp scale config set --resource-group {resource_group} "
-            f"--name {function.name} --instance-memory {memory_mb}"
+            f"--name {function.name} --instance-memory {memory_mb} "
+            f"--maximum-instance-count {flex.maximum_instance_count}"
         )
-
         if flex.per_instance_concurrency is not None:
             concurrency = flex.per_instance_concurrency
-            self.cli_instance.execute(
-                f"az functionapp scale config set --resource-group {resource_group} "
-                f"--name {function.name} --trigger-type http "
-                f"--trigger-settings perInstanceConcurrency={concurrency}"
+            scale_cmd += (
+                f" --trigger-type http --trigger-settings perInstanceConcurrency={concurrency}"
             )
-            if code_package.language == Language.PYTHON:
-                threads = max(concurrency, 4) if concurrency > 1 else 1
-                self.update_envs(
-                    function,
-                    code_package,
-                    {"PYTHON_THREADPOOL_THREAD_COUNT": str(threads)},
-                )
+        scale_raw = self.cli_instance.execute(scale_cmd)
+        scale_out = json.loads(scale_raw.decode("utf-8")) if scale_raw.strip() else {}
+
+        if flex.per_instance_concurrency is not None and code_package.language == Language.PYTHON:
+            concurrency = flex.per_instance_concurrency
+            threads = max(concurrency, 4) if concurrency > 1 else 1
+            self.update_envs(
+                function,
+                code_package,
+                {"PYTHON_THREADPOOL_THREAD_COUNT": str(threads)},
+            )
 
         if flex.always_ready_instances > 0:
             self.cli_instance.execute(
@@ -534,6 +555,17 @@ class Azure(System):
                 f"--resource-group {resource_group} --name {function.name} "
                 f"--settings http={flex.always_ready_instances}"
             )
+        else:
+            # Only invoke `always-ready delete` when an `http` entry is actually
+            # present; azure-cli's delete helper crashes with TypeError when
+            # `alwaysReady` is null on freshly created Flex apps.
+            always_ready = scale_out.get("alwaysReady") or []
+            if any(entry.get("name") == "http" for entry in always_ready):
+                self.cli_instance.execute(
+                    f"az functionapp scale config always-ready delete "
+                    f"--resource-group {resource_group} --name {function.name} "
+                    f"--setting-names http"
+                )
 
     def publish_function(
         self,
@@ -829,9 +861,12 @@ class Azure(System):
             code_package: Benchmark code package with requirements
         """
         if self.config.is_flex_consumption:
-            resolved_memory = self._resolve_flex_memory(code_package.benchmark_config.memory)
+            resolved_memory = self._resolve_flex_memory(function.config.memory)
             self._apply_flex_scale_config(function, code_package, resolved_memory)
             function.config.memory = resolved_memory
+            cast(AzureFunction, function).flex_config = FlexConsumptionConfig.deserialize(
+                self.config.flex_consumption.serialize()
+            )
             return
 
         # FIXME: this does nothing currently - we don't specify timeout
@@ -969,6 +1004,7 @@ class Azure(System):
 
         # Check whether the function app already exists.
         function_storage_account: Optional[AzureResources.Storage] = None
+        app_exists = False
         try:
             self.cli_instance.execute(
                 (
@@ -978,6 +1014,11 @@ class Azure(System):
                     " --only-show-errors "
                 ).format(**config)
             )
+            app_exists = True
+        except RuntimeError:
+            app_exists = False
+
+        if app_exists:
             ret = self.cli_instance.execute(
                 (
                     " az functionapp config appsettings list "
@@ -985,6 +1026,11 @@ class Azure(System):
                     " --name {func_name} "
                     " --only-show-errors "
                 ).format(**config)
+            )
+            service_uri_settings = (
+                "AzureWebJobsStorage__blobServiceUri",
+                "AzureWebJobsStorage__queueServiceUri",
+                "AzureWebJobsStorage__tableServiceUri",
             )
             for setting in json.loads(ret.decode()):
                 if setting["name"] == "AzureWebJobsStorage":
@@ -1001,12 +1047,20 @@ class Azure(System):
                     function_storage_account = AzureResources.Storage.from_allocation(
                         setting["value"], self.cli_instance
                     )
+                elif setting["name"] in service_uri_settings and function_storage_account is None:
+                    hostname = urllib.parse.urlparse(setting["value"]).hostname
+                    if hostname:
+                        account_name = hostname.split(".")[0]
+                        function_storage_account = AzureResources.Storage.from_allocation(
+                            account_name, self.cli_instance
+                        )
             if function_storage_account is None:
-                function_storage_account = self.config.resources.data_storage_account(
-                    self.cli_instance
+                raise RuntimeError(
+                    f"Could not determine function storage account for existing Azure "
+                    f"function app {func_name} from its application settings."
                 )
             self.logging.info("Azure: Selected {} function app".format(func_name))
-        except RuntimeError:
+        else:
             function_storage_account = self.config.resources.add_storage_account(self.cli_instance)
             config["storage_account"] = function_storage_account.account_name
             if self.config.is_flex_consumption:

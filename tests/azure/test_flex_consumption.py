@@ -5,6 +5,7 @@ import json
 import os
 import tempfile
 import unittest
+import uuid
 from typing import TYPE_CHECKING, cast
 
 import sebs
@@ -24,7 +25,9 @@ class AzureFlexConsumption(unittest.TestCase):
     """
 
     BENCHMARK_NAME = "110.dynamic-html"
-    RESOURCE_PREFIX = "flexunit"
+    # Azure storage account names are `storage<prefix><8-char-uuid>` (max 24 chars),
+    # leaving at most 9 alphanumeric chars for the per-run prefix.
+    RESOURCE_PREFIX = "fc"
 
     BASE_CONFIG = {
         "deployment": {
@@ -53,12 +56,17 @@ class AzureFlexConsumption(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tmp_dir = tempfile.TemporaryDirectory()
-        cls.client = sebs.SeBS(cls.tmp_dir.name, cls.tmp_dir.name)
+        cls.addClassCleanup(cls.tmp_dir.cleanup)
 
+        cls.resource_prefix = f"{cls.RESOURCE_PREFIX}{uuid.uuid4().hex[:6]}"
+        cls.client = sebs.SeBS(cls.tmp_dir.name, cls.tmp_dir.name)
         cls.deployment_client = cast(
             "sebs.azure.Azure", cls.client.get_deployment(cls.BASE_CONFIG)
         )
-        cls.deployment_client.initialize(resource_prefix=cls.RESOURCE_PREFIX)
+        cls.addClassCleanup(cls._cleanup_deployment)
+
+        cls.deployment_client.initialize(resource_prefix=cls.resource_prefix)
+
         cls.experiment_config = cls.client.get_experiment_config(cls.BASE_CONFIG["experiments"])
         cls.benchmark = cls.client.get_benchmark(
             cls.BENCHMARK_NAME, cls.deployment_client, cls.experiment_config
@@ -68,18 +76,23 @@ class AzureFlexConsumption(unittest.TestCase):
         )
 
     @classmethod
-    def tearDownClass(cls):
-        if hasattr(cls, "deployment_client"):
-            try:
-                rg = cls.deployment_client.config.resources.resource_group(
-                    cls.deployment_client.cli_instance
+    def _cleanup_deployment(cls):
+        if not hasattr(cls, "deployment_client"):
+            return
+        try:
+            resources = cls.deployment_client.config.resources
+            if (
+                resources.has_resources_id
+                and resources.resources_id.startswith(cls.resource_prefix)
+                and getattr(resources, "_resource_group", None)
+            ):
+                resources.delete_resource_group(
+                    cls.deployment_client.cli_instance,
+                    resources._resource_group,
+                    wait=False,
                 )
-                cls.deployment_client.config.resources.delete_resource_group(
-                    cls.deployment_client.cli_instance, rg, wait=False
-                )
-            finally:
-                cls.deployment_client.shutdown()
-        cls.tmp_dir.cleanup()
+        finally:
+            cls.deployment_client.shutdown()
 
     def _get_function(self, suffix: str) -> sebs.azure.AzureFunction:
         """Create/get a function with the given suffix appended to the default name."""
@@ -128,20 +141,47 @@ class AzureFlexConsumption(unittest.TestCase):
         self._invoke_sync(func, self.bench_input)
 
     def test_update_flex_consumption_memory(self):
-        """Test updating Flex Consumption instance memory via update_function_configuration."""
+        """Test updating Flex Consumption memory and scale settings via get_function."""
         func = self._get_function("flex")
         original_memory = self.benchmark.benchmark_config.memory
+        flex = self.deployment_client.config.flex_consumption
+        original_max = flex.maximum_instance_count
+        original_conc = flex.per_instance_concurrency
+        original_ready = flex.always_ready_instances
         try:
             self.benchmark.benchmark_config.memory = 2048
-            self.deployment_client.update_function_configuration(func, self.benchmark)
+            flex.maximum_instance_count = 60
+            flex.per_instance_concurrency = 2
+            flex.always_ready_instances = 1
+            # Re-fetching through get_function exercises is_configuration_changed()
+            func = self._get_function("flex")
             self.assertEqual(func.config.memory, 2048)
 
             scale = self._scale_config(func.name)
             self.assertEqual(scale["instanceMemoryMB"], 2048)
+            self.assertEqual(scale["maximumInstanceCount"], 60)
+            self.assertEqual(scale["triggers"]["http"]["perInstanceConcurrency"], 2)
+            always_ready = scale.get("alwaysReady") or []
+            self.assertTrue(
+                any(
+                    entry.get("name") == "http" and entry.get("instanceCount") == 1
+                    for entry in always_ready
+                )
+            )
+
+            # Reset always_ready_instances back to 0 and verify http entry is removed
+            flex.always_ready_instances = 0
+            func = self._get_function("flex")
+            scale_after = self._scale_config(func.name)
+            always_ready_after = scale_after.get("alwaysReady") or []
+            self.assertFalse(any(entry.get("name") == "http" for entry in always_ready_after))
 
             self._invoke_sync(func, self.bench_input)
         finally:
             self.benchmark.benchmark_config.memory = original_memory
+            flex.maximum_instance_count = original_max
+            flex.per_instance_concurrency = original_conc
+            flex.always_ready_instances = original_ready
 
     def test_flex_consumption_caching(self):
         """Test that Flex Consumption functions and HTTP triggers are cached and reused."""
