@@ -17,10 +17,13 @@ class BenchmarkModule(str, Enum):
     are needed for the benchmark to work correctly.
 
     - STORAGE: Object storage module for storing and retrieving files
+    - NOSQL: NoSQL database module for key-value / document storage
+    - MCP: Model Context Protocol (MCP) SDK wrapper module
     """
 
     STORAGE = "storage"
     NOSQL = "nosql"
+    MCP = "mcp"
 
 
 class Platforms(str, Enum):
