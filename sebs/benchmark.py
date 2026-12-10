@@ -544,7 +544,11 @@ class Benchmark(LoggingBase):
         """
         path = os.path.join(self.benchmark_path, self.language_name)
         self._hash_value = Benchmark.hash_directory(
-            path, self._deployment_name, self.language, self._language_variant
+            path,
+            self._deployment_name,
+            self.language,
+            self._language_variant,
+            modules=self._benchmark_config.modules,
         )
         return self._hash_value
 
@@ -663,7 +667,11 @@ class Benchmark(LoggingBase):
 
     @staticmethod
     def hash_directory(
-        directory: str, deployment: str, language: Language, variant: str = "default"
+        directory: str,
+        deployment: str,
+        language: Language,
+        variant: str = "default",
+        modules: Optional[List[BenchmarkModule]] = None,
     ):
         """
         Compute MD5 hash of an entire directory.
@@ -720,14 +728,25 @@ class Benchmark(LoggingBase):
             wrappers = get_resource_path(
                 "benchmarks", "wrappers", deployment, language.value, pattern
             )
-            for f in glob.glob(str(wrappers)):
+            for f in sorted(glob.glob(str(wrappers))):
                 if os.path.isdir(f):
                     for root, _, files in os.walk(f):
-                        for file in files:
+                        for file in sorted(files):
                             path = os.path.join(root, file)
                             with open(path, "rb") as opened_file:
                                 hash_sum.update(opened_file.read())
                 else:
+                    with open(f, "rb") as opened_file:
+                        hash_sum.update(opened_file.read())
+        # MCP module: opt-in SDK handler and bridge; non-MCP hashes stay untouched
+        if modules and BenchmarkModule.MCP in modules:
+            mcp_dir = get_resource_path("benchmarks", "wrappers", "mcp", language.value)
+            mcp_files = [
+                os.path.join(mcp_dir, deployment, "handler.py"),
+                os.path.join(mcp_dir, "mcp_sdk_bridge.py"),
+            ]
+            for f in mcp_files:
+                if os.path.isfile(f):
                     with open(f, "rb") as opened_file:
                         hash_sum.update(opened_file.read())
         return hash_sum.hexdigest()
@@ -896,10 +915,22 @@ class Benchmark(LoggingBase):
         execution environment.
 
         Files are sourced from `benchmarks/wrappers/{deployment_name}/{language_name}/`.
+        Benchmarks opting into the `mcp` module receive the dedicated MCP handler and
+        `mcp_sdk_bridge.py` instead of the generic platform handler.
 
         Args:
             output_dir: Directory where deployment files should be added
         """
+        if BenchmarkModule.MCP in self._benchmark_config.modules:
+            mcp_dir = get_resource_path("benchmarks", "wrappers", "mcp", self.language_name)
+            mcp_handler = os.path.join(mcp_dir, self._deployment_name, "handler.py")
+            if os.path.exists(mcp_handler):
+                shutil.copy2(mcp_handler, os.path.join(output_dir, "handler.py"))
+            shutil.copy2(
+                os.path.join(mcp_dir, "mcp_sdk_bridge.py"),
+                os.path.join(output_dir, "mcp_sdk_bridge.py"),
+            )
+
         handlers_dir = get_resource_path(
             "benchmarks", "wrappers", self._deployment_name, self.language_name
         )
