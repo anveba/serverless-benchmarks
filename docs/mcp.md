@@ -4,6 +4,28 @@ SeBS supports benchmarking Model Context Protocol (MCP) tool servers on AWS Lamb
 
 Benchmarks opting into `"modules": ["mcp"]` provide a Python `mcp_server.py` built on the official Python MCP SDK (`mcp==2.3.0`) and are packaged with `benchmarks/wrappers/mcp/python/mcp_sdk_bridge.py` and the platform's dedicated MCP handler (delegating non-JSON-RPC requests to the generic SeBS `sebs_handler.py`). Each endpoint speaks both the legacy handshake revisions (`2025-06-18`) and the handshake-free `2026-07-28` revision (`server/discover`), while retaining plain JSON POST support for `sebs benchmark invoke`.
 
+## Invoking Over MCP
+
+Use `sebs.mcp.client` to measure phase-by-phase timings over Streamable HTTP (`--protocol auto` by default, or `legacy` / `modern`) or plain JSON POST (`--mode plain`). Pass `--output records.jsonl` to record every per-request field (`connect_us`, `ttfb_us`, `client_us`, `exec_us`, `cpu_us`, `init_import_us`, `import_us`, `is_cold`); stdout prints a per-phase latency summary. On local Docker, MCP targets `<url>/mcp` while plain mode targets `<url>/`.
+
+```bash
+# Auto negotiation (probes server/discover at 2026-07-28, falls back to legacy handshake)
+python -m sebs.mcp.client --url <function-url> --tool <tool-name> \
+    --arguments '{}' --calls 10 --output records.jsonl
+
+# Legacy handshake revision (initialize + notifications/initialized + tools/list + tools/call)
+python -m sebs.mcp.client --url <function-url> --protocol legacy --tool <tool-name> \
+    --arguments '{}' --calls 10 --output records.jsonl
+
+# MCP 2026-07-28 (no handshake; add --skip-list-tools to omit tools/list)
+python -m sebs.mcp.client --url <function-url> --protocol modern --tool <tool-name> \
+    --arguments '{}' --calls 10 --output records.jsonl
+
+# Protocol-free plain JSON POST baseline
+python -m sebs.mcp.client --url <function-url> --mode plain \
+    --arguments '{}' --calls 10 --output plain.jsonl
+```
+
 ## Requirements and Caveats
 
 - **Python 3.10+.** The MCP SDK does not support older versions; SeBS refuses to build an `mcp` benchmark for Python 3.9 (still offered by Azure and local).
