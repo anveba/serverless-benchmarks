@@ -982,8 +982,10 @@ class AzureConfig(Config):
         config._region = dct["region"]
         plan_val = dct.get("plan", AzurePlan.CONSUMPTION.value)
         config._plan = AzurePlan(plan_val)
-        flex_cfg = dct.get("flex-consumption") or dct.get("flex_consumption")
-        if flex_cfg:
+        flex_cfg = dct.get("flex-consumption")
+        if flex_cfg is None:
+            flex_cfg = dct.get("flex_consumption")
+        if flex_cfg is not None:
             config._flex_consumption = FlexConsumptionConfig.deserialize(flex_cfg)
         elif config._plan == AzurePlan.FLEX_CONSUMPTION:
             # Also accept top-level Flex keys for flat configs.
@@ -1023,7 +1025,9 @@ class AzureConfig(Config):
                         "Use a separate cache directory to switch Azure hosting plans."
                     )
             if config_obj.is_flex_consumption:
-                user_flex_cfg = config.get("flex-consumption") or config.get("flex_consumption")
+                user_flex_cfg = config.get("flex-consumption")
+                if user_flex_cfg is None:
+                    user_flex_cfg = config.get("flex_consumption")
                 flat_flex_keys = (
                     "maximum-instance-count",
                     "maximum_instance_count",

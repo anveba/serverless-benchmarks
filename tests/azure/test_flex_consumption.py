@@ -194,5 +194,207 @@ class AzureFlexConsumption(unittest.TestCase):
         self.assertEqual(first_url, second_url)
 
 
+class AzureFlexConsumptionUnitTests(unittest.TestCase):
+    """Offline unit tests for Flex Consumption config merging and scale reset logic."""
+
+    _FAKE_ENV = {
+        "AZURE_SECRET_APPLICATION_ID": "test-app",
+        "AZURE_SECRET_TENANT": "test-tenant",
+        "AZURE_SECRET_PASSWORD": "test-password",
+    }
+
+    def test_empty_flex_consumption_dict_resets_cached_settings(self):
+        """Explicit `"flex-consumption": {}` resets cached Flex values to defaults."""
+        from unittest.mock import MagicMock, patch
+
+        from sebs.azure.config import AzureConfig, FlexConsumptionConfig
+        from sebs.utils import LoggingHandlers
+
+        cached_azure = {
+            "region": "swedencentral",
+            "plan": "flex-consumption",
+            "flex-consumption": {
+                "maximum-instance-count": 80,
+                "always-ready-instances": 2,
+                "per-instance-concurrency": 4,
+            },
+            "credentials": {},
+            "resources": {},
+        }
+        cache = MagicMock()
+        cache.get_config.side_effect = lambda key: cached_azure if key == "azure" else None
+
+        user_cfg = {
+            "region": "swedencentral",
+            "plan": "flex-consumption",
+            "flex-consumption": {},
+        }
+        with patch.dict(os.environ, self._FAKE_ENV):
+            cfg = cast(AzureConfig, AzureConfig.deserialize(user_cfg, cache, LoggingHandlers()))
+        self.assertEqual(cfg.flex_consumption, FlexConsumptionConfig())
+        cache.update_config.assert_any_call(
+            val=FlexConsumptionConfig().serialize(),
+            keys=["azure", "flex-consumption"],
+        )
+
+    def test_initialize_respects_explicit_empty_flex_consumption_dict(self):
+        """Explicit `"flex-consumption": {}` in initialize uses defaults over flat keys."""
+        from unittest.mock import MagicMock
+
+        from sebs.azure.config import AzureConfig, FlexConsumptionConfig
+
+        cfg = AzureConfig(MagicMock(), MagicMock())
+        AzureConfig.initialize(
+            cfg,
+            {
+                "region": "swedencentral",
+                "plan": "flex-consumption",
+                "flex-consumption": {},
+                "always-ready-instances": 3,
+            },
+        )
+        self.assertEqual(cfg.flex_consumption, FlexConsumptionConfig())
+
+    def test_omitted_flex_consumption_preserves_cached_settings(self):
+        """Omitting Flex keys preserves cached Flex scaling settings."""
+        from unittest.mock import MagicMock, patch
+
+        from sebs.azure.config import AzureConfig, FlexConsumptionConfig
+        from sebs.utils import LoggingHandlers
+
+        cached_azure = {
+            "region": "swedencentral",
+            "plan": "flex-consumption",
+            "flex-consumption": {
+                "maximum-instance-count": 80,
+                "always-ready-instances": 2,
+                "per-instance-concurrency": 4,
+            },
+            "credentials": {},
+            "resources": {},
+        }
+        cache = MagicMock()
+        cache.get_config.side_effect = lambda key: cached_azure if key == "azure" else None
+
+        user_cfg = {"region": "swedencentral", "plan": "flex-consumption"}
+        with patch.dict(os.environ, self._FAKE_ENV):
+            cfg = cast(AzureConfig, AzureConfig.deserialize(user_cfg, cache, LoggingHandlers()))
+        self.assertEqual(
+            cfg.flex_consumption,
+            FlexConsumptionConfig(
+                maximum_instance_count=80,
+                always_ready_instances=2,
+                per_instance_concurrency=4,
+            ),
+        )
+        flex_updates = [
+            c
+            for c in cache.update_config.call_args_list
+            if c.kwargs.get("keys") == ["azure", "flex-consumption"]
+        ]
+        self.assertEqual(flex_updates, [])
+
+    def test_apply_flex_scale_config_clears_concurrency_when_reset_to_none(self):
+        """Resetting per_instance_concurrency to None removes HTTP override and threadpool env."""
+        from unittest.mock import MagicMock
+
+        from sebs.azure.azure import Azure
+        from sebs.azure.config import FlexConsumptionConfig
+        from sebs.sebs_types import Language
+
+        azure_inst = object.__new__(Azure)
+        azure_inst._config = MagicMock()
+        azure_inst._config.resources.resource_group.return_value = "rg-test"
+        azure_inst._config.flex_consumption = FlexConsumptionConfig(
+            maximum_instance_count=40,
+            always_ready_instances=0,
+            per_instance_concurrency=None,
+        )
+
+        cmds = []
+
+        def fake_execute(cmd: str) -> bytes:
+            cmds.append(cmd)
+            if cmd.startswith("az functionapp scale config set"):
+                return json.dumps(
+                    {
+                        "alwaysReady": None,
+                        "triggers": {"http": {"perInstanceConcurrency": 4}},
+                    }
+                ).encode("utf-8")
+            if cmd.startswith("az functionapp config appsettings list"):
+                return json.dumps(
+                    [{"name": "PYTHON_THREADPOOL_THREAD_COUNT", "value": "4"}]
+                ).encode("utf-8")
+            return b"{}"
+
+        azure_inst._system_resources = MagicMock()
+        azure_inst._system_resources.cli_instance.execute.side_effect = fake_execute
+
+        func = MagicMock()
+        func.name = "fn-test"
+        pkg = MagicMock()
+        pkg.language = Language.PYTHON
+
+        azure_inst._apply_flex_scale_config(func, pkg, 2048)
+
+        self.assertTrue(
+            any(
+                "az resource update" in c
+                and "--remove properties.functionAppConfig.scaleAndConcurrency.triggers.http" in c
+                for c in cmds
+            ),
+            cmds,
+        )
+        self.assertTrue(
+            any(
+                "az functionapp config appsettings delete" in c
+                and "--setting-names PYTHON_THREADPOOL_THREAD_COUNT" in c
+                for c in cmds
+            ),
+            cmds,
+        )
+
+    def test_apply_flex_scale_config_skips_clears_on_fresh_default_app(self):
+        """Fresh default Flex apps with no prior override skip delete/remove CLI calls."""
+        from unittest.mock import MagicMock
+
+        from sebs.azure.azure import Azure
+        from sebs.azure.config import FlexConsumptionConfig
+        from sebs.sebs_types import Language
+
+        azure_inst = object.__new__(Azure)
+        azure_inst._config = MagicMock()
+        azure_inst._config.resources.resource_group.return_value = "rg-test"
+        azure_inst._config.flex_consumption = FlexConsumptionConfig(
+            maximum_instance_count=40,
+            always_ready_instances=0,
+            per_instance_concurrency=None,
+        )
+
+        cmds = []
+
+        def fake_execute(cmd: str) -> bytes:
+            cmds.append(cmd)
+            if cmd.startswith("az functionapp scale config set"):
+                return json.dumps({"alwaysReady": None, "triggers": None}).encode("utf-8")
+            if cmd.startswith("az functionapp config appsettings list"):
+                return json.dumps([]).encode("utf-8")
+            return b"{}"
+
+        azure_inst._system_resources = MagicMock()
+        azure_inst._system_resources.cli_instance.execute.side_effect = fake_execute
+
+        func = MagicMock()
+        func.name = "fn-test"
+        pkg = MagicMock()
+        pkg.language = Language.PYTHON
+
+        azure_inst._apply_flex_scale_config(func, pkg, 2048)
+
+        self.assertFalse(any("az resource update" in c for c in cmds), cmds)
+        self.assertFalse(any("appsettings delete" in c for c in cmds), cmds)
+
+
 if __name__ == "__main__":
     unittest.main()
