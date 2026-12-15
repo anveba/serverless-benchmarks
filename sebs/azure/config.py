@@ -853,16 +853,18 @@ class FlexConsumptionConfig:
     def serialize(self) -> dict:
         """Serialize Flex Consumption configuration to dictionary.
 
+        Always includes `per-instance-concurrency` (possibly `None`) so
+        `Cache.update_config`'s recursive dict merge overwrites any previously
+        cached concurrency value when resetting back to the runtime default.
+
         Returns:
             Dictionary containing Flex Consumption settings.
         """
-        out: Dict[str, object] = {
+        return {
             "maximum-instance-count": self.maximum_instance_count,
             "always-ready-instances": self.always_ready_instances,
+            "per-instance-concurrency": self.per_instance_concurrency,
         }
-        if self.per_instance_concurrency is not None:
-            out["per-instance-concurrency"] = self.per_instance_concurrency
-        return out
 
     @staticmethod
     def deserialize(dct: Optional[dict]) -> FlexConsumptionConfig:

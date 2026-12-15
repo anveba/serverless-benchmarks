@@ -550,27 +550,30 @@ class Azure(System):
                     {"PYTHON_THREADPOOL_THREAD_COUNT": str(threads)},
                 )
         else:
-            # Clear a previously set Azure HTTP concurrency override so the app
-            # returns to the platform's runtime/memory default.
+            # Clear a previously set Azure HTTP concurrency override (and the
+            # matching Python thread-pool env var) so the app returns to the
+            # platform's runtime/memory default. Delete the env var first so a
+            # partial failure remains retryable while `triggers.http` is still set,
+            # and skip both when no HTTP concurrency override was configured.
             http_trigger = (scale_out.get("triggers") or {}).get("http") or {}
             if http_trigger.get("perInstanceConcurrency") is not None:
+                if code_package.language == Language.PYTHON:
+                    env_key = "PYTHON_THREADPOOL_THREAD_COUNT"
+                    raw_envs = self.cli_instance.execute(
+                        f"az functionapp config appsettings list --name {function.name} "
+                        f"--resource-group {resource_group}"
+                    )
+                    existing_envs = json.loads(raw_envs.decode("utf-8")) if raw_envs.strip() else []
+                    if any(e.get("name") == env_key for e in existing_envs):
+                        self.cli_instance.execute(
+                            f"az functionapp config appsettings delete --name {function.name} "
+                            f"--resource-group {resource_group} --setting-names {env_key}"
+                        )
                 self.cli_instance.execute(
                     f"az resource update --resource-group {resource_group} "
                     f"--name {function.name} --resource-type Microsoft.Web/sites "
                     "--remove properties.functionAppConfig.scaleAndConcurrency.triggers.http"
                 )
-            if code_package.language == Language.PYTHON:
-                raw_envs = self.cli_instance.execute(
-                    f"az functionapp config appsettings list --name {function.name} "
-                    f"--resource-group {resource_group}"
-                )
-                existing_envs = json.loads(raw_envs.decode("utf-8")) if raw_envs.strip() else []
-                if any(e.get("name") == "PYTHON_THREADPOOL_THREAD_COUNT" for e in existing_envs):
-                    self.cli_instance.execute(
-                        f"az functionapp config appsettings delete --name {function.name} "
-                        f"--resource-group {resource_group} "
-                        "--setting-names PYTHON_THREADPOOL_THREAD_COUNT"
-                    )
 
         if flex.always_ready_instances > 0:
             self.cli_instance.execute(
