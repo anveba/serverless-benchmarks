@@ -544,7 +544,11 @@ class Benchmark(LoggingBase):
         """
         path = os.path.join(self.benchmark_path, self.language_name)
         self._hash_value = Benchmark.hash_directory(
-            path, self._deployment_name, self.language, self._language_variant
+            path,
+            self._deployment_name,
+            self.language,
+            self._language_variant,
+            modules=self._benchmark_config.modules,
         )
         return self._hash_value
 
@@ -621,6 +625,8 @@ class Benchmark(LoggingBase):
                     self.benchmark, self.language, self._language_variant
                 )
             )
+        if BenchmarkModule.MCP in self._benchmark_config.modules:
+            self._check_mcp_support()
         self._cache_client = cache_client
         self._docker_client = docker_client
         self._system_config = system_config
@@ -663,7 +669,11 @@ class Benchmark(LoggingBase):
 
     @staticmethod
     def hash_directory(
-        directory: str, deployment: str, language: Language, variant: str = "default"
+        directory: str,
+        deployment: str,
+        language: Language,
+        variant: str = "default",
+        modules: Optional[List[BenchmarkModule]] = None,
     ):
         """
         Compute MD5 hash of an entire directory.
@@ -676,6 +686,8 @@ class Benchmark(LoggingBase):
             directory: Path to the directory to hash
             deployment: Name of the deployment platform
             language: Programming language name
+            variant: Runtime variant (e.g., "default")
+            modules: Optional list of enabled benchmark modules
 
         Returns:
             str: MD5 hash as a hexadecimal string
@@ -728,6 +740,17 @@ class Benchmark(LoggingBase):
                             with open(path, "rb") as opened_file:
                                 hash_sum.update(opened_file.read())
                 else:
+                    with open(f, "rb") as opened_file:
+                        hash_sum.update(opened_file.read())
+        # MCP module: opt-in SDK handler and bridge; non-MCP hashes stay untouched
+        if modules and BenchmarkModule.MCP in modules:
+            mcp_dir = get_resource_path("benchmarks", "wrappers", "mcp", language.value)
+            mcp_files = [
+                os.path.join(mcp_dir, deployment, "handler.py"),
+                os.path.join(mcp_dir, "mcp_sdk_bridge.py"),
+            ]
+            for f in mcp_files:
+                if os.path.isfile(f):
                     with open(f, "rb") as opened_file:
                         hash_sum.update(opened_file.read())
         return hash_sum.hexdigest()
@@ -888,6 +911,41 @@ class Benchmark(LoggingBase):
                         "init.sh failed (exit {}): {}".format(result.returncode, output)
                     )
 
+    def _check_mcp_support(self) -> None:
+        """Fail early if an `mcp` module benchmark cannot run on the selected target.
+
+        The official MCP Python SDK requires Python 3.10+, and only some deployments
+        ship an MCP handler (local serves `/mcp` from its container server instead).
+
+        Raises:
+            RuntimeError: If the language, its version, or the deployment is unsupported.
+        """
+        if self.language != Language.PYTHON:
+            raise RuntimeError(
+                f"The mcp module supports only Python benchmarks, not {self.language_name}."
+            )
+        try:
+            parts = self._language_version.split(".")[:2]
+            if len(parts) < 2:
+                raise ValueError
+            major, minor = int(parts[0]), int(parts[1])
+        except ValueError as exc:
+            raise RuntimeError(
+                f"The mcp module requires Python 3.10 or newer (MCP SDK), "
+                f"got invalid version {self._language_version!r}."
+            ) from exc
+        if (major, minor) < (3, 10):
+            raise RuntimeError(
+                f"The mcp module requires Python 3.10 or newer (MCP SDK), "
+                f"got {self._language_version}."
+            )
+        mcp_dir = get_resource_path("benchmarks", "wrappers", "mcp", self.language_name)
+        has_handler = os.path.exists(os.path.join(mcp_dir, self._deployment_name, "handler.py"))
+        if self._deployment_name != "local" and not has_handler:
+            raise RuntimeError(
+                f"The mcp module is not supported on deployment {self._deployment_name}."
+            )
+
     def add_deployment_files(self, output_dir: str) -> None:
         """Add deployment-specific wrapper files to output directory.
 
@@ -896,10 +954,25 @@ class Benchmark(LoggingBase):
         execution environment.
 
         Files are sourced from `benchmarks/wrappers/{deployment_name}/{language_name}/`.
+        Benchmarks opting into the `mcp` module receive the dedicated MCP handler and
+        `mcp_sdk_bridge.py`, while the generic platform handler is copied alongside as
+        `sebs_handler.py` for plain JSON-POST fallback invocations.
 
         Args:
             output_dir: Directory where deployment files should be added
         """
+        is_mcp = BenchmarkModule.MCP in self._benchmark_config.modules
+        if is_mcp:
+            self._check_mcp_support()
+            mcp_dir = get_resource_path("benchmarks", "wrappers", "mcp", self.language_name)
+            mcp_handler = os.path.join(mcp_dir, self._deployment_name, "handler.py")
+            if os.path.exists(mcp_handler):
+                shutil.copy2(mcp_handler, os.path.join(output_dir, "handler.py"))
+            shutil.copy2(
+                os.path.join(mcp_dir, "mcp_sdk_bridge.py"),
+                os.path.join(output_dir, "mcp_sdk_bridge.py"),
+            )
+
         handlers_dir = get_resource_path(
             "benchmarks", "wrappers", self._deployment_name, self.language_name
         )
@@ -911,7 +984,15 @@ class Benchmark(LoggingBase):
         ]
 
         for file in handlers:
-            destination = os.path.join(output_dir, os.path.basename(file))
+            basename = os.path.basename(file)
+            if (
+                is_mcp
+                and basename == "handler.py"
+                and os.path.exists(os.path.join(output_dir, "handler.py"))
+            ):
+                shutil.copy2(file, os.path.join(output_dir, "sebs_handler.py"))
+                continue
+            destination = os.path.join(output_dir, basename)
             if os.path.isdir(file):
                 shutil.copytree(file, destination, dirs_exist_ok=True)
             else:
